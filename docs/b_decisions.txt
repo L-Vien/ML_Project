@@ -1,0 +1,6 @@
+# Coder B Design Decisions & Implementation Log
+# Format: [Date] [Step] Decision | Rationale | Impact on comparison
+
+[2026-11-30] [B00] Project root placed at D:\Nam 3\HK1\ML\Project Final\Source | Keeps original PDF/DOCX reference files outside Source/ and matches course submission folder name Source/. | None.
+[2026-11-30] [B00] Installed PyTorch CPU wheel inside .venv | Matches CPU-only fastText baseline comparison without CUDA dependency drift. | None.
+[2026-11-30] [B00] Switched runtime to WSL2 Ubuntu-22.04 (Python 3.10.12, venv ~/.venvs/fasttext-b) | Windows Application Control (WinError 4551) blocked torch_python.dll on host Windows; WSL2 provides clean Linux PyTorch 2.14.1+cpu, g++, and 6.6 GB available RAM. | Use UTF-8 and LF line endings when exchanging artifacts with A.

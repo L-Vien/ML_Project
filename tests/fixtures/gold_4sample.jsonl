@@ -1,0 +1,4 @@
+{"sample_id": "g0", "text": "world news", "label": 0, "split": "test"}
+{"sample_id": "g1", "text": "sports game", "label": 1, "split": "test"}
+{"sample_id": "g2", "text": "business market", "label": 2, "split": "test"}
+{"sample_id": "g3", "text": "tech chip", "label": 3, "split": "test"}

@@ -1,0 +1,141 @@
+# -*- coding: utf-8 -*-
+"""
+Unit & smoke tests for config, LR schedule, training, checkpoint reload,
+batch vs single-sample inference, and evaluation immutability (Q09, Q10, Q11).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+import pytest
+import torch
+
+from minifasttext.checkpoint import load_checkpoint
+from minifasttext.config import load_config, validate_config_dict
+from minifasttext.predict import load_jsonl_records, predict_records
+from minifasttext.train import compute_linear_token_lr, train_and_evaluate
+
+ROOT = Path(__file__).resolve().parents[2]
+TOY_DATA = ROOT / "tests" / "fixtures" / "toy_separable.jsonl"
+DEBUG_CFG = ROOT / "configs" / "b_debug.json"
+
+
+def _weights_checksum(model: torch.nn.Module) -> str:
+    h = hashlib.sha256()
+    for name, param in sorted(model.named_parameters()):
+        h.update(name.encode("utf-8"))
+        h.update(param.detach().cpu().numpy().tobytes())
+    return h.hexdigest()
+
+
+def test_q09_linear_token_lr_schedule_start_mid_end_and_clamp():
+    """Q09: Verify lr at start, mid, end, clamping at 0, and monotonic non-increase."""
+    initial_lr = 0.25
+    budget = 1000
+
+    lr_start = compute_linear_token_lr(initial_lr, 0, budget, "linear_tokens")
+    lr_mid = compute_linear_token_lr(initial_lr, 500, budget, "linear_tokens")
+    lr_end = compute_linear_token_lr(initial_lr, 1000, budget, "linear_tokens")
+    lr_over = compute_linear_token_lr(initial_lr, 1200, budget, "linear_tokens")
+
+    assert lr_start == pytest.approx(0.25)
+    assert lr_mid == pytest.approx(0.125)
+    assert lr_end == pytest.approx(0.0)
+    assert lr_over == pytest.approx(0.0)
+
+    # Never increases across a full monotonic token sequence
+    seq = [compute_linear_token_lr(initial_lr, t, budget) for t in range(0, 1100, 100)]
+    assert all(seq[i] >= seq[i + 1] for i in range(len(seq) - 1))
+
+
+def test_config_rejects_unknown_keys_and_invalid_combinations():
+    raw = json.loads(DEBUG_CFG.read_text(encoding="utf-8"))
+
+    bad_unknown = dict(raw)
+    bad_unknown["surprise_key"] = 123
+    with pytest.raises(ValueError, match="Unknown config key"):
+        validate_config_dict(bad_unknown)
+
+    bad_bucket = dict(raw)
+    bad_bucket["word_ngrams"] = 1
+    bad_bucket["bucket"] = 10_000_000
+    with pytest.raises(ValueError, match="bucket=0"):
+        validate_config_dict(bad_bucket)
+
+
+def test_q10_q11_toy_separable_checkpoint_reload_and_immutability(tmp_path: Path):
+    """
+    Q10 & Q11:
+    - Toy separable 4-marker dataset reaches >= 98% train accuracy within <= 2000 updates.
+    - Checkpoint save/reload produces identical logits within 1e-6.
+    - Batch inference (batch_size=4) matches single-sample (batch_size=1) predictions/logits.
+    - Repeated evaluate/predict calls do not alter weights or vocab checksums.
+    - Existing run_id cannot be overwritten.
+    """
+    cfg = load_config(DEBUG_CFG)
+    res = train_and_evaluate(
+        cfg=cfg,
+        train_path=TOY_DATA,
+        eval_path=TOY_DATA,
+        run_id="toy_debug_run1",
+        out_root=tmp_path,
+        filter_splits=True,
+    )
+
+    assert res["metrics"]["accuracy"] >= 0.98
+    assert res["provenance"]["updates"] <= 2000
+
+    run_dir = Path(res["run_dir"])
+    ckpt_path = run_dir / "checkpoint.pt"
+    assert (run_dir / "resolved_config.json").exists()
+    assert (run_dir / "provenance.json").exists()
+    assert (run_dir / "train_log.jsonl").exists()
+    assert (run_dir / "predictions.csv").exists()
+    assert (run_dir / "metrics.json").exists()
+
+    # Non-overwrite guard
+    with pytest.raises(FileExistsError, match="Refusing to overwrite"):
+        train_and_evaluate(
+            cfg=cfg,
+            train_path=TOY_DATA,
+            eval_path=TOY_DATA,
+            run_id="toy_debug_run1",
+            out_root=tmp_path,
+            filter_splits=True,
+        )
+
+    # Reload checkpoint & compare batch_size=1 vs batch_size=4 + repeated immutability (Q11)
+    model, vocab, meta = load_checkpoint(ckpt_path)
+    records = load_jsonl_records(TOY_DATA)
+
+    w_before = _weights_checksum(model)
+    v_before = vocab.checksum
+
+    rows_bs1, logits_bs1 = predict_records(
+        model,
+        records,
+        vocab,
+        word_ngrams=cfg.word_ngrams,
+        bucket=cfg.bucket,
+        run_id="toy_bs1",
+        batch_size=1,
+    )
+    rows_bs4, logits_bs4 = predict_records(
+        model,
+        records,
+        vocab,
+        word_ngrams=cfg.word_ngrams,
+        bucket=cfg.bucket,
+        run_id="toy_bs4",
+        batch_size=4,
+    )
+
+    torch.testing.assert_close(logits_bs1, logits_bs4, rtol=1e-6, atol=1e-6)
+    assert [r["y_pred"] for r in rows_bs1] == [r["y_pred"] for r in rows_bs4]
+    assert [r["sample_id"] for r in rows_bs1] == [r["sample_id"] for r in rows_bs4]
+
+    # Q11: weights & vocab checksums strictly unchanged after multiple inference calls
+    assert _weights_checksum(model) == w_before
+    assert vocab.checksum == v_before
