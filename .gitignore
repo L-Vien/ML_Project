@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+
+# Upstream checkout and local build/test products
+/vendor/
+/build/
+/artifacts/
+
+# Generated data. Keep the manifest and label map under version control.
+/data/raw/
+/data/processed/*
+!/data/processed/data_manifest.json
+!/data/processed/label_map.json
+
+# Internal handoff stays local
+/BIEN_BAN_BAN_GIAO_NGAY_1.txt

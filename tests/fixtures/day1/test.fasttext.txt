@@ -1,0 +1,8 @@
+__label__0 diplomacy summit ký
+__label__0 world world summit treaty
+__label__1 football team goal (!) score
+__label__1 football goal score tournament
+__label__2 stocks market profit
+__label__2 bank market market shares
+__label__3 software chip computer
+__label__3 software chip computer café
