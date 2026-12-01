@@ -1,0 +1,16 @@
+__label__0 summit diplomacy world treaty
+__label__0 world diplomats discuss diplomacy
+__label__0 diplomacy diplomacy leaders summit
+__label__0 international summit treaty diplomacy
+__label__1 team goal score football
+__label__1 football team wins goal
+__label__1 football football match score
+__label__1 league match team goal
+__label__2 market stocks profit bank
+__label__2 bank stocks financial market
+__label__2 market market shares profit
+__label__2 investor stocks profit market
+__label__3 software chip computer science
+__label__3 technology computer software chip
+__label__3 software software chip research
+__label__3 chip hardware computer software

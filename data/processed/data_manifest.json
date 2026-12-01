@@ -1,0 +1,93 @@
+{
+  "dataset": "AG News CSV (Xiang Zhang)",
+  "source_url": "https://drive.usercontent.google.com/download?id=0Bz8a_Dbh9QhbUDNpeUdjb0wxRms&export=download&confirm=t",
+  "source_reference": "https://github.com/facebookresearch/fastText/blob/v0.9.2/classification-results.sh",
+  "raw_sha256": {
+    "data/raw/ag_news_csv.tar.gz": "4e2fc37d369e6e317a8b62d0d2f11d379f8c3dde60c07c35a46b069a246498ad",
+    "data/raw/train.csv": "76a0a2d2f92b286371fe4d4044640910a04a803fdd2538e0f3f29a5c6f6b672e",
+    "data/raw/test.csv": "521465c2428ed7f02f8d6db6ffdd4b5447c1c701962353eb2c40d548c3c85699"
+  },
+  "preprocessing_version": "1",
+  "preprocessing": "Join title and description; lowercase; replace HTML br tags and NUL with spaces; collapse whitespace; retain punctuation; escape reserved fastText tokens.",
+  "label_map": {
+    "0": "World",
+    "1": "Sports",
+    "2": "Business",
+    "3": "Sci/Tech"
+  },
+  "label_map_sha256": "21a44d5830e3c8fad963ee7ce040e75ebdd494f14345daf33aece2fa534bc8b8",
+  "sample_id": "Source split plus zero-based CSV record index before split.",
+  "split": {
+    "method": "stratified train_test_split",
+    "validation_fraction": 0.1,
+    "seed": 42,
+    "scikit_learn_version": "1.9.1",
+    "output_order": "original source record order"
+  },
+  "exact_normalized_text_overlap": {
+    "train_fit_vs_validation": 28,
+    "train_full_vs_test": 10
+  },
+  "splits": {
+    "train_full": {
+      "rows": 120000,
+      "class_counts": {
+        "0": 30000,
+        "1": 30000,
+        "2": 30000,
+        "3": 30000
+      },
+      "empty_texts": 0,
+      "files": {
+        "data/processed/train_full.jsonl": "027cddf24cdea2c360228a883cc085df3656d449ca689d3fbf1049b543c4382a",
+        "data/processed/train_full.fasttext.txt": "336933819aea7e1b921878cd23301d32936faca85b7cfd6d620ff66607190fb2",
+        "data/processed/train_full.ids.txt": "dd9dbc602c3dfdb04e60f423c22bcb0ad2f1a84cede1d9f4b9e6d83fc3aa5e0c"
+      }
+    },
+    "train_fit": {
+      "rows": 108000,
+      "class_counts": {
+        "0": 27000,
+        "1": 27000,
+        "2": 27000,
+        "3": 27000
+      },
+      "empty_texts": 0,
+      "files": {
+        "data/processed/train_fit.jsonl": "4db045862c97ee706814bf6cbb5a8848dc990e23804f2b19642d1886322adfbd",
+        "data/processed/train_fit.fasttext.txt": "b5235c4d68bd02e083d7766e05cef95627a9dd4a65575c45e0e365afbcbc1417",
+        "data/processed/train_fit.ids.txt": "dafaea1793d1d010977a1c37833dd9082910504d255528e58436616445feba02"
+      }
+    },
+    "validation": {
+      "rows": 12000,
+      "class_counts": {
+        "0": 3000,
+        "1": 3000,
+        "2": 3000,
+        "3": 3000
+      },
+      "empty_texts": 0,
+      "files": {
+        "data/processed/validation.jsonl": "7c5fa8735d5e2fa2cffc512ec256064515afd8960e46c997bff34830a29ee40e",
+        "data/processed/validation.fasttext.txt": "1513f11e2c4a2e0bf64afce16fb0eb5175bb45133d1ec7aba30ea0dbe0dfe65f",
+        "data/processed/validation.ids.txt": "ec1d626291fe4dcc4c2ff1c1235936960a681e7b194c76b967017a50b32e3adb"
+      }
+    },
+    "test": {
+      "rows": 7600,
+      "class_counts": {
+        "0": 1900,
+        "1": 1900,
+        "2": 1900,
+        "3": 1900
+      },
+      "empty_texts": 0,
+      "files": {
+        "data/processed/test.jsonl": "fca2b0a6a3e990f803bada5d65732508c29a896fb15a53cdf660e3e6cc91e462",
+        "data/processed/test.fasttext.txt": "ed9687dc186d791857877c31cb7b6b036f1dfdfe7ee7e6544985d30cc2b6154e",
+        "data/processed/test.ids.txt": "aec478e8631d9cc20e2b07fee9007884e9fe5e624c1ac2d9037fe7e053bce660"
+      }
+    }
+  }
+}
