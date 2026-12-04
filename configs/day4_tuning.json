@@ -1,0 +1,6 @@
+{
+  "e01": {"parameter": "C", "values": [0.1, 1.0, 10.0]},
+  "e02": {"parameter": "C", "values": [0.1, 1.0, 10.0]},
+  "e03": {"parameter": "lr", "values": [0.05, 0.1, 0.25, 0.5]},
+  "e04": {"parameter": "lr", "values": [0.05, 0.1, 0.25, 0.5]}
+}

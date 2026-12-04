@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 from collections import Counter
 from contextlib import contextmanager
 from pathlib import Path
@@ -122,7 +123,7 @@ def load_pilot_data():
     return data, hashes
 
 
-def build_estimators(experiment):
+def build_estimators(experiment, c=None):
     config = read_json(CONFIG)
     vectorizer_options = config["vectorizers"][experiment]
     recorded_options = dict(
@@ -131,9 +132,12 @@ def build_estimators(experiment):
     vectorizer = VECTORIZERS[experiment](
         **dict(recorded_options, tokenizer=str.split, ngram_range=tuple(vectorizer_options["ngram_range"]))
     )
-    classifier = LogisticRegression(**config["classifier"])
+    classifier_options = config["classifier"].copy()
+    if c is not None:
+        classifier_options["C"] = c
+    classifier = LogisticRegression(**classifier_options)
     settings = {"vectorizer": type(vectorizer).__name__, "vectorizer_options": recorded_options,
-                "classifier": config["classifier"]}
+                "classifier": classifier_options}
     return vectorizer, classifier, settings
 
 
@@ -216,16 +220,19 @@ def write_results(out, run_id, validation, predictions, gold_path, metadata, ext
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("experiment", choices=VECTORIZERS)
+    parser.add_argument("--c", type=float, help="Override Logistic Regression C for this run")
     parser.add_argument("--check-data", action="store_true", help="Validate inputs and configuration without fitting")
     parser.add_argument("--output-dir", type=Path, help="New directory for output artifacts")
     args = parser.parse_args()
+    if args.c is not None and (not math.isfinite(args.c) or args.c <= 0):
+        parser.error("--c must be a positive finite number")
     out = (args.output_dir or RUNS / f"{args.experiment}-pilot").resolve()
     if not args.check_data and out.exists():
         parser.error(f"Output directory already exists: {out}. Use --output-dir for a new run.")
 
     started = perf_counter()
-    vectorizer, classifier, settings = build_estimators(args.experiment)
-    log(f"{args.experiment.upper()}: {settings['vectorizer']} + Logistic Regression.")
+    vectorizer, classifier, settings = build_estimators(args.experiment, args.c)
+    log(f"{args.experiment.upper()}: {settings['vectorizer']} + Logistic Regression (C={classifier.C}).")
     data, hashes = load_pilot_data()
     train, validation = data["train_fit"], data["validation"]
     if args.check_data:
