@@ -65,6 +65,10 @@ python -m experiments.run_fasttext e04
 
 Add `--check-data` to verify the AG News inputs and build the pinned fastText CLI without training. Results go to `outputs/runs/e03-pilot/` and `outputs/runs/e04-pilot/`. See [the Day 3 guide](docs/day3_fasttext.md) for the experiment settings, output files, measurement details, and the upstream C++ source map.
 
+## Day 4 — Validation tuning for E01 through E04
+
+Run `python -m experiments.tune_day4 --plan` to verify inputs, check reusable results, and list pending jobs without fitting. Run `python -m experiments.tune_day4 --run` to train pending candidates sequentially and write the tuning summary and configuration lock. See [the Day 4 guide](docs/day4_tuning.md) for the grid, individual commands, and selection rule.
+
 ## Reproduce the official C++ feature oracle
 
 With the same upstream checkout and CMake/Ninja/GCC toolchain, run the following from the repository root. The exporter uses a separate ignored build directory, `build/fasttext-oracle/`.

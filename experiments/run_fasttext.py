@@ -1,6 +1,7 @@
 """Run an E03/E04 official fastText pilot on AG News train_fit and validation."""
 
 import argparse
+import math
 import os
 import subprocess
 from contextlib import nullcontext
@@ -138,14 +139,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     config = read_json(CONFIG)
     parser.add_argument("experiment", choices=config["experiments"])
+    parser.add_argument("--lr", type=float, help="Override the initial learning rate for this run")
     parser.add_argument("--check-data", action="store_true", help="Verify inputs and build the binary without training")
     parser.add_argument("--output-dir", type=Path, help="New directory for output artifacts")
     args = parser.parse_args()
+    if args.lr is not None and (not math.isfinite(args.lr) or args.lr <= 0):
+        parser.error("--lr must be a positive finite number")
     out = (args.output_dir or RUNS / f"{args.experiment}-pilot").resolve()
     if not args.check_data and out.exists():
         parser.error(f"Output directory already exists: {out}. Use --output-dir for a new run.")
 
     options = {**config["common"], **config["experiments"][args.experiment]}
+    if args.lr is not None:
+        options["lr"] = args.lr
     log(f"{args.experiment.upper()}: official fastText | {options}")
     data, jsonl_hashes = load_pilot_data()
     manifest = read_json(DATA / "data_manifest.json")
