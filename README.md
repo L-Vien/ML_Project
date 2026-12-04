@@ -23,6 +23,23 @@ Check the archive SHA-256 against `raw_sha256` in the committed [data manifest](
 | `train_full` | 120,000 | Refit with locked hyperparameters |
 | `test` | 7,600 | Final evaluation, original membership and order |
 
+## Day 2 — E01 and E02 validation pilots
+
+From the repository root, with the Day 1 data prepared and the project Python dependencies installed, run one pilot per command:
+
+```powershell
+python -m experiments.run_baseline e01
+python -m experiments.run_baseline e02
+```
+
+Use `--check-data` after either command to verify the configuration and inputs without training. The runner checks the JSONL checksums against the data manifest, validates split membership, label mapping and counts, and rejects shared sample IDs between `train_fit` and `validation`.
+
+Both configurations use Logistic Regression with `C=1.0` and `solver=lbfgs`. E01 uses unigram counts. E02 uses word unigram and bigram TF-IDF with smoothed IDF, raw term counts, and L2 normalization. The vectorizer and classifier fit on the 108,000 `train_fit` rows. They then predict all 12,000 `validation` rows. The shared evaluator computes accuracy, macro-F1, per-class F1, and a confusion matrix.
+
+Each run writes `predictions.csv`, `metrics.json`, and `run_metadata.json` under `outputs/runs/e01-pilot/` or `outputs/runs/e02-pilot/`. Metadata records the configuration, sklearn version, input hashes, timings, feature count, and convergence warnings. For a repeat run, provide a new output directory with `--output-dir`.
+
+The console reports each stage as it starts and finishes. During vectorization and training, it prints elapsed time every 30 seconds while the stage is still running. The solver iteration count is available when fitting finishes.
+
 ## Build and verify fastText on Windows
 
 The build was verified with MinGW GCC 15.2.0, CMake 4.1.2 and Ninja 1.13.1 on `PATH`. The flags below allow the upstream v0.9.2 source to build with those tool versions.
