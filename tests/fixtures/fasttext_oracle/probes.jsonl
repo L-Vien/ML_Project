@@ -1,0 +1,9 @@
+{"sample_id":"known_words","text":"central bank"}
+{"sample_id":"oov_between_known","text":"central ký bank"}
+{"sample_id":"repeated_features","text":"bank bank bank"}
+{"sample_id":"distinct_bigram_collision","text":"treaty summit treaty"}
+{"sample_id":"known_unicode","text":"café bank"}
+{"sample_id":"known_punctuation","text":"bank, market"}
+{"sample_id":"unknown_punctuation","text":"central bank!"}
+{"sample_id":"only_oov","text":"unseen"}
+{"sample_id":"empty_line","text":""}
