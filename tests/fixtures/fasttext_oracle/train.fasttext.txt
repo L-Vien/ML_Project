@@ -1,0 +1,8 @@
+__label__0 world leaders treaty summit
+__label__0 world diplomacy summit treaty
+__label__1 football match team score
+__label__1 football team wins match
+__label__2 central bank market stocks
+__label__2 central bank bank, market café
+__label__3 software chip research computer
+__label__3 chip software computer research

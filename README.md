@@ -37,6 +37,19 @@ python verify_day1.py
 
 The upstream commit is `5b5943c118b0ec5fb9cd8d20587de2b2d3966dfe`. Verification checks the data checksums, split membership and row alignment, then trains and reloads a model and predicts eight fixture samples. Logs and sample predictions are generated under `artifacts/day1/`.
 
+## Reproduce the official C++ feature oracle
+
+With the same upstream checkout and CMake/Ninja/GCC toolchain, run the following from the repository root. The exporter uses a separate ignored build directory, `build/fasttext-oracle/`.
+
+```text
+python -m experiments.export_fasttext_oracle
+python -m experiments.export_fasttext_oracle --check
+```
+
+The first command trains a one-epoch fixture model to obtain the official dictionary, then exports the feature IDs returned by C++ `Dictionary::getLine` to [`manifests/a_oracle.jsonl`](manifests/a_oracle.jsonl). The second command regenerates the oracle and compares it byte-for-byte. The source fixtures live in `tests/fixtures/fasttext_oracle/`. The exporter checks the upstream tag and commit, and records the configuration and SHA-256 hashes of both fixtures and the exact text sent to C++.
+
+Each row includes the full official `vocab_mapping`, `nwords`, the two token streams, unsigned C++ token hashes, and the ordered `feature_ids` with repetitions. For PyTorch parity, load this mapping directly and compare each feature list by `sample_id`. `tokens_kept` is the unigram stream. An out-of-vocabulary word can appear in `tokens_used_for_word_ngrams` even though it is absent from `tokens_kept`. `empty_line` exercises the newline-driven EOS path. `distinct_bigram_collision` checks that two different bigrams can contribute the same bucket ID twice. The oracle checks feature extraction on synthetic data.
+
 ---
 
 ## Part B: MiniFastText (PyTorch), Shared Evaluator & Automated QA

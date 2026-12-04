@@ -1,0 +1,2 @@
+tests/fixtures/fasttext_oracle/* text eol=lf
+manifests/a_oracle.jsonl text eol=lf
