@@ -1,8 +1,11 @@
+# Python & virtual environment
+.venv/
 __pycache__/
 *.py[cod]
-.venv/
+*$py.class
+.pytest_cache/
 
-# Upstream checkout and local build/test products
+# Upstream C++ checkout and local build/test products (Part A)
 /vendor/
 /build/
 /artifacts/
@@ -13,5 +16,17 @@ __pycache__/
 !/data/processed/data_manifest.json
 !/data/processed/label_map.json
 
+# Large run artifacts, model weights, and local QA outputs (Part B)
+/outputs/runs/
+/outputs/qa/
+*.bin
+*.pt
+*.pth
+*.vec
+
 # Internal handoff stays local
 /BIEN_BAN_BAN_GIAO_NGAY_1.txt
+
+# OS artifacts
+.DS_Store
+Thumbs.db

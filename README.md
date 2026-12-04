@@ -36,3 +36,46 @@ python verify_day1.py
 ```
 
 The upstream commit is `5b5943c118b0ec5fb9cd8d20587de2b2d3966dfe`. Verification checks the data checksums, split membership and row alignment, then trains and reloads a model and predicts eight fixture samples. Logs and sample predictions are generated under `artifacts/day1/`.
+
+---
+
+## Part B: MiniFastText (PyTorch), Shared Evaluator & Automated QA
+
+Part B implements the core fastText model in PyTorch (`minifasttext/`), the shared contract-enforcing evaluator (`evaluation/evaluate.py`), and automated QA suites (`qa/`).
+
+### Environment & QA Verification (Linux / WSL2 Ubuntu 22.04)
+
+```bash
+python3 -m pip install -r requirements.txt
+# Exact WSL2 locked versions used by Part B are recorded in docs/requirements_b_wsl2.lock.txt
+
+python -m qa.doctor --out outputs/qa/doctor
+python -m qa.run --profile quick --out-root outputs/qa
+python -m qa.run --profile smoke --out-root outputs/qa
+```
+
+### Shared Evaluator CLI
+
+Both Part A (Baselines, Official C++) and Part B (PyTorch) evaluate prediction CSVs through the same evaluator:
+
+```bash
+python -m evaluation.evaluate \
+  --gold tests/fixtures/gold.jsonl \
+  --pred tests/fixtures/pred_valid.csv \
+  --out outputs/qa/evaluator_example
+```
+
+### Repository Layout
+
+```text
+├── prepare_ag_news.py          # [Part A] Download/prepare AG News splits & manifest
+├── verify_day1.py              # [Part A] Verify data checksums & run C++ smoke test
+├── data/processed/             # Committed data_manifest.json & label_map.json
+├── minifasttext/               # [Part B] vocab, hashing (v0.9.2 FNV-1a), features, model, train, predict, checkpoint, config
+├── evaluation/                 # [Part B] Shared evaluator (join by sample_id, strict schema checks)
+├── qa/                         # [Part B] Environment doctor & QA profile orchestrator (quick, smoke, data, oracle, release)
+├── configs/                    # Training & QA configs
+├── manifests/                  # Contract & official reference metadata
+├── tests/                      # Unit tests (Q01-Q14), integration smoke, and Day 1 fixtures
+└── docs/                       # Step tracking (b_status.json), decisions log, and WSL2 lockfile
+```

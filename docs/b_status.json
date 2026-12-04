@@ -1,0 +1,95 @@
+{
+  "project": "fastText AG News Core Replication (Coder B)",
+  "updated_at": "2026-11-30T23:45:00+07:00",
+  "runtime": "WSL2 Ubuntu-22.04 (/home/sihoang/.venvs/fasttext-b/bin/python)",
+  "steps": {
+    "B00": {
+      "name": "Environment setup and doctor",
+      "status": "PASS",
+      "doctor_report": "outputs/qa/doctor/doctor_report.json",
+      "missing_from_a": []
+    },
+    "B01": {
+      "name": "Contract and schema lock with A",
+      "status": "PASS",
+      "evidence": [
+        "data/processed/data_manifest.json",
+        "data/processed/label_map.json",
+        "manifests/contract_v1.json",
+        "manifests/official_reference.json"
+      ],
+      "missing_from_a": []
+    },
+    "B02": {
+      "name": "Fixtures and shared evaluator",
+      "status": "PASS",
+      "qa_checks": ["Q01", "Q02"],
+      "test_result": "12 passed in 2.41s",
+      "evidence": "outputs/qa/evaluator_example/metrics.json",
+      "missing_from_a": []
+    },
+    "B03": {
+      "name": "Feature encoder and hashing",
+      "status": "PASS",
+      "unit_status": "PASS",
+      "oracle_status": "NEEDS_A",
+      "qa_checks": ["Q03", "Q04", "Q05"],
+      "test_result": "7 B03 tests + 12 B02 tests = 19 passed in 2.49s",
+      "missing_from_a": ["a_oracle.jsonl (needed at B07 for C++ oracle check)"]
+    },
+    "B04": {
+      "name": "MiniFastText model and math/gradient verification",
+      "status": "PASS",
+      "qa_checks": ["Q06", "Q07", "Q08"],
+      "test_result": "24 passed in 5.31s",
+      "missing_from_a": []
+    },
+    "B05": {
+      "name": "Training, inference, and checkpointing",
+      "status": "PASS",
+      "qa_checks": ["Q09", "Q10", "Q11"],
+      "test_result": "27 passed in 7.06s",
+      "missing_from_a": []
+    },
+    "B06": {
+      "name": "Automated QA runner (qa.run)",
+      "status": "PASS",
+      "qa_checks": ["Q14", "quick (27 passed)", "smoke (5 passed)"],
+      "evidence": [
+        "outputs/qa/quick_20261201T163455_f54958/qa_report.json",
+        "outputs/qa/smoke_20261201T163507_f56fa9/qa_report.json"
+      ],
+      "missing_from_a": []
+    },
+    "B07": {
+      "name": "Real AG News data and A oracle verification",
+      "status": "NOT_STARTED",
+      "missing_from_a": ["data_manifest.json", "train_fit/val/train_full/test", "a_oracle.jsonl"]
+    },
+    "B08": {
+      "name": "Pilot run and resource budgeting",
+      "status": "NOT_STARTED",
+      "missing_from_a": []
+    },
+    "B09": {
+      "name": "Validation tuning and selection_lock.json",
+      "status": "NOT_STARTED",
+      "missing_from_a": []
+    },
+    "B10": {
+      "name": "Final 3-seed runs and benchmark coordination",
+      "status": "NOT_STARTED",
+      "missing_from_a": ["A benchmark host run coordination"]
+    },
+    "B11": {
+      "name": "Result comparison, paper diff, and error analysis",
+      "status": "NOT_STARTED",
+      "missing_from_a": ["E01-E04 and E09 artifacts from A"]
+    },
+    "B12": {
+      "name": "Cross-run, explanation, and final handoff",
+      "status": "NOT_STARTED",
+      "missing_from_a": []
+    }
+  }
+}
