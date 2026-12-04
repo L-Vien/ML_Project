@@ -24,7 +24,7 @@ def run(*args, input_bytes=None, capture=False, cwd=ROOT):
     ).stdout
 
 
-def build_tools(reference):
+def build_fasttext(reference):
     commit = run("git", "rev-parse", "HEAD", cwd=VENDOR, capture=True).decode().strip()
     tag = run("git", "rev-parse", f"refs/tags/{reference['tag']}^{{commit}}", cwd=VENDOR, capture=True).decode().strip()
     changes = run("git", "status", "--porcelain", "--untracked-files=no", cwd=VENDOR, capture=True)
@@ -36,11 +36,17 @@ def build_tools(reference):
         "-DCMAKE_CXX_COMPILER=g++", "-DCMAKE_CXX_FLAGS_RELEASE=-O3 -DNDEBUG -include cstdint")
     run("cmake", "--build", BUILD, "--target", "fasttext-bin", "--parallel", "4")
     suffix = ".exe" if os.name == "nt" else ""
+    return BUILD / f"fasttext{suffix}"
+
+
+def build_tools(reference):
+    fasttext = build_fasttext(reference)
+    suffix = fasttext.suffix
     exporter = BUILD / f"fasttext_oracle{suffix}"
     run("g++", "-std=c++11", "-O2", "-pthread", "-include", "cstdint",
         "-I", VENDOR / "src", ROOT / "experiments/fasttext_oracle.cpp",
         BUILD / "libfasttext.a", "-o", exporter)
-    return BUILD / f"fasttext{suffix}", exporter
+    return fasttext, exporter
 
 
 def load_fixture(path):

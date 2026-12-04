@@ -54,6 +54,17 @@ python verify_day1.py
 
 The upstream commit is `5b5943c118b0ec5fb9cd8d20587de2b2d3966dfe`. Verification checks the data checksums, split membership and row alignment, then trains and reloads a model and predicts eight fixture samples. Logs and sample predictions are generated under `artifacts/day1/`.
 
+## Day 3 — E03 and E04 official fastText pilots
+
+From the repository root, run one pilot per command:
+
+```powershell
+python -m experiments.run_fasttext e03
+python -m experiments.run_fasttext e04
+```
+
+Add `--check-data` to verify the AG News inputs and build the pinned fastText CLI without training. Results go to `outputs/runs/e03-pilot/` and `outputs/runs/e04-pilot/`. See [the Day 3 guide](docs/day3_fasttext.md) for the experiment settings, output files, measurement details, and the upstream C++ source map.
+
 ## Reproduce the official C++ feature oracle
 
 With the same upstream checkout and CMake/Ninja/GCC toolchain, run the following from the repository root. The exporter uses a separate ignored build directory, `build/fasttext-oracle/`.

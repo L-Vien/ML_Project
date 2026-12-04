@@ -7,6 +7,7 @@ import json
 from collections import Counter
 from contextlib import contextmanager
 from pathlib import Path
+from shutil import move
 from tempfile import TemporaryDirectory
 from threading import Event, Thread
 from time import perf_counter
@@ -186,7 +187,7 @@ def write_json(path, data):
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
 
-def write_results(out, run_id, validation, predictions, gold_path, metadata):
+def write_results(out, run_id, validation, predictions, gold_path, metadata, extra_artifacts=()):
     if len(predictions) != len(validation):
         raise ValueError("Prediction count differs from the validation size")
 
@@ -206,6 +207,8 @@ def write_results(out, run_id, validation, predictions, gold_path, metadata):
         metrics["pred_path"] = str(out / pred_path.name)
         write_json(pending / "metrics.json", metrics)
         write_json(pending / "run_metadata.json", metadata)
+        for artifact in extra_artifacts:
+            move(artifact, pending / artifact.name)
         pending.rename(out)
     return metrics
 
