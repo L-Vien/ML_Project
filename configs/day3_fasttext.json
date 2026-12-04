@@ -1,0 +1,17 @@
+{
+  "common": {
+    "dim": 10,
+    "epoch": 5,
+    "lr": 0.1,
+    "loss": "softmax",
+    "minCount": 1,
+    "minn": 0,
+    "maxn": 0,
+    "seed": 42,
+    "thread": 1
+  },
+  "experiments": {
+    "e03": {"wordNgrams": 1, "bucket": 0},
+    "e04": {"wordNgrams": 2, "bucket": 10000000}
+  }
+}
