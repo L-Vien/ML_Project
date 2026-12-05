@@ -42,12 +42,11 @@ def encode_features(
     word_hashes: list[int] = []
 
     for tok in tokenize_canonical(text, eos_token=vocab.eos_token):
-        wid = vocab.get_id(tok)
-        if wid < 0:
-            continue
-        word_ids.append(wid)
         if word_ngrams > 1:
             word_hashes.append(fnv1a_32_fasttext(tok))
+        wid = vocab.get_id(tok)
+        if wid >= 0:
+            word_ids.append(wid)
 
     if word_ngrams > 1:
         ngram_ids = add_word_ngrams(

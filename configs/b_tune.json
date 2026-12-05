@@ -1,0 +1,40 @@
+{
+  "suite_id": "b09_tuning",
+  "schema_version": "1.0",
+  "stage": "tuning",
+  "data_manifest": "data/processed/data_manifest.json",
+  "train_split": "train_fit",
+  "eval_split": "validation",
+  "train_path": "data/processed/train_fit.jsonl",
+  "eval_path": "data/processed/validation.jsonl",
+  "out_root": "outputs/runs/b09",
+  "registry_path": "outputs/run_registry_b.csv",
+  "budget_seconds": 28800,
+  "job_timeout_sec": 7200,
+  "fixed_config": {
+    "dim": 10,
+    "epochs": 5,
+    "batch_size": 1,
+    "seed": 42,
+    "threads": 1,
+    "optimizer": "SGD",
+    "weight_decay": 0.0,
+    "momentum": 0.0,
+    "min_count": 1,
+    "character_subwords": false,
+    "shuffle": false,
+    "lr_schedule": "linear_tokens",
+    "max_updates": null,
+    "num_classes": 4
+  },
+  "experiments": {
+    "E06": {"word_ngrams": 1, "bucket": 0},
+    "E07": {"word_ngrams": 2, "bucket": 10000000}
+  },
+  "lr_values": [0.05, 0.1, 0.25, 0.5],
+  "selection_rule": {
+    "primary": "correct_count_desc_int",
+    "tie_breaker_1": "macro_f1_desc_tol_1e-12",
+    "tie_breaker_2": "lr_asc"
+  }
+}

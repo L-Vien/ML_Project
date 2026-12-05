@@ -1,0 +1,16 @@
+B08 Pilot & Resource Budget Report
+Generated: 2026-12-05T18:55:30.712859+07:00
+Configured budget_seconds: 28800
+
+Measured Pilots (1 epoch, batch_size=1, threads=1, WSL2 CPU):
+  P01: acc=0.3350, macro_f1=0.2736, wall=4.72s, peak_rss=363.62 MB
+  P02: acc=0.3275, macro_f1=0.3098, wall=4.56s, peak_rss=370.96 MB
+  P03: acc=0.3225, macro_f1=0.3094, wall=7.75s, peak_rss=748.52 MB
+  P04: acc=0.4560, macro_f1=0.4258, wall=6.84s, peak_rss=381.19 MB
+  P05: acc=0.3555, macro_f1=0.3330, wall=10.46s, peak_rss=777.61 MB
+
+Estimated B09 Tuning Cost (8 fits on 108,000 train_fit / 12,000 validation, 5 epochs):
+  E06 (unigram) est/fit: 124.67s
+  E07 (bigram 10M) est/fit: 123.17s
+  Raw 8 fits est: 991.35s (16.52 min)
+  With 1.5x margin: 1487.03s (24.78 min) <= 28800s: True

@@ -1,0 +1,81 @@
+{
+  "suite_id": "b08_pilot",
+  "schema_version": "1.0",
+  "stage": "pilot",
+  "data_manifest": "data/processed/data_manifest.json",
+  "pilot_subsets_dir": "data/pilots",
+  "subset_seed": 42,
+  "out_root": "outputs/runs/b08",
+  "registry_path": "outputs/run_registry_b.csv",
+  "budget_seconds": 28800,
+  "job_timeout_sec": 600,
+  "fixed_config": {
+    "dim": 10,
+    "epochs": 1,
+    "lr": 0.1,
+    "batch_size": 1,
+    "seed": 42,
+    "threads": 1,
+    "optimizer": "SGD",
+    "weight_decay": 0.0,
+    "momentum": 0.0,
+    "min_count": 1,
+    "character_subwords": false,
+    "shuffle": false,
+    "lr_schedule": "linear_tokens",
+    "max_updates": null,
+    "num_classes": 4
+  },
+  "jobs": [
+    {
+      "job_id": "P01",
+      "experiment_id": "E06_pilot_small",
+      "word_ngrams": 1,
+      "bucket": 0,
+      "train_subset": "pilot_train_small",
+      "eval_subset": "pilot_val_small",
+      "train_split": "train_fit",
+      "eval_split": "validation"
+    },
+    {
+      "job_id": "P02",
+      "experiment_id": "E07_pilot_small_100k",
+      "word_ngrams": 2,
+      "bucket": 100000,
+      "train_subset": "pilot_train_small",
+      "eval_subset": "pilot_val_small",
+      "train_split": "train_fit",
+      "eval_split": "validation"
+    },
+    {
+      "job_id": "P03",
+      "experiment_id": "E07_pilot_small_10m",
+      "word_ngrams": 2,
+      "bucket": 10000000,
+      "train_subset": "pilot_train_small",
+      "eval_subset": "pilot_val_small",
+      "train_split": "train_fit",
+      "eval_split": "validation"
+    },
+    {
+      "job_id": "P04",
+      "experiment_id": "E06_pilot_scale",
+      "word_ngrams": 1,
+      "bucket": 0,
+      "train_subset": "pilot_train_scale",
+      "eval_subset": "pilot_val_scale",
+      "train_split": "train_fit",
+      "eval_split": "validation"
+    },
+    {
+      "job_id": "P05",
+      "experiment_id": "E07_pilot_scale_10m",
+      "word_ngrams": 2,
+      "bucket": 10000000,
+      "train_subset": "pilot_train_scale",
+      "eval_subset": "pilot_val_scale",
+      "train_split": "train_fit",
+      "eval_split": "validation"
+    }
+  ]
+}

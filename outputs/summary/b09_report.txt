@@ -1,0 +1,18 @@
+B09 Tuning & Selection Report (E06 Unigram, E07 Bigram 10M)
+Generated: 2026-12-05T12:18:32.733854+00:00
+Eval split: validation (data/processed/validation.jsonl, sha256=7c5fa8735d5e2fa2cffc512ec256064515afd8960e46c997bff34830a29ee40e)
+Selection rule: correct_count (int desc) -> macro_f1 (tol 1e-12 desc) -> lr (asc)
+
+All 8 Candidates:
+  E06_lr0p05 | E06 lr=0.05: correct=10993/12000 acc=0.916083 macro_f1=0.915926 wall=124.34s rss=559.57MB
+  E06_lr0p1 | E06 lr=0.1: correct=11001/12000 acc=0.916750 macro_f1=0.916614 wall=131.80s rss=563.60MB [SELECTED]
+  E06_lr0p25 | E06 lr=0.25: correct=10968/12000 acc=0.914000 macro_f1=0.913898 wall=130.13s rss=559.49MB
+  E06_lr0p5 | E06 lr=0.5: correct=10946/12000 acc=0.912167 macro_f1=0.912052 wall=131.97s rss=558.01MB
+  E07_lr0p05 | E07 lr=0.05: correct=10947/12000 acc=0.912250 macro_f1=0.912032 wall=148.89s rss=1108.65MB
+  E07_lr0p1 | E07 lr=0.1: correct=11029/12000 acc=0.919083 macro_f1=0.918929 wall=145.33s rss=1110.29MB
+  E07_lr0p25 | E07 lr=0.25: correct=11043/12000 acc=0.920250 macro_f1=0.920111 wall=143.65s rss=1109.71MB [SELECTED]
+  E07_lr0p5 | E07 lr=0.5: correct=11031/12000 acc=0.919250 macro_f1=0.919107 wall=143.20s rss=1108.79MB
+
+Locked Winners:
+  E06: lr=0.1 (run_id=E06_lr0p1_cdbb3aec_a1_20261205T185950, correct=11001, macro_f1=0.916614)
+  E07: lr=0.25 (run_id=E07_lr0p25_7e84cf73_a1_20261205T191159, correct=11043, macro_f1=0.920111)
