@@ -38,23 +38,28 @@ def test_q05_fnv1a_32_signed_byte_utf8_matches_cpp_semantics():
 
 
 def test_q05_ngram_namespace_separation_and_oov_handling():
-    """Q05: Bigram IDs live strictly in [nwords, nwords + bucket - 1]; OOV skipped before ngrams."""
+    """
+    Q05: Bigram IDs live strictly in [nwords, nwords + bucket - 1];
+    OOV tokens are omitted from unigrams but retained for word n-gram hashing (v0.9.2).
+    """
     vocab = build_vocab(["cà phê ngon"], min_count=1)
     bucket = 1000
     feats = encode_features("cà oov_word phê", vocab, word_ngrams=2, bucket=bucket)
 
-    # Kept tokens: ['cà', 'phê', '</s>'] -> 3 unigrams + 2 bigrams = 5 features
-    assert len(feats) == 5
+    # Unigrams kept: ['cà', 'phê', '</s>'] -> 3 unigrams
+    # N-gram stream: ['cà', 'oov_word', 'phê', '</s>'] -> 3 bigrams
+    assert len(feats) == 6
     unigram_part = feats[:3]
     bigram_part = feats[3:]
     assert all(0 <= uid < vocab.nwords for uid in unigram_part)
     assert all(vocab.nwords <= bid < vocab.nwords + bucket for bid in bigram_part)
 
-    # Verify exact C++ int32->uint64 combination matches add_word_ngrams
+    # Verify exact C++ int32->uint64 combination for ('cà', 'oov_word')
     h_ca = fnv1a_32_fasttext("cà")
+    h_oov = fnv1a_32_fasttext("oov_word")
     h_phe = fnv1a_32_fasttext("phê")
     expected_bg0 = vocab.nwords + (
-        ((to_int32(h_ca) & 0xFFFFFFFFFFFFFFFF) * 116049371 + (to_int32(h_phe) & 0xFFFFFFFFFFFFFFFF))
+        ((to_int32(h_ca) & 0xFFFFFFFFFFFFFFFF) * 116049371 + (to_int32(h_oov) & 0xFFFFFFFFFFFFFFFF))
         & 0xFFFFFFFFFFFFFFFF
     ) % bucket
     assert bigram_part[0] == expected_bg0

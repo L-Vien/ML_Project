@@ -94,18 +94,14 @@ def measure_bigram_collisions(
     occupied_buckets: set[int] = set()
 
     for text in texts:
-        kept_tokens: list[str] = []
-        kept_hashes: list[int] = []
-        for tok in tokenize_canonical(text, eos_token=vocab.eos_token):
-            if vocab.get_id(tok) >= 0:
-                kept_tokens.append(tok)
-                kept_hashes.append(fnv1a_32_fasttext(tok))
+        tokens = tokenize_canonical(text, eos_token=vocab.eos_token)
+        hashes = [fnv1a_32_fasttext(tok) for tok in tokens]
 
-        for i in range(len(kept_tokens) - 1):
-            bg = (kept_tokens[i], kept_tokens[i + 1])
+        for i in range(len(tokens) - 1):
+            bg = (tokens[i], tokens[i + 1])
             distinct_bigrams.add(bg)
-            h0 = _int32_to_uint64(to_int32(kept_hashes[i]))
-            h1 = _int32_to_uint64(to_int32(kept_hashes[i + 1]))
+            h0 = _int32_to_uint64(to_int32(hashes[i]))
+            h1 = _int32_to_uint64(to_int32(hashes[i + 1]))
             combined = (h0 * _NGRAM_MUL + h1) & _MASK_64
             occupied_buckets.add(combined % bucket)
 

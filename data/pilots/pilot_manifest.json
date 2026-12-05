@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "subset_seed": 42,
+  "small_is_subset_of_scale": true,
+  "subsets": {
+    "pilot_train_scale": {
+      "path": "data/pilots/pilot_train_scale.jsonl",
+      "ids_path": "data/pilots/pilot_train_scale.ids.txt",
+      "sha256": "72ffafe9014bb5f5794733eebf1b4c92de948fc86f0f50b89266ab8925288970",
+      "ids_sha256": "cc1cb2251f58a1c66063e261f29a838c37435548c6aa659e19d50b7284664d84",
+      "parent_split": "train_fit",
+      "parent_sha256": "4db045862c97ee706814bf6cbb5a8848dc990e23804f2b19642d1886322adfbd",
+      "derived_from": "train_fit",
+      "rows": 10000,
+      "class_counts": {
+        "0": 2500,
+        "1": 2500,
+        "2": 2500,
+        "3": 2500
+      }
+    },
+    "pilot_val_scale": {
+      "path": "data/pilots/pilot_val_scale.jsonl",
+      "ids_path": "data/pilots/pilot_val_scale.ids.txt",
+      "sha256": "b69f63e41ec559c3e4bbe12254a544bfb67137b5e4df57bbba760bb69d73b4d2",
+      "ids_sha256": "cbfedd729965dfcf500fa66fdc646631c5ec91ffad3263c273a7788d4fdeb764",
+      "parent_split": "validation",
+      "parent_sha256": "7c5fa8735d5e2fa2cffc512ec256064515afd8960e46c997bff34830a29ee40e",
+      "derived_from": "validation",
+      "rows": 2000,
+      "class_counts": {
+        "0": 500,
+        "1": 500,
+        "2": 500,
+        "3": 500
+      }
+    },
+    "pilot_train_small": {
+      "path": "data/pilots/pilot_train_small.jsonl",
+      "ids_path": "data/pilots/pilot_train_small.ids.txt",
+      "sha256": "05e6e811d85c959fc7a5dfa9b27fee89441da8b1adbea591ee6284abf12f6df5",
+      "ids_sha256": "70523dcd65c96a88fe42c4debb0a28b9d8ad96de2970c6db3784ae79254d227e",
+      "parent_split": "train_fit",
+      "parent_sha256": "4db045862c97ee706814bf6cbb5a8848dc990e23804f2b19642d1886322adfbd",
+      "derived_from": "train_fit_scale",
+      "rows": 2000,
+      "class_counts": {
+        "0": 500,
+        "1": 500,
+        "2": 500,
+        "3": 500
+      }
+    },
+    "pilot_val_small": {
+      "path": "data/pilots/pilot_val_small.jsonl",
+      "ids_path": "data/pilots/pilot_val_small.ids.txt",
+      "sha256": "cf1d349b40efc769c4c9bd1f97204723b4267cf77e4964cc510005d5b2f9eba4",
+      "ids_sha256": "21ef600fbcf9b5d99e713c8579d29075bb7254f67c7ceaf4d8986ab8aecba83d",
+      "parent_split": "validation",
+      "parent_sha256": "7c5fa8735d5e2fa2cffc512ec256064515afd8960e46c997bff34830a29ee40e",
+      "derived_from": "validation_scale",
+      "rows": 400,
+      "class_counts": {
+        "0": 100,
+        "1": 100,
+        "2": 100,
+        "3": 100
+      }
+    }
+  }
+}

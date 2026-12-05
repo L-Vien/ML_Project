@@ -110,6 +110,29 @@ python -m evaluation.evaluate \
   --out outputs/qa/evaluator_example
 ```
 
+### Part B Pilot (B08), Tuning (B09), and QA Profiles
+
+Run B08 pilots and B09 tuning sequentially in WSL2 (`/home/sihoang/.venvs/fasttext-b/bin/python`, `batch_size=1`, `threads=1`):
+
+```bash
+# B08 Pilot (5 jobs: P01-P05, ~35s total, <= 780 MB RSS)
+python -m experiments.run_grid --config configs/b_pilot.json --plan
+python -m experiments.run_grid --config configs/b_pilot.json --run
+
+# B09 Tuning (8 jobs: E06 unigram & E07 bigram 10M x lr in {0.05, 0.1, 0.25, 0.5}, ~18.3 min total, <= 1.11 GB RSS)
+python -m experiments.run_grid --config configs/b_tune.json --plan
+python -m experiments.run_grid --config configs/b_tune.json --run
+python -m experiments.lock_selection --registry outputs/run_registry_b.csv --grid configs/b_tune.json --out configs/selection_lock.json
+
+# QA profiles
+python -m qa.run --profile quick
+python -m qa.run --profile smoke
+python -m qa.run --profile data --manifest data/processed/data_manifest.json
+python -m qa.run --profile oracle --oracle manifests/a_oracle.jsonl
+python -m qa.run --profile b08
+python -m qa.run --profile b09
+```
+
 ### Repository Layout
 
 ```text

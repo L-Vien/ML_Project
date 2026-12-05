@@ -1,0 +1,20 @@
+# B08 & B09 Execution Plan (Coder B)
+Created: 2026-12-05 (Asia/Bangkok)
+
+1. Scope:
+   - Harden G0 (F01-F06) and verify quick, smoke, data, and oracle QA profiles pass.
+   - Implement B08 pilot subsets (small: 2,000/400; scale: 10,000/2,000 from train_fit/validation, subset_seed=42), child-process resource monitor, and sequential grid runner.
+   - Run B08 pilots P01-P05, measure RAM/runtime/disk, produce outputs/summary/b08_budget.json and b08_report.txt.
+   - Implement B09 tuning grid (E06 unigram, E07 bigram 10M, lr in {0.05, 0.1, 0.25, 0.5} on train_fit/validation), independent lock_selection.py, and qa profiles b08 & b09.
+   - Stop after B09 and handoff report. Do NOT run B10 final or touch test split for selection.
+
+2. Files to add/modify (Part B owned):
+   - Modify: minifasttext/config.py, minifasttext/train.py, qa/run.py, tests/unit/test_training.py, docs/b_status.json, docs/b_decisions.txt, README.md
+   - Add: minifasttext/fingerprint.py, experiments/subsets.py, experiments/resource_monitor.py, experiments/run_grid.py, experiments/lock_selection.py
+   - Add configs: configs/b_pilot.json, configs/b_tune.json
+   - Add tests: tests/unit/test_run_identity.py, tests/unit/test_selection.py, tests/integration/test_b08_pilot.py, tests/integration/test_b09_tuning.py
+
+3. Coordination with A (M3a/M3b/M3c):
+   - A's data_manifest.json, label_map.json, tune_day4.py, and outputs/runs/day4/selection_lock.json remain untouched.
+   - Selection rule aligned with A: correct_count (int) -> Macro-F1 (1e-12 tie tolerance) -> smaller lr.
+   - After B08, package M3b cost/RAM table and 8-fit estimate for A.

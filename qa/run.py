@@ -17,6 +17,7 @@ import argparse
 import datetime
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import time
@@ -43,6 +44,8 @@ PROFILE_TEST_PATHS = {
         "tests/unit/test_model_math.py",
         "tests/unit/test_gradients.py",
         "tests/unit/test_training.py",
+        "tests/unit/test_run_identity.py",
+        "tests/unit/test_selection.py",
     ],
     "smoke": [
         "tests/integration/test_smoke.py",
@@ -53,6 +56,14 @@ PROFILE_TEST_PATHS = {
     ],
     "oracle": [
         "tests/integration/test_oracle.py",
+    ],
+    "b08": [
+        "tests/unit/test_run_identity.py",
+        "tests/integration/test_b08_pilot.py",
+    ],
+    "b09": [
+        "tests/unit/test_selection.py",
+        "tests/integration/test_b09_tuning.py",
     ],
     "release": [
         "tests/integration/test_release.py",
@@ -179,21 +190,51 @@ def run_qa_profile(
 
     # Check required external artifacts for data / oracle / release profiles
     missing_artifacts: list[tuple[str, Path]] = []
+    sub_env = os.environ.copy()
     if profile == "data":
         m_path = manifest or Path("data/processed/data_manifest.json")
         input_checksums[str(m_path)] = _sha256_file(m_path)
+        sub_env["FASTTEXT_QA_MANIFEST"] = str(m_path.resolve())
         if not m_path.exists():
             missing_artifacts.append(("data_manifest", m_path))
     elif profile == "oracle":
         o_path = oracle or Path("manifests/a_oracle.jsonl")
         input_checksums[str(o_path)] = _sha256_file(o_path)
+        sub_env["FASTTEXT_QA_ORACLE"] = str(o_path.resolve())
         if not o_path.exists():
             missing_artifacts.append(("a_oracle", o_path))
+    elif profile == "b08":
+        r_path = registry or Path("outputs/run_registry_b.csv")
+        b_path = Path("outputs/summary/b08_budget.json")
+        input_checksums[str(r_path)] = _sha256_file(r_path)
+        input_checksums[str(b_path)] = _sha256_file(b_path)
+        sub_env["FASTTEXT_QA_REGISTRY"] = str(r_path.resolve())
+        if not r_path.exists():
+            missing_artifacts.append(("run_registry_b", r_path))
+        if not b_path.exists():
+            missing_artifacts.append(("b08_budget", b_path))
+    elif profile == "b09":
+        r_path = registry or Path("outputs/run_registry_b.csv")
+        l_path = selection_lock or Path("configs/selection_lock.json")
+        s_path = Path("outputs/summary/b09_tuning_summary.json")
+        input_checksums[str(r_path)] = _sha256_file(r_path)
+        input_checksums[str(l_path)] = _sha256_file(l_path)
+        input_checksums[str(s_path)] = _sha256_file(s_path)
+        sub_env["FASTTEXT_QA_REGISTRY"] = str(r_path.resolve())
+        sub_env["FASTTEXT_QA_SELECTION_LOCK"] = str(l_path.resolve())
+        if not r_path.exists():
+            missing_artifacts.append(("run_registry_b", r_path))
+        if not l_path.exists():
+            missing_artifacts.append(("selection_lock", l_path))
+        if not s_path.exists():
+            missing_artifacts.append(("b09_tuning_summary", s_path))
     elif profile == "release":
         r_path = registry or Path("outputs/run_registry.csv")
         l_path = selection_lock or Path("configs/selection_lock.json")
         input_checksums[str(r_path)] = _sha256_file(r_path)
         input_checksums[str(l_path)] = _sha256_file(l_path)
+        sub_env["FASTTEXT_QA_REGISTRY"] = str(r_path.resolve())
+        sub_env["FASTTEXT_QA_SELECTION_LOCK"] = str(l_path.resolve())
         if not r_path.exists():
             missing_artifacts.append(("run_registry", r_path))
         if not l_path.exists():
@@ -285,6 +326,7 @@ def run_qa_profile(
         proc = subprocess.run(
             cmd,
             cwd=str(cwd),
+            env=sub_env,
             capture_output=True,
             text=True,
             timeout=timeout_sec,
@@ -315,16 +357,17 @@ def run_qa_profile(
     if timed_out:
         status = "INCOMPLETE"
         detail = f"pytest timed out after {timeout_sec}s"
-    elif pytest_rc == 0 and junit_summary["tests"] > 0 and junit_summary["skipped"] == 0 and junit_summary["failures"] == 0 and junit_summary["errors"] == 0:
-        status = "PASS"
-        detail = f"{junit_summary['tests']} tests passed"
+    elif junit_summary["failures"] > 0 or junit_summary["errors"] > 0 or pytest_rc in (1, 2):
+        # Failures/errors take precedence over skipped tests so FAIL is never masked
+        status = "FAIL"
+        detail = f"Test failures/errors detected: pytest_rc={pytest_rc}, summary={junit_summary}"
     elif pytest_rc == 5 or junit_summary["tests"] == 0 or junit_summary["skipped"] > 0:
         # pytest exit code 5 = no tests collected; skipped mandatory checks cannot PASS
         status = "INCOMPLETE"
         detail = f"Incomplete suite: pytest_rc={pytest_rc}, summary={junit_summary}"
-    elif pytest_rc in (1, 2):
-        status = "FAIL"
-        detail = f"Test failures/errors detected: pytest_rc={pytest_rc}, summary={junit_summary}"
+    elif pytest_rc == 0 and junit_summary["tests"] > 0:
+        status = "PASS"
+        detail = f"{junit_summary['tests']} tests passed"
     else:
         status = "INCOMPLETE"
         detail = f"Unexpected pytest exit code {pytest_rc}, summary={junit_summary}"
