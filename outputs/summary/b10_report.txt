@@ -1,0 +1,15 @@
+B10 Final 3-Seed Evaluation Report (train_full -> test)
+Generated: 2026-12-05T14:42:45.450919+00:00
+Eval split: test (data/processed/test.jsonl, sha256=fca2b0a6a3e990f803bada5d65732508c29a896fb15a53cdf660e3e6cc91e462)
+
+Per-seed Test Results (7,600 samples):
+  E06_seed42 | E06 seed=42 lr=0.1: correct=6933/7600 acc=91.2237% macro_f1=0.912079 wall=162.71s rss=564.44MB
+  E06_seed43 | E06 seed=43 lr=0.1: correct=6931/7600 acc=91.1974% macro_f1=0.911782 wall=159.70s rss=567.39MB
+  E06_seed44 | E06 seed=44 lr=0.1: correct=6944/7600 acc=91.3684% macro_f1=0.913496 wall=157.56s rss=580.42MB
+  E07_seed42 | E07 seed=42 lr=0.25: correct=6962/7600 acc=91.6053% macro_f1=0.915907 wall=172.24s rss=1126.17MB
+  E07_seed43 | E07 seed=43 lr=0.25: correct=6970/7600 acc=91.7105% macro_f1=0.916969 wall=176.77s rss=1127.77MB
+  E07_seed44 | E07 seed=44 lr=0.25: correct=6964/7600 acc=91.6316% macro_f1=0.916145 wall=190.35s rss=1127.25MB
+
+Aggregated (mean ± sample std ddof=1):
+  E06 (lr=0.1): acc=91.2632% ± 0.0921% (paper=91.5%, diff=-0.2368 pp), macro_f1=0.912453 ± 0.000916, median_wall=159.70s, max_rss=580.42MB
+  E07 (lr=0.25): acc=91.6491% ± 0.0548% (paper=92.5%, diff=-0.8509 pp), macro_f1=0.916340 ± 0.000557, median_wall=176.77s, max_rss=1127.77MB
