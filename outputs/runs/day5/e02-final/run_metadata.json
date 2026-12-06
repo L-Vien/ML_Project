@@ -1,0 +1,51 @@
+{
+  "experiment": "E02",
+  "fit_split": "train_full",
+  "score_split": "test",
+  "selected_on_validation": {
+    "parameter": "C",
+    "value": 10.0,
+    "run_id": "e02-c10",
+    "lock_path": "outputs/runs/day4/selection_lock.json"
+  },
+  "rows": {
+    "train_full": 120000,
+    "test": 7600
+  },
+  "vectorizer": "TfidfVectorizer",
+  "vectorizer_options": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "use_idf": true,
+    "smooth_idf": true,
+    "sublinear_tf": false,
+    "norm": "l2",
+    "tokenizer": "str.split",
+    "token_pattern": null,
+    "lowercase": false
+  },
+  "classifier": {
+    "C": 10.0,
+    "solver": "lbfgs",
+    "max_iter": 500
+  },
+  "scikit_learn_version": "1.9.1",
+  "data_sha256": {
+    "train_full": "027cddf24cdea2c360228a883cc085df3656d449ca689d3fbf1049b543c4382a",
+    "test": "fca2b0a6a3e990f803bada5d65732508c29a896fb15a53cdf660e3e6cc91e462"
+  },
+  "run_id": "e02-final",
+  "features": 1569232,
+  "n_iter": [
+    163
+  ],
+  "convergence_warnings": [],
+  "timing_seconds": {
+    "vectorize_train": 11.283412200005841,
+    "fit_classifier": 381.7728175999946,
+    "vectorize_test": 2.6001453999924706,
+    "predict": 0.026996600005077198
+  }
+}

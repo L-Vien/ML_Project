@@ -88,7 +88,7 @@ def load_split(path, split, expected_rows, expected_classes):
     return rows
 
 
-def load_pilot_data():
+def load_verified_data(fit_split, score_split):
     contract = read_json(ROOT / "manifests/contract_v1.json")
     manifest = read_json(DATA / "data_manifest.json")
     label_map = read_json(DATA / "label_map.json")
@@ -106,7 +106,7 @@ def load_pilot_data():
 
     data = {}
     hashes = {}
-    for split in ("train_fit", "validation"):
+    for split in (fit_split, score_split):
         path = DATA / f"{split}.jsonl"
         info = manifest["splits"][split]
         log(f"Checking {path.name} against the manifest...")
@@ -116,11 +116,15 @@ def load_pilot_data():
         data[split] = load_split(path, split, protocol[f"{split}_rows"], info["class_counts"])
         log(f"  {split}: {len(data[split]):,} records verified.")
 
-    if {row["sample_id"] for row in data["train_fit"]}.intersection(
-        row["sample_id"] for row in data["validation"]
+    if {row["sample_id"] for row in data[fit_split]}.intersection(
+        row["sample_id"] for row in data[score_split]
     ):
-        raise ValueError("train_fit and validation contain overlapping sample IDs")
+        raise ValueError(f"{fit_split} and {score_split} contain overlapping sample IDs")
     return data, hashes
+
+
+def load_pilot_data():
+    return load_verified_data("train_fit", "validation")
 
 
 def build_estimators(experiment, c=None):
@@ -141,8 +145,10 @@ def build_estimators(experiment, c=None):
     return vectorizer, classifier, settings
 
 
-def fit_and_predict(vectorizer, classifier, train, validation):
-    with report_progress("Vectorizing train_fit"):
+def fit_and_predict(
+    vectorizer, classifier, train, score_rows, *, fit_split="train_fit", score_split="validation"
+):
+    with report_progress(f"Vectorizing {fit_split}"):
         start = perf_counter()
         train_features = vectorizer.fit_transform(row["text"] for row in train)
         vectorize_train_seconds = perf_counter() - start
@@ -159,14 +165,14 @@ def fit_and_predict(vectorizer, classifier, train, validation):
     log(f"  Fit finished in {fit_seconds:.2f}s. Solver iterations: {iterations}.")
     del train_features
 
-    with report_progress("Vectorizing validation with the training vocabulary"):
+    with report_progress(f"Vectorizing {score_split} with the training vocabulary"):
         start = perf_counter()
-        validation_features = vectorizer.transform(row["text"] for row in validation)
-        vectorize_validation_seconds = perf_counter() - start
-    log(f"  {len(validation):,} rows in {vectorize_validation_seconds:.2f}s.")
-    log("Predicting validation labels...")
+        score_features = vectorizer.transform(row["text"] for row in score_rows)
+        vectorize_score_seconds = perf_counter() - start
+    log(f"  {len(score_rows):,} rows in {vectorize_score_seconds:.2f}s.")
+    log(f"Predicting {score_split} labels...")
     start = perf_counter()
-    predictions = classifier.predict(validation_features)
+    predictions = classifier.predict(score_features)
     predict_seconds = perf_counter() - start
     log(f"  {len(predictions):,} predictions in {predict_seconds:.2f}s.")
     convergence = [str(item.message) for item in caught if issubclass(item.category, ConvergenceWarning)]
@@ -181,7 +187,7 @@ def fit_and_predict(vectorizer, classifier, train, validation):
         "timing_seconds": {
             "vectorize_train": vectorize_train_seconds,
             "fit_classifier": fit_seconds,
-            "vectorize_validation": vectorize_validation_seconds,
+            f"vectorize_{score_split}": vectorize_score_seconds,
             "predict": predict_seconds,
         },
     }
@@ -191,9 +197,12 @@ def write_json(path, data):
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
 
-def write_results(out, run_id, validation, predictions, gold_path, metadata, extra_artifacts=()):
-    if len(predictions) != len(validation):
-        raise ValueError("Prediction count differs from the validation size")
+def write_results(
+    out, run_id, score_rows, predictions, gold_path, metadata, extra_artifacts=(),
+    *, expected_split="validation",
+):
+    if len(predictions) != len(score_rows):
+        raise ValueError(f"Prediction count differs from the {expected_split} size")
 
     out.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=f".{out.name}-", dir=out.parent) as directory:
@@ -203,11 +212,11 @@ def write_results(out, run_id, validation, predictions, gold_path, metadata, ext
         with pred_path.open("w", encoding="utf-8", newline="") as stream:
             writer = csv.writer(stream)
             writer.writerow(["run_id", "sample_id", "y_true", "y_pred"])
-            for record, prediction in zip(validation, predictions):
+            for record, prediction in zip(score_rows, predictions):
                 writer.writerow([run_id, record["sample_id"], record["label"], int(prediction)])
 
         log("Scoring predictions with the shared evaluator...")
-        metrics = evaluate_files(gold_path, pred_path, expected_split="validation")
+        metrics = evaluate_files(gold_path, pred_path, expected_split=expected_split)
         metrics["pred_path"] = str(out / pred_path.name)
         write_json(pending / "metrics.json", metrics)
         write_json(pending / "run_metadata.json", metadata)
