@@ -69,6 +69,10 @@ Add `--check-data` to verify the AG News inputs and build the pinned fastText CL
 
 Run `python -m experiments.tune_day4 --plan` to verify inputs, check reusable results, and list pending jobs without fitting. Run `python -m experiments.tune_day4 --run` to train pending candidates sequentially and write the tuning summary and configuration lock. See [the Day 4 guide](docs/day4_tuning.md) for the grid, individual commands, and selection rule.
 
+## Day 5 — Final test evaluation for E01 through E04
+
+Run `python -m experiments.run_day5 --plan` to verify the Day 4 lock, data, and eight planned runs. Run `python -m experiments.run_day5 --run` to refit on `train_full` and score `test`. See [the Day 5 guide](docs/day5_final.md) for seeds, artifacts, and result aggregation.
+
 ## Reproduce the official C++ feature oracle
 
 With the same upstream checkout and CMake/Ninja/GCC toolchain, run the following from the repository root. The exporter uses a separate ignored build directory, `build/fasttext-oracle/`.

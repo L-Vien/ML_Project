@@ -1,0 +1,50 @@
+{
+  "run_id": "e03-final-seed44",
+  "gold_path": "D:\\Code_lab\\ML\\Project\\ML_Project\\data\\processed\\test.jsonl",
+  "pred_path": "D:\\Code_lab\\ML\\Project\\ML_Project\\outputs\\runs\\day5\\e03-final-seed44\\predictions.csv",
+  "n_samples": 7600,
+  "labels": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "accuracy": 0.9126315789473685,
+  "accuracy_pct": 91.2632,
+  "macro_f1": 0.9124106659090069,
+  "per_class_f1": {
+    "0": 0.9174603174603174,
+    "1": 0.9654814430314042,
+    "2": 0.8803129074315516,
+    "3": 0.8863879957127545
+  },
+  "confusion_matrix": [
+    [
+      1734,
+      50,
+      71,
+      45
+    ],
+    [
+      24,
+      1860,
+      14,
+      2
+    ],
+    [
+      60,
+      21,
+      1688,
+      131
+    ],
+    [
+      62,
+      22,
+      162,
+      1654
+    ]
+  ],
+  "confusion_matrix_convention": "rows=gold, cols=predicted",
+  "zero_division": 0,
+  "evaluated_at": "2026-12-06T21:01:23.623835+07:00"
+}

@@ -94,7 +94,10 @@ def read_predictions(path, expected_rows):
     return predictions
 
 
-def run_pilot(binary, options, train_path, valid_path, gold_path, validation, out, metadata):
+def run_pilot(
+    binary, options, train_path, score_path, gold_path, score_rows, out, metadata,
+    *, score_split="validation",
+):
     if out.exists():
         raise FileExistsError(f"Output path already exists: {out}")
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -106,21 +109,21 @@ def run_pilot(binary, options, train_path, valid_path, gold_path, validation, ou
         train_command = [str(binary), "supervised", "-input", str(train_path), "-output", "model"]
         for key, value in options.items():
             train_command.extend([f"-{key}", str(value)])
-        predict_command = [str(binary), "predict", "model.bin", str(valid_path), "1"]
+        predict_command = [str(binary), "predict", "model.bin", str(score_path), "1"]
 
         with report_progress("Training official fastText"):
             train = run_measured(train_command, work, train_log)
         log(f"  fastText supervised finished in {train['seconds']:.2f}s.")
         if train["peak_memory_bytes"] is not None:
             log(f"  Training process peak observed memory: {train['peak_memory_bytes'] / (1024 ** 2):.1f} MiB.")
-        with report_progress("Predicting validation labels"):
+        with report_progress(f"Predicting {score_split} labels"):
             predict = run_measured(predict_command, work, raw_predictions, prediction_log)
-        predictions = read_predictions(raw_predictions, len(validation))
+        predictions = read_predictions(raw_predictions, len(score_rows))
         log(f"  {len(predictions):,} predictions in {predict['seconds']:.2f}s.")
 
         model = work / "model.bin"
         vectors = work / "model.vec"
-        return write_results(out, out.name, validation, predictions, gold_path, {
+        return write_results(out, out.name, score_rows, predictions, gold_path, {
             **metadata,
             "run_id": out.name,
             "options": options,
@@ -132,7 +135,8 @@ def run_pilot(binary, options, train_path, valid_path, gold_path, validation, ou
             ),
             "memory_poll_seconds": MEMORY_SAMPLE_SECONDS,
             "artifact_sizes_bytes": {file.name: file.stat().st_size for file in (model, vectors)},
-        }, extra_artifacts=(model, vectors, train_log, prediction_log, raw_predictions))
+        }, extra_artifacts=(model, vectors, train_log, prediction_log, raw_predictions),
+            expected_split=score_split)
 
 
 def main():
