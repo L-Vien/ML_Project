@@ -1,0 +1,39 @@
+{
+  "run_id": "e01-pilot",
+  "experiment": "E01",
+  "scikit_learn_version": "1.9.1",
+  "data_sha256": {
+    "train_fit": "4db045862c97ee706814bf6cbb5a8848dc990e23804f2b19642d1886322adfbd",
+    "validation": "7c5fa8735d5e2fa2cffc512ec256064515afd8960e46c997bff34830a29ee40e"
+  },
+  "rows": {
+    "train_fit": 108000,
+    "validation": 12000
+  },
+  "vectorizer": "CountVectorizer",
+  "vectorizer_options": {
+    "ngram_range": [
+      1,
+      1
+    ],
+    "tokenizer": "str.split",
+    "token_pattern": null,
+    "lowercase": false
+  },
+  "classifier": {
+    "C": 1.0,
+    "solver": "lbfgs",
+    "max_iter": 500
+  },
+  "features": 150094,
+  "n_iter": [
+    287
+  ],
+  "convergence_warnings": [],
+  "timing_seconds": {
+    "vectorize_train": 1.871357200001512,
+    "fit_classifier": 23.73888089999673,
+    "vectorize_validation": 0.1466878999999608,
+    "predict": 0.004389800000353716
+  }
+}

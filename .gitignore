@@ -6,7 +6,6 @@ __pycache__/
 .pytest_cache/
 
 # Upstream C++ checkout and local build/test products (Part A)
-/vendor/
 /build/
 /artifacts/
 
@@ -17,8 +16,8 @@ __pycache__/
 !/data/processed/label_map.json
 
 # Large run artifacts, model weights, and local QA outputs (Part B)
-/outputs/runs/
 /outputs/qa/
+/outputs.zip
 *.bin
 *.pt
 *.pth

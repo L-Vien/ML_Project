@@ -1,0 +1,4 @@
+Read 1M wordsRead 2M wordsRead 3M wordsRead 4M wordsRead 4M words
+Number of words:  150095
+Number of labels: 4
+Progress: 100.0% words/sec/thread: 11852331 lr:  0.000000 avg.loss:  0.208296 ETA:   0h 0m 0s
