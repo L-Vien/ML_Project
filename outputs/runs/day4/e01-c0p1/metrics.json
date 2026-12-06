@@ -1,0 +1,50 @@
+{
+  "run_id": "e01-c0p1",
+  "gold_path": "D:\\Code_lab\\ML\\Project\\ML_Project\\data\\processed\\validation.jsonl",
+  "pred_path": "D:\\Code_lab\\ML\\Project\\ML_Project\\outputs\\runs\\day4\\e01-c0p1\\predictions.csv",
+  "n_samples": 12000,
+  "labels": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "accuracy": 0.9199166666666667,
+  "accuracy_pct": 91.9917,
+  "macro_f1": 0.9197528374028486,
+  "per_class_f1": {
+    "0": 0.9208536380440262,
+    "1": 0.967858908851162,
+    "2": 0.8896343508889635,
+    "3": 0.9006644518272425
+  },
+  "confusion_matrix": [
+    [
+      2740,
+      75,
+      103,
+      82
+    ],
+    [
+      31,
+      2936,
+      14,
+      19
+    ],
+    [
+      107,
+      33,
+      2652,
+      208
+    ],
+    [
+      73,
+      23,
+      193,
+      2711
+    ]
+  ],
+  "confusion_matrix_convention": "rows=gold, cols=predicted",
+  "zero_division": 0,
+  "evaluated_at": "2026-12-05T01:49:06.037077+07:00"
+}
