@@ -73,6 +73,27 @@ Run `python -m experiments.tune_day4 --plan` to verify inputs, check reusable re
 
 Run `python -m experiments.run_day5 --plan` to verify the Day 4 lock, data, and eight planned runs. Run `python -m experiments.run_day5 --run` to refit on `train_full` and score `test`. See [the Day 5 guide](docs/day5_final.md) for seeds, artifacts, and result aggregation.
 
+## Day 6 — E09 word bigram bucket sweep
+
+```powershell
+python -m experiments.run_bucket_sweep
+```
+
+E09 varies the E04 bucket size across 100K, 1M, 5M, and 10M. The runner uses the locked E04 settings from Day 4 and verifies that the 10M reference used the same data, binary, and configuration. It fits on `train_fit` and scores `validation`. Completed runs are revalidated and reused when available.
+
+The runner records accuracy, Macro-F1, timing, observed peak memory, model size, and the accuracy difference from 10M in `outputs/runs/day6/bucket_sweep_summary.json`. It also counts distinct adjacent training words (including end-of-sentence bigrams) and the buckets they occupy by calling the official C++ dictionary. The reported collision fraction is `(distinct bigrams - occupied buckets) / distinct bigrams`. The Day 5 test results are reported separately.
+
+Recorded results on the 12,000-example validation split with seed 42 and initial learning rate 0.25:
+
+| Word bigram buckets | Accuracy | Macro-F1 | Collision fraction | Observed training peak (MiB) | Model (MiB) | `supervised` (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| 100K | 91.6167% | 0.916041 | 92.48% | 142.7 | 12.3 | 13.14 |
+| 1M | 91.9750% | 0.919615 | 44.69% | 176.8 | 46.6 | 15.28 |
+| 5M | 92.0583% | 0.920433 | 12.18% | 329.4 | 199.2 | 13.74 |
+| 10M (Day 4 reference) | 92.1000% | 0.920862 | 6.36% | 520.1 | 389.9 | 5.61 |
+
+The training corpus contained 1,330,415 distinct bigrams. At 1M buckets, the run used 343.3 MiB less observed peak training memory and its validation accuracy was 0.125 percentage points below the reference. The training times are individual observations. The 10M time comes from the earlier Day 4 run.
+
 ## Reproduce the official C++ feature oracle
 
 With the same upstream checkout and CMake/Ninja/GCC toolchain, run the following from the repository root. The exporter uses a separate ignored build directory, `build/fasttext-oracle/`.
