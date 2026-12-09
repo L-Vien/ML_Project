@@ -46,6 +46,7 @@ PROFILE_TEST_PATHS = {
         "tests/unit/test_training.py",
         "tests/unit/test_run_identity.py",
         "tests/unit/test_selection.py",
+        "tests/unit/test_b11_compare_and_errors.py",
     ],
     "smoke": [
         "tests/integration/test_smoke.py",
@@ -64,6 +65,10 @@ PROFILE_TEST_PATHS = {
     "b09": [
         "tests/unit/test_selection.py",
         "tests/integration/test_b09_tuning.py",
+    ],
+    "b11": [
+        "tests/unit/test_b11_compare_and_errors.py",
+        "tests/integration/test_b11_report.py",
     ],
     "release": [
         "tests/integration/test_release.py",

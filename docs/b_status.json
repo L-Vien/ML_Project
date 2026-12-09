@@ -116,8 +116,20 @@
     },
     "B11": {
       "name": "Result comparison, paper diff, and error analysis",
-      "status": "NOT_STARTED",
-      "missing_from_a": ["E01-E04 and E09 artifacts from A"]
+      "status": "PASS",
+      "evidence": [
+        "outputs/summary/b11_comparison.json",
+        "outputs/summary/b11_comparison_table.csv",
+        "outputs/summary/b11_comparison_report.txt",
+        "outputs/summary/b11_accuracy_comparison.png",
+        "outputs/summary/b11_per_class_f1.png",
+        "outputs/summary/b11_e09_bucket_sweep.png",
+        "outputs/error_analysis/b11_error_analysis.json",
+        "outputs/error_analysis/b11_error_examples.csv",
+        "outputs/error_analysis/b11_error_report.txt",
+        "outputs/error_analysis/b11_error_breakdown.png"
+      ],
+      "missing_from_a": []
     },
     "B12": {
       "name": "Cross-run, explanation, and final handoff",
