@@ -1,8 +1,8 @@
 B11 Paired Error Analysis Report — AG News Test (7600 samples)
-Generated: 2026-12-06T17:24:12.037964+00:00
+Generated: 2026-12-13T17:24:04.654700+00:00
 Vocab size (train_full lexical tokens, excl. EOS): 158733
-Length bins: {'short_le_25': 'tokens <= 25', 'medium_26_50': '26 <= tokens <= 50', 'long_gt_50': 'tokens > 50'}
-OOV rate bins: {'oov_0pct': 'oov_rate == 0.0', 'oov_gt0_le5pct': '0.0 < oov_rate <= 0.05', 'oov_gt5pct': 'oov_rate > 0.05'}
+Length bins: {'EMPTY': '0', '1-20': '1..20', '21-40': '21..40', '41-80': '41..80', '>80': '>80'}
+OOV rate bins: {'EMPTY': 'null', 'ZERO': '0', 'LOW': '(0, .05]', 'MID': '(.05, .20]', 'HIGH': '(.20, 1]'}
 
 1. Part B (E06 Unigram vs E07 Bigram) across seeds:
   seed_42: E06_wrong/E07_right=142, E06_right/E07_wrong=113, both_wrong=525, both_right=6820 (net=+29)
@@ -10,12 +10,13 @@ OOV rate bins: {'oov_0pct': 'oov_rate == 0.0', 'oov_gt0_le5pct': '0.0 < oov_rate
   seed_44: E06_wrong/E07_right=133, E06_right/E07_wrong=113, both_wrong=523, both_right=6831 (net=+20)
 
 2. OOV Rate Strata (seed_42):
-  oov_gt0_le5pct: total=1985, E06_err=9.57%, E07_err=9.32%
-  oov_gt5pct: total=1026, E06_err=13.06%, E07_err=13.45%
-  oov_0pct: total=4589, E06_err=7.47%, E07_err=6.86%
+  LOW: total=1985, E06_err=9.57%, E07_err=9.32%
+  MID: total=1010, E06_err=13.07%, E07_err=13.37%
+  ZERO: total=4589, E06_err=7.47%, E07_err=6.86%
+  HIGH: total=16, E06_err=12.50%, E07_err=18.75%
 
 3. Part A (E03 Unigram vs E04 Bigram, seed 42):
   E03_wrong/E04_right=144, E03_right/E04_wrong=104, both_wrong=522, both_right=6830 (net=+40)
   Cross-implementation agreement (seed 42): E06==E03 on 7549/7600 (99.33%), E07==E04 on 7531/7600 (99.09%)
 
-4. E09 Bucket Collision: NEEDS_A (E09 artifacts not present).
+4. E09 Bucket Collision COMPLETE_EXPLORATORY_1SEED. See b11_comparison_report.txt for validated collision data.

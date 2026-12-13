@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-09T08:24:08.037220+00:00",
+  "generated_at": "2026-12-13T17:27:18.388628+00:00",
   "test_path": "data/processed/test.jsonl",
   "manifest": {
-    "code_commit": "2298c72471c53141ee0b62716ed784b5a24fdc8c",
+    "code_commit": "f2a9c6f72250cd7f90c491e372f9feb29a9dd4f8",
     "dirty_state": true,
     "seed_set": [
       42,
@@ -18,7 +18,7 @@
       "test_path": "data/processed/test.jsonl",
       "test_sha256": "fca2b0a6a3e990f803bada5d65732508c29a896fb15a53cdf660e3e6cc91e462",
       "data_manifest_path": "data/processed/data_manifest.json",
-      "data_manifest_sha256": "688fb853df881a9c820bf7e05af7df2c8ad49cc9ec3c2437cc1937fa64c7f12d",
+      "data_manifest_sha256": "f1e0707f43a253114f9b6294fea2fcb2b04caae5eaf0413b1955f13e1d528cb5",
       "day5_summary_path": "outputs/runs/day5/final_summary.json",
       "day5_summary_sha256": "ae075f25e4bf65605e31f9cf888aff608097d0c9db0e2d423173edf87d281fee",
       "e09_summary_path": "outputs/runs/day6/bucket_sweep_summary.json",
@@ -67,7 +67,8 @@
       "train_wall_sec": 33.46812600000703,
       "timing_boundary": "vectorize_train + fit_classifier (scikit-learn, Windows)",
       "peak_rss_mb": null,
-      "run_dir": "outputs/runs/day5/e01-final"
+      "run_dir": "outputs/runs/day5/e01-final",
+      "vs_paper": null
     },
     {
       "part": "A (Baseline)",
@@ -88,7 +89,8 @@
       "train_wall_sec": 393.05622980000044,
       "timing_boundary": "vectorize_train + fit_classifier (scikit-learn, Windows)",
       "peak_rss_mb": null,
-      "run_dir": "outputs/runs/day5/e02-final"
+      "run_dir": "outputs/runs/day5/e02-final",
+      "vs_paper": null
     },
     {
       "part": "A (Official C++)",
@@ -109,7 +111,11 @@
       "train_wall_sec": 13.897784000000684,
       "timing_boundary": "C++ fasttext supervised CLI wall (Windows, 1 thread)",
       "peak_rss_mb": 142.1,
-      "run_dir": "outputs/runs/day5/e03-final-seed42"
+      "run_dir": "outputs/runs/day5/e03-final-seed42",
+      "vs_paper": {
+        "abs_pp": -0.2631578947368354,
+        "rel_pct": -0.2876042565429895
+      }
     },
     {
       "part": "A (Official C++)",
@@ -130,7 +136,11 @@
       "train_wall_sec": 14.215683799993712,
       "timing_boundary": "C++ fasttext supervised CLI wall (Windows, 1 thread)",
       "peak_rss_mb": 142.1,
-      "run_dir": "outputs/runs/day5/e03-final-seed43"
+      "run_dir": "outputs/runs/day5/e03-final-seed43",
+      "vs_paper": {
+        "abs_pp": -0.2631578947368354,
+        "rel_pct": -0.2876042565429895
+      }
     },
     {
       "part": "A (Official C++)",
@@ -151,7 +161,11 @@
       "train_wall_sec": 14.684541299997363,
       "timing_boundary": "C++ fasttext supervised CLI wall (Windows, 1 thread)",
       "peak_rss_mb": 142.08,
-      "run_dir": "outputs/runs/day5/e03-final-seed44"
+      "run_dir": "outputs/runs/day5/e03-final-seed44",
+      "vs_paper": {
+        "abs_pp": -0.23684210526315042,
+        "rel_pct": -0.25884383088868895
+      }
     },
     {
       "part": "A (Official C++)",
@@ -172,7 +186,11 @@
       "train_wall_sec": 21.394046799992793,
       "timing_boundary": "C++ fasttext supervised CLI wall (Windows, 1 thread)",
       "peak_rss_mb": 521.26,
-      "run_dir": "outputs/runs/day5/e04-final-seed42"
+      "run_dir": "outputs/runs/day5/e04-final-seed42",
+      "vs_paper": {
+        "abs_pp": -0.7368421052631504,
+        "rel_pct": -0.7965860597439465
+      }
     },
     {
       "part": "A (Official C++)",
@@ -193,7 +211,11 @@
       "train_wall_sec": 12.953614099998958,
       "timing_boundary": "C++ fasttext supervised CLI wall (Windows, 1 thread)",
       "peak_rss_mb": 521.23,
-      "run_dir": "outputs/runs/day5/e04-final-seed43"
+      "run_dir": "outputs/runs/day5/e04-final-seed43",
+      "vs_paper": {
+        "abs_pp": -0.776315789473685,
+        "rel_pct": -0.8392603129445243
+      }
     },
     {
       "part": "A (Official C++)",
@@ -214,7 +236,11 @@
       "train_wall_sec": 8.077382799994666,
       "timing_boundary": "C++ fasttext supervised CLI wall (Windows, 1 thread)",
       "peak_rss_mb": 521.2,
-      "run_dir": "outputs/runs/day5/e04-final-seed44"
+      "run_dir": "outputs/runs/day5/e04-final-seed44",
+      "vs_paper": {
+        "abs_pp": -0.8026315789473699,
+        "rel_pct": -0.8677098150782377
+      }
     },
     {
       "part": "B (PyTorch)",
@@ -235,7 +261,11 @@
       "train_wall_sec": 162.7059,
       "timing_boundary": "end-to-end subprocess wall (PyTorch CPU, WSL2, 1 thread)",
       "peak_rss_mb": 564.44,
-      "run_dir": "outputs/runs/b10/E06_seed42_44f336c2_a1_20261205T212459"
+      "run_dir": "outputs/runs/b10/E06_seed42_44f336c2_a1_20261205T212459",
+      "vs_paper": {
+        "abs_pp": -0.27631578947368496,
+        "rel_pct": -0.3019844693701475
+      }
     },
     {
       "part": "B (PyTorch)",
@@ -256,7 +286,11 @@
       "train_wall_sec": 159.7005,
       "timing_boundary": "end-to-end subprocess wall (PyTorch CPU, WSL2, 1 thread)",
       "peak_rss_mb": 567.39,
-      "run_dir": "outputs/runs/b10/E06_seed43_7c43c160_a1_20261205T212743"
+      "run_dir": "outputs/runs/b10/E06_seed43_7c43c160_a1_20261205T212743",
+      "vs_paper": {
+        "abs_pp": -0.3026315789473699,
+        "rel_pct": -0.330744895024448
+      }
     },
     {
       "part": "B (PyTorch)",
@@ -277,7 +311,11 @@
       "train_wall_sec": 157.5585,
       "timing_boundary": "end-to-end subprocess wall (PyTorch CPU, WSL2, 1 thread)",
       "peak_rss_mb": 580.42,
-      "run_dir": "outputs/runs/b10/E06_seed44_149d7be4_a1_20261205T213023"
+      "run_dir": "outputs/runs/b10/E06_seed44_149d7be4_a1_20261205T213023",
+      "vs_paper": {
+        "abs_pp": -0.1315789473684248,
+        "rel_pct": -0.14380212827150252
+      }
     },
     {
       "part": "B (PyTorch)",
@@ -298,7 +336,11 @@
       "train_wall_sec": 172.2391,
       "timing_boundary": "end-to-end subprocess wall (PyTorch CPU, WSL2, 1 thread)",
       "peak_rss_mb": 1126.17,
-      "run_dir": "outputs/runs/b10/E07_seed42_b4d16dfe_a1_20261205T213302"
+      "run_dir": "outputs/runs/b10/E07_seed42_b4d16dfe_a1_20261205T213302",
+      "vs_paper": {
+        "abs_pp": -0.8947368421052602,
+        "rel_pct": -0.9672830725462273
+      }
     },
     {
       "part": "B (PyTorch)",
@@ -319,7 +361,11 @@
       "train_wall_sec": 176.7669,
       "timing_boundary": "end-to-end subprocess wall (PyTorch CPU, WSL2, 1 thread)",
       "peak_rss_mb": 1127.77,
-      "run_dir": "outputs/runs/b10/E07_seed43_f746466b_a1_20261205T213558"
+      "run_dir": "outputs/runs/b10/E07_seed43_f746466b_a1_20261205T213558",
+      "vs_paper": {
+        "abs_pp": -0.7894736842105203,
+        "rel_pct": -0.8534850640113733
+      }
     },
     {
       "part": "B (PyTorch)",
@@ -340,7 +386,11 @@
       "train_wall_sec": 190.3536,
       "timing_boundary": "end-to-end subprocess wall (PyTorch CPU, WSL2, 1 thread)",
       "peak_rss_mb": 1127.25,
-      "run_dir": "outputs/runs/b10/E07_seed44_e632a0dc_a1_20261205T213859"
+      "run_dir": "outputs/runs/b10/E07_seed44_e632a0dc_a1_20261205T213859",
+      "vs_paper": {
+        "abs_pp": -0.8684210526315752,
+        "rel_pct": -0.9388335704125138
+      }
     }
   ],
   "aggregates": {
@@ -565,6 +615,62 @@
     "mean_delta_pp": 0.385964912280708,
     "sample_std_delta_pp_ddof1": 0.12505769674897596,
     "note": "Paired delta std (ddof=1) reflects seed-to-seed variance of (E07-E06), distinct from per-model std; n=3 seeds is descriptive and not a statistical significance test."
+  },
+  "paired_contrasts": {
+    "E04_minus_E03": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "delta_pp": 0.526315789473685,
+          "delta_macro_f1": 0.005270340013242003
+        },
+        {
+          "seed": 43,
+          "delta_pp": 0.4868421052631504,
+          "delta_macro_f1": 0.004911632714595493
+        },
+        {
+          "seed": 44,
+          "delta_pp": 0.4342105263157805,
+          "delta_macro_f1": 0.004402366784743372
+        }
+      ],
+      "delta_pp": {
+        "mean": 0.482456140350872,
+        "std_ddof1": 0.04620900768795529
+      },
+      "delta_macro_f1": {
+        "mean": 0.004861446504193623,
+        "std_ddof1": 0.00043615750954610383
+      }
+    },
+    "E07_minus_E06": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "delta_pp": 0.3815789473684248,
+          "delta_macro_f1": 0.0038275775336451545
+        },
+        {
+          "seed": 43,
+          "delta_pp": 0.5131578947368496,
+          "delta_macro_f1": 0.005187165092173651
+        },
+        {
+          "seed": 44,
+          "delta_pp": 0.2631578947368496,
+          "delta_macro_f1": 0.002648419188320039
+        }
+      ],
+      "delta_pp": {
+        "mean": 0.385964912280708,
+        "std_ddof1": 0.12505769674897596
+      },
+      "delta_macro_f1": {
+        "mean": 0.0038877206047129484,
+        "std_ddof1": 0.0012704410977418326
+      }
+    }
   },
   "b_vs_a": {
     "unigram_E06_vs_E03": {

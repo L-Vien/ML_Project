@@ -126,6 +126,13 @@ def _collect_part_b_runs(
                 raise FileNotFoundError(f"Missing artifact {req} for {r['run_id']}")
 
         cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+        prov = json.loads(prov_path.read_text(encoding="utf-8"))
+        for key, expected in (("run_id", r["run_id"]), ("experiment_id", exp_id), ("seed", seed), ("stage", "final")):
+            if prov.get(key) != expected:
+                raise ValueError(f"Provenance {key} mismatch in {prov_path}")
+        if prov.get("eval_file_sha256") != sha256_file(test_path):
+            raise ValueError(f"Provenance test hash mismatch in {prov_path}")
+
         if cfg.get("stage") != "final" or cfg.get("train_split") != "train_full" or cfg.get("eval_split") != "test":
             raise ValueError(f"Incompatible stage/splits in {cfg_path}")
         if int(cfg["seed"]) != seed or abs(float(cfg["lr"]) - locked_lr) > 1e-12:
@@ -141,7 +148,7 @@ def _collect_part_b_runs(
         cm = recomputed["confusion_matrix"]
         if sum(sum(row) for row in cm) != n_samples:
             raise ValueError(f"Confusion matrix sum mismatch in {r['run_id']}")
-        if abs(float(recomputed["accuracy"]) - float(stored_metrics["accuracy"])) > 1e-12:
+        if any(abs(float(recomputed[k]) - float(stored_metrics[k])) > 1e-12 for k in ("accuracy", "macro_f1")) or recomputed["confusion_matrix"] != stored_metrics["confusion_matrix"]:
             raise ValueError(f"Accuracy mismatch vs metrics.json in {r['run_id']}")
 
         runs.append(
@@ -223,6 +230,9 @@ def _collect_part_a_runs(day5_summary_path: Path, test_path: Path) -> list[dict[
                 "run_dir": str(run_dir.as_posix()),
             }
         )
+    expected = {("E01", None), ("E02", None)} | {(e, s) for e in ("E03", "E04") for s in (42, 43, 44)}
+    if seen_exp_seed != expected:
+        raise ValueError("Incomplete Part A final run set")
     return runs
 
 
@@ -233,6 +243,12 @@ def _collect_e09_bucket_sweep(
     if not e09_summary_path.exists():
         return None
     raw = json.loads(e09_summary_path.read_text(encoding="utf-8"))
+    if raw.get("fit_split") != "train_fit" or raw.get("score_split") != "validation" or sorted(x["value"] for x in raw["results"]) != [100000, 1000000, 5000000, 10000000]:
+        raise ValueError("Invalid E09 protocol")
+    for row in raw["results"]:
+        expected = 1 - row["occupied_buckets"] / raw["distinct_training_bigrams"]
+        if abs(expected - row["collision_fraction"]) > 1e-12:
+            raise ValueError("E09 collision mismatch")
     rows_out: list[dict[str, Any]] = []
     for item in raw.get("results", []):
         bucket_val = int(item["value"])
@@ -291,7 +307,8 @@ def _generate_e09_chart(e09_data: dict[str, Any] | None, out_dir: Path) -> str |
     axes[0].set_xticks(x)
     axes[0].set_xticklabels(labels, rotation=15)
     axes[0].set_ylabel("Validation Accuracy (%)")
-    axes[0].set_xlabel("Bucket Size")
+    axes[0].set_xlabel("Bucket size (categorical spacing)")
+    axes[0].set_ylim(min(accs) - .08, max(accs) + .12)
     axes[0].set_title("E09 Bucket Sweep — Validation Accuracy (seed=42)")
     axes[0].grid(alpha=0.3)
     for i, a in enumerate(accs):
@@ -299,12 +316,12 @@ def _generate_e09_chart(e09_data: dict[str, Any] | None, out_dir: Path) -> str |
 
     ax2 = axes[1].twinx()
     bars = axes[1].bar(x, cols, width=0.45, color="#e67e22", alpha=0.8, label="Collision Fraction (%)")
-    line = ax2.plot(x, sizes, marker="s", color="#8e44ad", linewidth=2.0, label="model.bin Size (MB)")
+    line = ax2.plot(x, sizes, marker="s", color="#8e44ad", linewidth=2.0, label="model.bin Size (MiB)")
     axes[1].set_xticks(x)
     axes[1].set_xticklabels(labels, rotation=15)
     axes[1].set_ylabel("Collision Fraction (%)", color="#d35400")
-    ax2.set_ylabel("model.bin Size (MB)", color="#8e44ad")
-    axes[1].set_xlabel("Bucket Size")
+    ax2.set_ylabel("model.bin Size (MiB)", color="#8e44ad")
+    axes[1].set_xlabel("Bucket size (categorical spacing)")
     axes[1].set_title("E09 Collision Rate vs Model Size")
     axes[1].grid(axis="y", alpha=0.3)
     for b, c in zip(bars, cols):
@@ -476,7 +493,31 @@ def run_compare(
             aggregates["E07"]["accuracy_pct_mean"], aggregates["E04"]["accuracy_pct_mean"]
         )
 
+    paired_all = {}
+    for u, b in (("E03", "E04"), ("E06", "E07")):
+        us = {r["seed"]: r for r in all_runs if r["experiment_id"] == u}
+        bs = {r["seed"]: r for r in all_runs if r["experiment_id"] == b}
+        if us and bs:
+            if us.keys() != bs.keys():
+                raise ValueError("Paired seeds mismatch")
+            pairs = [{"seed": seed, "delta_pp": bs[seed]["accuracy_pct"] - us[seed]["accuracy_pct"],
+                      "delta_macro_f1": bs[seed]["macro_f1"] - us[seed]["macro_f1"]} for seed in sorted(us)]
+            paired_all[b + "_minus_" + u] = {"per_seed": pairs, **{
+                key: {"mean": sum(p[key] for p in pairs)/len(pairs), "std_ddof1": _sample_std([p[key] for p in pairs])}
+                for key in ("delta_pp", "delta_macro_f1")}}
+    for r in all_runs:
+        ref = PAPER_TABLE1_PCT.get(r["experiment_id"])
+        r["vs_paper"] = compute_accuracy_diff(r["accuracy_pct"], ref) if ref else None
     out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "b11_paired_deltas.json").write_text(json.dumps(paired_all, indent=2) + "\n", encoding="utf8")
+    with (out_dir / "b11_per_seed_metrics.csv").open("w", encoding="utf8", newline="") as f:
+        fields = ["experiment_id", "run_id", "seed", "correct", "n_samples", "accuracy_pct", "macro_f1", "diff_pp", "relative_pct"]
+        w = csv.DictWriter(f, fieldnames=fields)
+        w.writeheader()
+        for r in all_runs:
+            row = {k: r[k] for k in fields[:7]}
+            row.update(diff_pp=(r["vs_paper"] or {}).get("abs_pp"), relative_pct=(r["vs_paper"] or {}).get("rel_pct"))
+            w.writerow(row)
     charts = _generate_charts(aggregates, out_dir)
     e09_png = _generate_e09_chart(e09_data, out_dir)
     if e09_png:
@@ -557,6 +598,7 @@ def run_compare(
         "per_run": all_runs,
         "aggregates": aggregates,
         "paired_e07_minus_e06": paired_summary,
+        "paired_contrasts": paired_all,
         "b_vs_a": b_vs_a,
         "e09_bucket_sweep": e09_data,
         "charts": charts,
@@ -602,15 +644,10 @@ def run_compare(
     if b_vs_a:
         for k, d in b_vs_a.items():
             lines.append(f"  {k}: {d['abs_pp']:+.4f} pp ({d['rel_pct']:+.4f}% rel)")
-        if "E03" in aggregates and "E06" in aggregates and aggregates["E03"]["train_wall_sec_median"] > 0:
-            r_uni = aggregates["E06"]["train_wall_sec_median"] / aggregates["E03"]["train_wall_sec_median"]
-            r_bi = aggregates["E07"]["train_wall_sec_median"] / aggregates["E04"]["train_wall_sec_median"]
-            lines.append(
-                f"  Raw median wall ratio (unnormalized OS/boundary): unigram={r_uni:.2f}x, bigram={r_bi:.2f}x (Windows C++ CLI vs WSL2 Python subprocess)."
-            )
     else:
         lines.append("  Part A summary not provided (NEEDS_A).")
 
+    lines += ["", "Paired contrasts (accuracy pp and Macro-F1 on 0-1 scale)", json.dumps(paired_all, indent=2), "Both models were tuned separately. Learning rate differs between unigram and bigram."]
     lines += [
         "",
         "4. E09 Bucket Sweep / Collision:",
@@ -621,7 +658,7 @@ def run_compare(
         for er in e09_data["rows"]:
             lines.append(
                 f"  bucket={er['bucket']:,}: occupied={er['occupied_buckets']:,}, collision={er['collision_fraction']*100:.2f}%, "
-                f"val_acc={er['accuracy_pct']:.4f}% ({er['accuracy_delta_pp']:+.4f} pp vs 10M), model.bin={er['model_bin_mb']:.2f}MB"
+                f"val_acc={er['accuracy_pct']:.4f}% ({er['accuracy_delta_pp']:+.4f} pp vs 10M), model.bin={er['model_bin_mb']:.2f} MiB"
             )
     else:
         lines.append("  Status: NEEDS_A (E09 artifacts not yet provided by Part A; no collision claims made).")

@@ -1,0 +1,38 @@
+{
+  "qa_run_id": "quick_20261214T005003_e31f60",
+  "profile": "quick",
+  "status": "PASS",
+  "exit_code": 0,
+  "pytest_exit_code": 0,
+  "timestamp": "2026-12-14T00:50:03.372159+07:00",
+  "code_commit": null,
+  "dirty_state": null,
+  "python_version": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "dependencies": {
+    "torch": "2.14.1+cpu",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.2",
+    "pytest": "9.2.0",
+    "psutil": "7.2.2",
+    "matplotlib": "3.10.9"
+  },
+  "input_checksums": {},
+  "checks": [
+    {
+      "check_id": "pytest_quick",
+      "status": "PASS",
+      "pytest_exit_code": 0,
+      "junit_summary": {
+        "tests": 44,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "detail": "44 tests passed",
+      "skipped_reason": null
+    }
+  ],
+  "elapsed_sec": 15.9392,
+  "commands_log": "outputs/qa/quick_20261214T005003_e31f60/commands.jsonl",
+  "junit_xml": "outputs/qa/quick_20261214T005003_e31f60/junit.xml"
+}

@@ -27,16 +27,8 @@ from experiments.run_grid import _read_registry
 from minifasttext.fingerprint import sha256_file
 
 CLASS_NAMES = {0: "World", 1: "Sports", 2: "Business", 3: "Sci/Tech"}
-LENGTH_BINS_CONFIG = {
-    "short_le_25": "tokens <= 25",
-    "medium_26_50": "26 <= tokens <= 50",
-    "long_gt_50": "tokens > 50",
-}
-OOV_RATE_BINS_CONFIG = {
-    "oov_0pct": "oov_rate == 0.0",
-    "oov_gt0_le5pct": "0.0 < oov_rate <= 0.05",
-    "oov_gt5pct": "oov_rate > 0.05",
-}
+LENGTH_BINS_CONFIG = {"EMPTY": "0", "1-20": "1..20", "21-40": "21..40", "41-80": "41..80", ">80": ">80"}
+OOV_RATE_BINS_CONFIG = {"EMPTY": "null", "ZERO": "0", "LOW": "(0, .05]", "MID": "(.05, .20]", "HIGH": "(.20, 1]"}
 
 
 def _git_info() -> tuple[str | None, bool | None]:
@@ -122,19 +114,11 @@ def _build_train_vocab(train_full_path: Path) -> set[str]:
 
 
 def _length_bucket(n_tokens: int) -> str:
-    if n_tokens <= 25:
-        return "short_le_25"
-    if n_tokens <= 50:
-        return "medium_26_50"
-    return "long_gt_50"
+    return "EMPTY" if not n_tokens else "1-20" if n_tokens <= 20 else "21-40" if n_tokens <= 40 else "41-80" if n_tokens <= 80 else ">80"
 
 
-def _oov_rate_bucket(oov_rate: float) -> str:
-    if oov_rate <= 0.0:
-        return "oov_0pct"
-    if oov_rate <= 0.05:
-        return "oov_gt0_le5pct"
-    return "oov_gt5pct"
+def _oov_rate_bucket(oov_rate: float | None) -> str:
+    return "EMPTY" if oov_rate is None else "ZERO" if oov_rate == 0 else "LOW" if oov_rate <= .05 else "MID" if oov_rate <= .20 else "HIGH"
 
 
 def _finalize_strata(strata_counts: dict[str, Counter]) -> dict[str, dict[str, Any]]:
@@ -147,8 +131,8 @@ def _finalize_strata(strata_counts: dict[str, Counter]) -> dict[str, dict[str, A
         out[k] = {
             **d,
             "total": total,
-            "a_error_rate": (a_err / total) if total else 0.0,
-            "b_error_rate": (b_err / total) if total else 0.0,
+            "a_error_rate": (a_err / total) if total else None,
+            "b_error_rate": (b_err / total) if total else None,
         }
     return out
 
@@ -200,7 +184,7 @@ def compare_pair_by_sample_id(
         by_len[_length_bucket(len(tokens))][g] += 1
 
         n_oov = sum(1 for t in tokens if t not in train_vocab)
-        oov_rate = (n_oov / len(tokens)) if tokens else 0.0
+        oov_rate = (n_oov / len(tokens)) if tokens else None
         by_oov["has_oov" if n_oov > 0 else "no_oov"][g] += 1
         by_oov_rate[_oov_rate_bucket(oov_rate)][g] += 1
 
@@ -227,7 +211,7 @@ def compare_pair_by_sample_id(
                     f"{name_b}_pred": pred_b[sid],
                     "n_tokens": len(tokens),
                     "n_oov_tokens": len(oov_tokens),
-                    "oov_rate": round(len(oov_tokens) / len(tokens), 6) if tokens else 0.0,
+                    "oov_rate": round(len(oov_tokens) / len(tokens), 6) if tokens else None,
                     "oov_sample": oov_tokens[:5],
                     "text_truncated": truncated,
                     "text_snippet": full_text[:160],
@@ -291,6 +275,8 @@ def run_error_analysis(
     train_full_path: Path,
     out_dir: Path,
     required_seeds: tuple[int, ...] = (42, 43, 44),
+    e09_summary_path: Path = Path("outputs/runs/day6/bucket_sweep_summary.json"),
+    val_path: Path = Path("data/processed/validation.jsonl"),
 ) -> dict[str, Any]:
     gold_by_id = _load_jsonl_by_id(test_path)
     train_vocab = _build_train_vocab(train_full_path)
@@ -298,12 +284,24 @@ def run_error_analysis(
 
     part_b_per_seed: dict[str, Any] = {}
     used_run_ids: list[str] = []
+    sample_rows = []
     for seed in required_seeds:
         e06_rid, e06_dir = b_runs[f"E06_seed{seed}"]
         e07_rid, e07_dir = b_runs[f"E07_seed{seed}"]
         used_run_ids.extend([e06_rid, e07_rid])
         e06_preds = _load_preds_by_id(e06_dir / "predictions.csv", gold_by_id, expected_run_id=e06_rid)
         e07_preds = _load_preds_by_id(e07_dir / "predictions.csv", gold_by_id, expected_run_id=e07_rid)
+        for sid, rec in sorted(gold_by_id.items()):
+            y = int(rec["label"])
+            pa, pb = e06_preds[sid], e07_preds[sid]
+            tokens = str(rec["text"]).split()
+            n_oov = sum(t not in train_vocab for t in tokens)
+            rate = n_oov / len(tokens) if tokens else None
+            group = ("both_right" if pb == y else "a_right_b_wrong") if pa == y else ("a_wrong_b_right" if pb == y else "both_wrong")
+            sample_rows.append(dict(seed=seed, sample_id=sid, gold=y, pred_E06=pa, pred_E07=pb,
+                correct_E06=pa == y, correct_E07=pb == y, group=group, lexical_token_count=len(tokens),
+                oov_count=n_oov, oov_ratio=rate, length_bin=_length_bucket(len(tokens)),
+                oov_bin=_oov_rate_bucket(rate), run_id_E06=e06_rid, run_id_E07=e07_rid))
         part_b_per_seed[f"seed_{seed}"] = compare_pair_by_sample_id(
             gold_by_id,
             e06_preds,
@@ -338,10 +336,26 @@ def run_error_analysis(
         }
 
     out_dir.mkdir(parents=True, exist_ok=True)
+    with (out_dir / "b11_per_sample_errors.csv").open("w", encoding="utf8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(sample_rows[0]))
+        writer.writeheader()
+        writer.writerows(sample_rows)
+    for key, filename in (("by_class", "class"), ("by_length_bucket", "length"), ("by_oov_rate_bucket", "oov")):
+        rows = [dict(seed=int(sk.split("_")[1]), stratum=bin_name, **counts)
+                for sk, result in part_b_per_seed.items() for bin_name, counts in result[key].items()]
+        with (out_dir / f"b11_errors_by_{filename}.csv").open("w", encoding="utf8", newline="") as f:
+            fields = list(dict.fromkeys(k for row in rows for k in row))
+            writer = csv.DictWriter(f, fieldnames=fields)
+            writer.writeheader()
+            writer.writerows(rows)
+    from evaluation.compare import _collect_e09_bucket_sweep
+    e09 = _collect_e09_bucket_sweep(e09_summary_path, val_path) if val_path.exists() else None
+    e09_status = "COMPLETE_EXPLORATORY_1SEED" if e09 else "NEEDS_A"
     first_seed_key = f"seed_{required_seeds[0]}"
 
     ex_csv = out_dir / "b11_error_examples.csv"
     ex_fields = [
+        "seed", "run_id_E06", "run_id_E07",
         "group",
         "sample_id",
         "true_label",
@@ -361,7 +375,7 @@ def run_error_analysis(
         w.writeheader()
         for g in ("a_wrong_b_right", "a_right_b_wrong", "both_wrong"):
             for ex in part_b_per_seed[first_seed_key]["examples_first_5_sorted"][g]:
-                row_out = dict(ex)
+                row_out = dict(ex, seed=required_seeds[0], run_id_E06=b_runs[f"E06_seed{required_seeds[0]}"][0], run_id_E07=b_runs[f"E07_seed{required_seeds[0]}"][0])
                 row_out["oov_sample"] = "|".join(ex["oov_sample"])
                 w.writerow(row_out)
 
@@ -414,7 +428,7 @@ def run_error_analysis(
         "scope": {
             "part_b_core": "COMPLETE",
             "part_a_seed42": "COMPLETE" if part_a_seed42 else "NEEDS_A",
-            "e09_bucket_collision": "NEEDS_A",
+            "e09_bucket_collision": e09_status,
         },
         "reproduce_command": "python -m evaluation.error_analysis",
     }
@@ -470,7 +484,7 @@ def run_error_analysis(
         ]
     else:
         lines += ["", "3. Part A cross-implementation: NEEDS_A (Day 5 Part A predictions not present)."]
-    lines += ["", "4. E09 Bucket Collision: NEEDS_A (E09 artifacts not present)."]
+    lines += ["", f"4. E09 Bucket Collision {e09_status}. See b11_comparison_report.txt for validated collision data."]
     (out_dir / "b11_error_report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return payload
 
@@ -481,10 +495,13 @@ def main() -> int:
     parser.add_argument("--day5-dir", default="outputs/runs/day5")
     parser.add_argument("--test", default="data/processed/test.jsonl")
     parser.add_argument("--train-full", default="data/processed/train_full.jsonl")
+    parser.add_argument("--e09-summary", default="outputs/runs/day6/bucket_sweep_summary.json")
+    parser.add_argument("--val", default="data/processed/validation.jsonl")
     parser.add_argument("--out", default="outputs/error_analysis")
     args = parser.parse_args()
 
     res = run_error_analysis(
+        e09_summary_path=Path(args.e09_summary), val_path=Path(args.val),
         registry_path=Path(args.registry),
         day5_dir=Path(args.day5_dir),
         test_path=Path(args.test),
