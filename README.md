@@ -75,6 +75,8 @@ Run `python -m experiments.run_day5 --plan` to verify the Day 4 lock, data, and 
 
 ## Day 6 — E09 word bigram bucket sweep
 
+The accepted E09 scope is an exploratory validation study with seed 42. See the [joint-plan scope decision](docs/e09_scope_decision.md) and [versioned protocol](docs/e09_scope_v2.json) for the approved change from the earlier five-bucket, full-training proposal.
+
 ```powershell
 python -m experiments.run_bucket_sweep
 ```

@@ -193,7 +193,14 @@
         "docs/b11_qa/quick_qa_report.json"
       ],
       "delivery_manifest": "manifests/b11_delivery.json",
-      "publication_status": "BRANCH_finish/b11-handoff"
+      "publication_status": "BRANCH_finish/b11-handoff",
+      "e09_scope": {
+        "version": 2,
+        "status": "ACCEPTED_EXPLORATORY_SCOPE",
+        "decision": "docs/e09_scope_decision.md",
+        "protocol": "docs/e09_scope_v2.json",
+        "new_training_required": false
+      }
     },
     "B12": {
       "name": "Cross-run, explanation, and final handoff",
