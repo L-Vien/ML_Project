@@ -1,0 +1,7 @@
+experiment_id,part,n_runs,accuracy_pct_mean,accuracy_pct_std_ddof1,macro_f1_mean,macro_f1_std_ddof1,paper_table1_pct,diff_vs_paper_pp,diff_vs_paper_rel_pct,train_wall_sec_median,peak_rss_mb_max,timing_boundary
+E01,A (Baseline),1,91.4211,,0.914065,,,,,33.47,,"vectorize_train + fit_classifier (scikit-learn, Windows)"
+E02,A (Baseline),1,92.3684,,0.923467,,,,,393.06,,"vectorize_train + fit_classifier (scikit-learn, Windows)"
+E03,A (Official C++),3,91.2456,0.0152,0.912262,0.000129,91.5,-0.2544,-0.2780,14.22,142.10,"C++ fasttext supervised CLI wall (Windows, 1 thread)"
+E06,B (PyTorch),3,91.2632,0.0921,0.912453,0.000916,91.5,-0.2368,-0.2588,159.70,580.42,"end-to-end subprocess wall (PyTorch CPU, WSL2, 1 thread)"
+E04,A (Official C++),3,91.7281,0.0331,0.917123,0.000328,92.5,-0.7719,-0.8345,12.95,521.26,"C++ fasttext supervised CLI wall (Windows, 1 thread)"
+E07,B (PyTorch),3,91.6491,0.0548,0.916340,0.000557,92.5,-0.8509,-0.9199,176.77,1127.77,"end-to-end subprocess wall (PyTorch CPU, WSL2, 1 thread)"
