@@ -2,10 +2,7 @@
 from pathlib import Path
 import json
 import hashlib
-import csv
 from collections import Counter
-from evaluation.compare import run_compare
-from evaluation.error_analysis import run_error_analysis
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -16,16 +13,16 @@ def main():
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
     if args.verify:
-        manifest = json.loads(Path("manifests/b11_delivery.json").read_text())
+        manifest = json.loads(Path("manifests/b11_delivery.json").read_text(encoding="utf-8"))
         for entry in manifest["inputs"] + manifest["outputs"]:
             p = Path(entry["path"])
             if not p.is_file() or p.stat().st_size != entry["bytes"] or digest(p) != entry["sha256"]:
                 raise ValueError(f"Delivery checksum mismatch for {p}")
         print("B11 delivery input and output hashes verified")
         return
-    comp = json.loads(Path("outputs/summary/b11_comparison.json").read_text())
-    err = json.loads(Path("outputs/error_analysis/b11_error_analysis.json").read_text())
-    records = [json.loads(line) for line in Path("data/processed/train_fit.jsonl").open()]
+    comp = json.loads(Path("outputs/summary/b11_comparison.json").read_text(encoding="utf-8"))
+    err = json.loads(Path("outputs/error_analysis/b11_error_analysis.json").read_text(encoding="utf-8"))
+    records = [json.loads(line) for line in Path("data/processed/train_fit.jsonl").open(encoding="utf-8")]
     from minifasttext.hashing import fnv1a_32_fasttext, to_int32
     pairs = set()
     for rec in records:
@@ -44,7 +41,7 @@ def main():
         collision.append(dict(bucket=bucket, M=len(pairs), U=len(counts),
             buckets_with_multiple_types=sum(v>1 for v in counts.values()),
             example_bucket_zero_based=target, example_pairs=example))
-    Path("outputs/summary/b11_collision_details.json").write_text(json.dumps(collision,indent=2)+"\n")
+    Path("outputs/summary/b11_collision_details.json").write_text(json.dumps(collision,indent=2)+"\n", encoding="utf-8")
     paths = set()
     for r in comp["per_run"]:
         for p in Path(r["run_dir"]).glob("*"):
@@ -66,7 +63,7 @@ def main():
         outputs=[dict(path=p.as_posix(),bytes=p.stat().st_size,sha256=digest(p))
                  for folder in ("outputs/summary","outputs/error_analysis")
                  for p in sorted(Path(folder).glob("b11_*"))])
-    Path("manifests/b11_delivery.json").write_text(json.dumps(result,indent=2)+"\n")
+    Path("manifests/b11_delivery.json").write_text(json.dumps(result,indent=2)+"\n", encoding="utf-8")
 
 if __name__ == "__main__":
     main()
