@@ -1,5 +1,5 @@
 B11 Quantitative Comparison Report — AG News CSV (Xiang Zhang) (7600 test samples)
-Generated: 2026-12-09T08:24:08.037220+00:00
+Generated: 2026-12-13T17:27:18.388628+00:00
 
 1. Aggregated Test Accuracy & Macro-F1:
   E01 [A (Baseline)]: acc=91.4211% (1 run), macro_f1=0.914065, median_wall=33.47s (vectorize_train + fit_classifier (scikit-learn, Windows))
@@ -18,15 +18,73 @@ Generated: 2026-12-09T08:24:08.037220+00:00
 3. Direct Part B (PyTorch) vs Part A (Official C++):
   unigram_E06_vs_E03: +0.0175 pp (+0.0192% rel)
   bigram_E07_vs_E04: -0.0789 pp (-0.0861% rel)
-  Raw median wall ratio (unnormalized OS/boundary): unigram=11.23x, bigram=13.65x (Windows C++ CLI vs WSL2 Python subprocess).
+
+Paired contrasts (accuracy pp and Macro-F1 on 0-1 scale)
+{
+  "E04_minus_E03": {
+    "per_seed": [
+      {
+        "seed": 42,
+        "delta_pp": 0.526315789473685,
+        "delta_macro_f1": 0.005270340013242003
+      },
+      {
+        "seed": 43,
+        "delta_pp": 0.4868421052631504,
+        "delta_macro_f1": 0.004911632714595493
+      },
+      {
+        "seed": 44,
+        "delta_pp": 0.4342105263157805,
+        "delta_macro_f1": 0.004402366784743372
+      }
+    ],
+    "delta_pp": {
+      "mean": 0.482456140350872,
+      "std_ddof1": 0.04620900768795529
+    },
+    "delta_macro_f1": {
+      "mean": 0.004861446504193623,
+      "std_ddof1": 0.00043615750954610383
+    }
+  },
+  "E07_minus_E06": {
+    "per_seed": [
+      {
+        "seed": 42,
+        "delta_pp": 0.3815789473684248,
+        "delta_macro_f1": 0.0038275775336451545
+      },
+      {
+        "seed": 43,
+        "delta_pp": 0.5131578947368496,
+        "delta_macro_f1": 0.005187165092173651
+      },
+      {
+        "seed": 44,
+        "delta_pp": 0.2631578947368496,
+        "delta_macro_f1": 0.002648419188320039
+      }
+    ],
+    "delta_pp": {
+      "mean": 0.385964912280708,
+      "std_ddof1": 0.12505769674897596
+    },
+    "delta_macro_f1": {
+      "mean": 0.0038877206047129484,
+      "std_ddof1": 0.0012704410977418326
+    }
+  }
+}
+Both models were tuned separately. Learning rate differs between unigram and bigram.
 
 4. E09 Bucket Sweep / Collision:
   Single-seed (seed=42) exploratory sweep on validation (12,000 samples); only bucket varies.
   Distinct training bigrams: 1,330,415; collision_definition: (distinct training bigrams - occupied buckets) / distinct training bigrams
-  bucket=100,000: occupied=100,000, collision=92.48%, val_acc=91.6167% (-0.4833 pp vs 10M), model.bin=12.26MB
-  bucket=1,000,000: occupied=735,834, collision=44.69%, val_acc=91.9750% (-0.1250 pp vs 10M), model.bin=46.59MB
-  bucket=5,000,000: occupied=1,168,357, collision=12.18%, val_acc=92.0583% (-0.0417 pp vs 10M), model.bin=199.18MB
-  bucket=10,000,000: occupied=1,245,809, collision=6.36%, val_acc=92.1000% (+0.0000 pp vs 10M), model.bin=389.91MB
+  bucket=100,000: occupied=100,000, collision=92.48%, val_acc=91.6167% (-0.4833 pp vs 10M), model.bin=12.26 MiB
+  bucket=1,000,000: occupied=735,834, collision=44.69%, val_acc=91.9750% (-0.1250 pp vs 10M), model.bin=46.59 MiB
+  bucket=5,000,000: occupied=1,168,357, collision=12.18%, val_acc=92.0583% (-0.0417 pp vs 10M), model.bin=199.18 MiB
+  bucket=10,000,000: occupied=1,245,809, collision=6.36%, val_acc=92.1000% (+0.0000 pp vs 10M), model.bin=389.91 MiB
 
 5. Observations, Hypotheses, and Uncontrolled Factors:
   - Observed: Dataset is AG News CSV (Xiang Zhang); all metrics recomputed from predictions.csv with confusion matrix sums matching sample counts.

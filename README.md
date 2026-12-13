@@ -172,3 +172,24 @@ python -m qa.run --profile b09
 ├── tests/                      # Unit tests (Q01-Q14), integration smoke, and Day 1 fixtures
 └── docs/                       # Step tracking (b_status.json), decisions log, and WSL2 lockfile
 ```
+
+## B10 results and B11 reproducible analysis
+
+Six B10 final prediction sets are included under outputs/runs/b10. Checkpoints remain outside this delivery. These results used train_full, seeds 42/43/44, five epochs, one CPU thread and batch size one. Validation selected learning rates 0.1 for E06 and 0.25 for E07.
+
+Prepare the data using the Python 3.12 PowerShell instructions above, keeping the original split hashes. Run analysis using the existing WSL2 B environment with dependencies pinned in docs/requirements_b_wsl2.lock.txt, or an equivalent Python environment installed from that lock. The WSL environment used for QA has Python 3.10.12. A bare Python 3.10 installation cannot execute the current prepare_ag_news.py because it uses hashlib.file_digest.
+
+From the repository root in the analysis environment, run the following commands sequentially.
+
+```bash
+python -B -m evaluation.compare
+python -B -m evaluation.error_analysis
+python -B -m evaluation.b11_delivery
+python -B -m evaluation.b11_delivery --verify
+python -B -m qa.run --profile b11 --out-root outputs/qa
+python -B -m qa.run --profile quick --out-root outputs/qa
+```
+
+Data preparation is needed once. Analysis uses predictions and canonical gold, without loading checkpoints or training. The delivery command additionally counts collision details from train_fit and writes manifests/b11_delivery.json, which lists all input and output hashes. Verify these hashes after retrieving files. Keep historical metadata unchanged when investigating LF/CRLF differences.
+
+Comparison outputs are in outputs/summary, per-sample and stratified errors in outputs/error_analysis. See docs/b11_handoff.md for interpretation, deviations from the earlier protocol, limitations and responsibilities for the group report. B11 QA recreates outputs in a temporary folder so stale reports cannot satisfy the retrieval check. B12 is excluded.

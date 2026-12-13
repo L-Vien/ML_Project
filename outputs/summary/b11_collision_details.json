@@ -1,0 +1,106 @@
+[
+  {
+    "bucket": 100000,
+    "M": 1330415,
+    "U": 100000,
+    "buckets_with_multiple_types": 99999,
+    "example_bucket_zero_based": 0,
+    "example_pairs": [
+      [
+        "and",
+        "tourists"
+      ],
+      [
+        "c,",
+        "which"
+      ],
+      [
+        "deal",
+        "manchester"
+      ],
+      [
+        "empty",
+        "and"
+      ],
+      [
+        "falsify",
+        "its"
+      ],
+      [
+        "for",
+        "\"longhorn\""
+      ],
+      [
+        "of",
+        "inaction,"
+      ],
+      [
+        "red",
+        "flags"
+      ],
+      [
+        "stocks",
+        "sink,"
+      ],
+      [
+        "train",
+        "crash'"
+      ]
+    ]
+  },
+  {
+    "bucket": 1000000,
+    "M": 1330415,
+    "U": 735834,
+    "buckets_with_multiple_types": 383606,
+    "example_bucket_zero_based": 5,
+    "example_pairs": [
+      [
+        "conference",
+        "(reuters)"
+      ],
+      [
+        "ncaa",
+        "women"
+      ],
+      [
+        "supporters",
+        "</s>"
+      ]
+    ]
+  },
+  {
+    "bucket": 5000000,
+    "M": 1330415,
+    "U": 1168357,
+    "buckets_with_multiple_types": 148329,
+    "example_bucket_zero_based": 6,
+    "example_pairs": [
+      [
+        "that",
+        "actor,"
+      ],
+      [
+        "the",
+        "trees"
+      ]
+    ]
+  },
+  {
+    "bucket": 10000000,
+    "M": 1330415,
+    "U": 1245809,
+    "buckets_with_multiple_types": 80932,
+    "example_bucket_zero_based": 32,
+    "example_pairs": [
+      [
+        "chilean",
+        "carried"
+      ],
+      [
+        "severe",
+        "trade"
+      ]
+    ]
+  }
+]

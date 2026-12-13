@@ -84,7 +84,7 @@ def _write_fixture_suite(tmp_path: Path):
             ),
             encoding="utf-8",
         )
-        (rdir / "provenance.json").write_text(json.dumps({"stage": "final"}), encoding="utf-8")
+        (rdir / "provenance.json").write_text(json.dumps({"stage": "final", "run_id": rid, "experiment_id": exp_id, "seed": seed, "eval_file_sha256": __import__("hashlib").sha256(gold_path.read_bytes()).hexdigest()}), encoding="utf-8")
         p_csv = rdir / "predictions.csv"
         with p_csv.open("w", encoding="utf-8", newline="") as f:
             w = csv.writer(f)
@@ -203,3 +203,59 @@ def test_negative_missing_train_vocab_rejected_f05(tmp_path: Path):
             out_dir=tmp_path / "out_err",
             required_seeds=(42, 43),
         )
+
+def test_bins_and_sample_std_boundaries():
+    from evaluation.error_analysis import _length_bucket, _oov_rate_bucket
+    from evaluation.compare import _sample_std
+    assert [_length_bucket(x) for x in (0, 1, 20, 21, 40, 41, 80, 81)] == ["EMPTY", "1-20", "1-20", "21-40", "21-40", "41-80", "41-80", ">80"]
+    assert [_oov_rate_bucket(x) for x in (None, 0, .05, .050001, .2, .200001, 1)] == ["EMPTY", "ZERO", "LOW", "MID", "MID", "HIGH", "HIGH"]
+    assert _sample_std([90, 91, 92]) == 1
+    assert _sample_std([91]) is None
+
+
+def test_metric_and_provenance_mutations_rejected(tmp_path):
+    gold, _, manifest, lock, registry = _write_fixture_suite(tmp_path)
+    import csv
+    first = next(csv.DictReader(registry.open()))
+    folder = Path(first["run_dir"])
+    metric_file = folder / "metrics.json"
+    metrics = json.loads(metric_file.read_text())
+    metrics["macro_f1"] += .01
+    metric_file.write_text(json.dumps(metrics))
+    with pytest.raises(ValueError, match="Accuracy mismatch"):
+        run_compare(registry, lock, tmp_path/"missing", gold, tmp_path/"out", manifest, required_seeds=(42, 43))
+    metrics["macro_f1"] -= .01
+    metric_file.write_text(json.dumps(metrics))
+    prov_file = folder / "provenance.json"
+    prov = json.loads(prov_file.read_text())
+    prov["seed"] = 99
+    prov_file.write_text(json.dumps(prov))
+    with pytest.raises(ValueError, match="Provenance seed mismatch"):
+        run_compare(registry, lock, tmp_path/"missing", gold, tmp_path/"out", manifest, required_seeds=(42, 43))
+
+def test_pair_shuffle_empty_and_error_identities():
+    from evaluation.error_analysis import compare_pair_by_sample_id
+    gold = {str(i): dict(label=i, text="" if i == 0 else "known unknown unknown") for i in range(4)}
+    a = {"0":0, "1":0, "2":0, "3":3}
+    b = {"3":0, "2":1, "1":1, "0":0}
+    result = compare_pair_by_sample_id(gold,a,b,{"known"})
+    assert result["counts"] == dict(a_wrong_b_right=1,a_right_b_wrong=1,both_wrong=1,both_right=1)
+    assert result == compare_pair_by_sample_id(dict(reversed(list(gold.items()))),dict(reversed(list(a.items()))),b,{"known"})
+    assert result["by_oov_rate_bucket"]["EMPTY"]["total"] == 1
+    assert result["by_oov_rate_bucket"]["HIGH"]["total"] == 3
+    with pytest.raises(ValueError, match="sample_id sets"):
+        compare_pair_by_sample_id(gold,{"0":0},b,{"known"})
+
+
+def test_h2_equal_bags_equal_outputs():
+    import torch
+    from minifasttext.features import encode_features
+    from minifasttext.vocab import build_vocab
+    from minifasttext.model import MiniFastText, collate_feature_bags
+    vocab = build_vocab(["a b c"])
+    model = MiniFastText(vocab.nwords + 100, 10, 4, dtype=torch.float64)
+    with torch.no_grad():
+        model.fc.weight.copy_(torch.arange(40,dtype=torch.float64).reshape(4,10)/40)
+        bags = [encode_features(t,vocab,2,100) for t in ("a b a c a","a c a b a")]
+        logits = model(*collate_feature_bags(bags))
+        assert torch.allclose(logits[0],logits[1],atol=1e-12,rtol=0)
