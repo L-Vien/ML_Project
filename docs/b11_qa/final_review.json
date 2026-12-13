@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-14",
+  "tested_code_commit": "799589bb2156748e1496fff9015ae76cf90f0e1d",
+  "method": "Export tracked source with git archive, provide only four canonical JSONL splits with verified hashes, run in existing B WSL2 environment.",
+  "b11": {
+    "tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "quick": {
+    "tests": 44,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "delivery_hash_verification": "PASS before and after delivery regeneration; regenerated manifest identical to committed manifest",
+  "historical_A_artifacts": "Unchanged after LF/CRLF normalization",
+  "E09": "Accepted exploratory scope v2, no additional training",
+  "B12": "Excluded by user request; no A/B person-to-person cross-run performed",
+  "limitations": [
+    "Existing WSL environment reused, not a new dependency installation.",
+    "No GitHub CI checks configured at review time.",
+    "Original B10 provenance retains dirty training working tree flag.",
+    "E09 uses one seed and validation; matched timing benchmark is outside scope."
+  ]
+}

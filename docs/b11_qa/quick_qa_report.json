@@ -1,12 +1,12 @@
 {
-  "qa_run_id": "quick_20261214T002634_d84174",
+  "qa_run_id": "quick_20261214T005003_e31f60",
   "profile": "quick",
   "status": "PASS",
   "exit_code": 0,
   "pytest_exit_code": 0,
-  "timestamp": "2026-12-14T00:26:34.806111+07:00",
-  "code_commit": "f2a9c6f72250cd7f90c491e372f9feb29a9dd4f8",
-  "dirty_state": true,
+  "timestamp": "2026-12-14T00:50:03.372159+07:00",
+  "code_commit": null,
+  "dirty_state": null,
   "python_version": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
   "dependencies": {
     "torch": "2.14.1+cpu",
@@ -32,7 +32,7 @@
       "skipped_reason": null
     }
   ],
-  "elapsed_sec": 18.5083,
-  "commands_log": "outputs/qa/quick_20261214T002634_d84174/commands.jsonl",
-  "junit_xml": "outputs/qa/quick_20261214T002634_d84174/junit.xml"
+  "elapsed_sec": 15.9392,
+  "commands_log": "outputs/qa/quick_20261214T005003_e31f60/commands.jsonl",
+  "junit_xml": "outputs/qa/quick_20261214T005003_e31f60/junit.xml"
 }
