@@ -33,7 +33,7 @@ def check_fasttext_inputs(data, manifest):
         expected_hash = manifest["splits"][split]["files"][path.relative_to(ROOT).as_posix()]
         hashes[split] = sha256(path)
         if hashes[split] != expected_hash:
-            raise ValueError(f"Checksum mismatch for {path}. Rebuild the Day 1 data.")
+            raise ValueError(f"Checksum mismatch for {path}. Rebuild the prepared data.")
 
         with path.open(encoding="utf-8") as stream:
             for index, (row, line) in enumerate(zip_longest(records, stream), 1):

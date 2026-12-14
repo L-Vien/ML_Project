@@ -102,7 +102,7 @@ def write_predictions_csv(path: Path, rows: list[dict[str, Any]]) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="MiniFastText Predict CLI (B05)")
+    parser = argparse.ArgumentParser(description="MiniFastText Predict CLI")
     parser.add_argument("--checkpoint", required=True, help="Path to checkpoint.pt")
     parser.add_argument("--input", required=True, help="Path to input JSONL")
     parser.add_argument("--out", required=True, help="Output CSV path")

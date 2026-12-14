@@ -201,7 +201,7 @@ def summarize_final(
     )
 
     lines = [
-        "B10 Final 3-Seed Evaluation Report (train_full -> test)",
+        "Final 3-Seed Evaluation Report (train_full -> test)",
         f"Generated: {summary_payload['generated_at']}",
         f"Eval split: test ({eval_path.as_posix()}, sha256={eval_sha})",
         "",
@@ -228,7 +228,7 @@ def summarize_final(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Summarize B10 final 3-seed test runs")
+    parser = argparse.ArgumentParser(description="Summarize final 3-seed test runs")
     parser.add_argument("--registry", default="outputs/pytorch_runs.csv")
     parser.add_argument("--grid", default="configs/pytorch_final.json")
     parser.add_argument("--selection-lock", default="configs/pytorch_selection.json")

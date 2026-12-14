@@ -282,7 +282,7 @@ def run_error_analysis(
     train_vocab = _build_train_vocab(train_full_path)
     b_runs = _collect_validated_b_runs(registry_path, required_seeds=required_seeds)
 
-    part_b_per_seed: dict[str, Any] = {}
+    pytorch_per_seed: dict[str, Any] = {}
     used_run_ids: list[str] = []
     sample_rows = []
     for seed in required_seeds:
@@ -302,7 +302,7 @@ def run_error_analysis(
                 correct_E06=pa == y, correct_E07=pb == y, group=group, lexical_token_count=len(tokens),
                 oov_count=n_oov, oov_ratio=rate, length_bin=_length_bucket(len(tokens)),
                 oov_bin=_oov_rate_bucket(rate), run_id_E06=e06_rid, run_id_E07=e07_rid))
-        part_b_per_seed[f"seed_{seed}"] = compare_pair_by_sample_id(
+        pytorch_per_seed[f"seed_{seed}"] = compare_pair_by_sample_id(
             gold_by_id,
             e06_preds,
             e07_preds,
@@ -344,7 +344,7 @@ def run_error_analysis(
         writer.writerows(sample_rows)
     for key, filename in (("by_class", "class"), ("by_length_bucket", "length"), ("by_oov_rate_bucket", "oov")):
         rows = [dict(seed=int(sk.split("_")[1]), stratum=bin_name, **counts)
-                for sk, result in part_b_per_seed.items() for bin_name, counts in result[key].items()]
+                for sk, result in pytorch_per_seed.items() for bin_name, counts in result[key].items()]
         with (out_dir / f"errors_by_{filename}.csv").open("w", encoding="utf8", newline="") as f:
             fields = list(dict.fromkeys(k for row in rows for k in row))
             writer = csv.DictWriter(f, fieldnames=fields)
@@ -376,12 +376,12 @@ def run_error_analysis(
         w = csv.DictWriter(f, fieldnames=ex_fields)
         w.writeheader()
         for g in ("a_wrong_b_right", "a_right_b_wrong", "both_wrong"):
-            for ex in part_b_per_seed[first_seed_key]["examples_first_5_sorted"][g]:
+            for ex in pytorch_per_seed[first_seed_key]["examples_first_5_sorted"][g]:
                 row_out = dict(ex, seed=required_seeds[0], run_id_E06=b_runs[f"E06_seed{required_seeds[0]}"][0], run_id_E07=b_runs[f"E07_seed{required_seeds[0]}"][0])
                 row_out["oov_sample"] = "|".join(ex["oov_sample"])
                 w.writerow(row_out)
 
-    s_ref = part_b_per_seed[first_seed_key]
+    s_ref = pytorch_per_seed[first_seed_key]
     fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.2))
     grp_names = ["E06 wrong\nE07 right", "E06 right\nE07 wrong", "Both wrong"]
     grp_vals = [s_ref["counts"]["a_wrong_b_right"], s_ref["counts"]["a_right_b_wrong"], s_ref["counts"]["both_wrong"]]
@@ -441,7 +441,7 @@ def run_error_analysis(
         "total_test_samples": len(gold_by_id),
         "train_full_vocab_size": len(train_vocab),
         "manifest": manifest,
-        "pytorch_unigram_vs_bigram": part_b_per_seed,
+        "pytorch_unigram_vs_bigram": pytorch_per_seed,
         "official_unigram_vs_bigram_seed42": official_seed42,
         "cross_implementation_seed42": cross_pytorch_vs_official_seed42,
         "chart": str(chart_path.as_posix()),
@@ -459,7 +459,7 @@ def run_error_analysis(
         "",
         "1. PyTorch (E06 Unigram vs E07 Bigram) across seeds:",
     ]
-    for sk, d in part_b_per_seed.items():
+    for sk, d in pytorch_per_seed.items():
         c = d["counts"]
         lines.append(
             f"  {sk}: E06_wrong/E07_right={c['a_wrong_b_right']}, "
@@ -468,7 +468,7 @@ def run_error_analysis(
             f"(net={d['net_gain_b_minus_a']:+d})"
         )
     lines += ["", f"2. OOV Rate Strata ({first_seed_key}):"]
-    for bk, bv in part_b_per_seed[first_seed_key]["by_oov_rate_bucket"].items():
+    for bk, bv in pytorch_per_seed[first_seed_key]["by_oov_rate_bucket"].items():
         lines.append(
             f"  {bk}: total={bv['total']}, E06_err={bv['a_error_rate']*100:.2f}%, E07_err={bv['b_error_rate']*100:.2f}%"
         )

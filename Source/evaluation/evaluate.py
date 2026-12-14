@@ -265,7 +265,7 @@ def evaluate_files(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Shared Evaluator (B02)")
+    parser = argparse.ArgumentParser(description="Shared Evaluator")
     parser.add_argument("--gold", required=True, help="Path to gold JSONL")
     parser.add_argument("--pred", required=True, help="Path to prediction CSV")
     parser.add_argument("--out", required=True, help="Output directory for metrics.json")

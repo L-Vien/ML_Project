@@ -109,7 +109,7 @@ def load_verified_data(fit_split, score_split):
         or label_map != contract["label_map"]
         or label_map != manifest["label_map"]
     ):
-        raise ValueError("Dataset manifest or label mapping differs from the Day 1 contract")
+        raise ValueError("Dataset manifest or label mapping differs from the dataset contract")
 
     data = {}
     hashes = {}
@@ -119,7 +119,7 @@ def load_verified_data(fit_split, score_split):
         log(f"Checking {path.name} against the manifest...")
         hashes[split] = sha256(path)
         if hashes[split] != info["files"][path.relative_to(ROOT).as_posix()]:
-            raise ValueError(f"Checksum mismatch for {path}. Rebuild the Day 1 data.")
+            raise ValueError(f"Checksum mismatch for {path}. Rebuild the prepared data.")
         data[split] = load_split(path, split, protocol[f"{split}_rows"], info["class_counts"])
         log(f"  {split}: {len(data[split]):,} records verified.")
 

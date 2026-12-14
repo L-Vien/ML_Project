@@ -70,7 +70,7 @@ def _git_info() -> tuple[str | None, bool | None]:
         return None, None
 
 
-def _collect_part_b_runs(
+def _collect_pytorch_runs(
     registry_path: Path,
     lock_path: Path,
     test_path: Path,
@@ -172,7 +172,7 @@ def _collect_part_b_runs(
     return runs
 
 
-def _collect_part_a_runs(official_summary_path: Path, test_path: Path) -> list[dict[str, Any]]:
+def _collect_official_runs(official_summary_path: Path, test_path: Path) -> list[dict[str, Any]]:
     if not official_summary_path.exists():
         return []
     official_results = json.loads(official_summary_path.read_text(encoding="utf-8"))
@@ -403,8 +403,8 @@ def run_compare(
     val_path: Path = Path("data/processed/validation.jsonl"),
     required_seeds: tuple[int, ...] = (42, 43, 44),
 ) -> dict[str, Any]:
-    runs_b = _collect_part_b_runs(registry_path, lock_path, test_path, required_seeds=required_seeds)
-    runs_a = _collect_part_a_runs(official_summary_path, test_path)
+    runs_b = _collect_pytorch_runs(registry_path, lock_path, test_path, required_seeds=required_seeds)
+    runs_a = _collect_official_runs(official_summary_path, test_path)
     e09_data = _collect_e09_bucket_sweep(e09_summary_path, val_path) if val_path.exists() else None
     all_runs = runs_a + runs_b
 

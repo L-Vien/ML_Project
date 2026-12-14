@@ -231,7 +231,7 @@ def lock_selection(
     )
 
     lines = [
-        "B09 Tuning & Selection Report (E06 Unigram, E07 Bigram 10M)",
+        "Tuning & Selection Report (E06 Unigram, E07 Bigram 10M)",
         f"Generated: {summary_json['generated_at']}",
         f"Eval split: {eval_split} ({eval_path.as_posix()}, sha256={eval_sha})",
         "Selection rule: correct_count (int desc) -> macro_f1 (tol 1e-12 desc) -> lr (asc)",
@@ -284,7 +284,7 @@ def lock_selection(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Validate B09 tuning runs and lock selection")
+    parser = argparse.ArgumentParser(description="Validate tuning runs and lock selection")
     parser.add_argument("--registry", required=True, help="Path to outputs/pytorch_runs.csv")
     parser.add_argument("--grid", required=True, help="Path to configs/pytorch_tuning.json")
     parser.add_argument("--out", required=True, help="Path to configs/pytorch_selection.json")

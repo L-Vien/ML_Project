@@ -303,7 +303,7 @@ def _write_pilot_budget(out_root: Path, registry_rows: list[dict[str, Any]], bud
     )
 
     lines = [
-        "B08 Pilot & Resource Budget Report",
+        "Pilot & Resource Budget Report",
         f"Generated: {budget['generated_at']}",
         f"Configured budget_seconds: {budget_seconds}",
         "",
@@ -315,7 +315,7 @@ def _write_pilot_budget(out_root: Path, registry_rows: list[dict[str, Any]], bud
         )
     lines += [
         "",
-        "Estimated B09 Tuning Cost (8 fits on 108,000 train_fit / 12,000 validation, 5 epochs):",
+        "Estimated Tuning Cost (8 fits on 108,000 train_fit / 12,000 validation, 5 epochs):",
         f"  E06 (unigram) est/fit: {e06_one_fit:.2f}s",
         f"  E07 (bigram 10M) est/fit: {e07_one_fit:.2f}s",
         f"  Raw 8 fits est: {raw_8_fits:.2f}s ({raw_8_fits/60:.2f} min)",
@@ -534,7 +534,7 @@ def run_grid_command(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Sequential Grid Runner (B08/B09/B10)")
+    parser = argparse.ArgumentParser(description="Sequential Grid Runner (pilot/tuning/final)")
     parser.add_argument("--config", required=True, help="Path to grid JSON config")
     parser.add_argument("--selection-lock", default=None, help="Path to selection_lock.json (required for stage=final)")
     group = parser.add_mutually_exclusive_group(required=True)

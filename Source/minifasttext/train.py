@@ -385,7 +385,7 @@ def train_and_evaluate(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="MiniFastText Train CLI (B05)")
+    parser = argparse.ArgumentParser(description="MiniFastText Train CLI")
     parser.add_argument("--config", required=True, help="Path to JSON config")
     parser.add_argument("--train", required=True, help="Path to training JSONL")
     parser.add_argument("--eval", required=True, help="Path to eval JSONL")
