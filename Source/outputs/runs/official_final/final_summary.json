@@ -4,7 +4,7 @@
   "results": [
     {
       "run_id": "e01-final",
-      "run_dir": "outputs/runs/official_final/e01-final",
+      "run_dir": "outputs/runs/official_final/count_logreg",
       "experiment": "E01",
       "seed": null,
       "selected_on_validation": {
@@ -58,7 +58,7 @@
     },
     {
       "run_id": "e02-final",
-      "run_dir": "outputs/runs/official_final/e02-final",
+      "run_dir": "outputs/runs/official_final/tfidf_logreg",
       "experiment": "E02",
       "seed": null,
       "selected_on_validation": {
@@ -112,7 +112,7 @@
     },
     {
       "run_id": "e03-final-seed42",
-      "run_dir": "outputs/runs/official_final/e03-final-seed42",
+      "run_dir": "outputs/runs/official_final/unigram_seed42",
       "experiment": "E03",
       "seed": 42,
       "selected_on_validation": {
@@ -170,7 +170,7 @@
     },
     {
       "run_id": "e03-final-seed43",
-      "run_dir": "outputs/runs/official_final/e03-final-seed43",
+      "run_dir": "outputs/runs/official_final/unigram_seed43",
       "experiment": "E03",
       "seed": 43,
       "selected_on_validation": {
@@ -228,7 +228,7 @@
     },
     {
       "run_id": "e03-final-seed44",
-      "run_dir": "outputs/runs/official_final/e03-final-seed44",
+      "run_dir": "outputs/runs/official_final/unigram_seed44",
       "experiment": "E03",
       "seed": 44,
       "selected_on_validation": {
@@ -286,7 +286,7 @@
     },
     {
       "run_id": "e04-final-seed42",
-      "run_dir": "outputs/runs/official_final/e04-final-seed42",
+      "run_dir": "outputs/runs/official_final/bigram_seed42",
       "experiment": "E04",
       "seed": 42,
       "selected_on_validation": {
@@ -344,7 +344,7 @@
     },
     {
       "run_id": "e04-final-seed43",
-      "run_dir": "outputs/runs/official_final/e04-final-seed43",
+      "run_dir": "outputs/runs/official_final/bigram_seed43",
       "experiment": "E04",
       "seed": 43,
       "selected_on_validation": {
@@ -402,7 +402,7 @@
     },
     {
       "run_id": "e04-final-seed44",
-      "run_dir": "outputs/runs/official_final/e04-final-seed44",
+      "run_dir": "outputs/runs/official_final/bigram_seed44",
       "experiment": "E04",
       "seed": 44,
       "selected_on_validation": {

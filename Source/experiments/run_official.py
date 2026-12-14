@@ -15,7 +15,7 @@ import psutil
 from evaluation.evaluate import LABELS
 from experiments.export_fasttext_oracle import build_fasttext
 from experiments.run_baseline import (
-    DATA, ROOT, RUNS, load_pilot_data, log, read_json, report_progress, sha256,
+    DATA, ROOT, RUNS, MODEL_OUTPUT_NAMES, load_pilot_data, log, read_json, report_progress, sha256,
     write_results,
 )
 
@@ -149,7 +149,7 @@ def main():
     args = parser.parse_args()
     if args.lr is not None and (not math.isfinite(args.lr) or args.lr <= 0):
         parser.error("--lr must be a positive finite number")
-    out = (args.output_dir or RUNS / f"{args.experiment}-pilot").resolve()
+    out = (args.output_dir or RUNS / f"official_{MODEL_OUTPUT_NAMES[args.experiment]}_validation").resolve()
     if not args.check_data and out.exists():
         parser.error(f"Output directory already exists: {out}. Use --output-dir for a new run.")
 

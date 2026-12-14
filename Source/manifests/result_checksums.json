@@ -1,13 +1,13 @@
 {
   "analysis_version": 2,
-  "scope": "B11 predictions and error analysis",
-  "training_provenance": "Retained unchanged. Original B10 training working tree was dirty.",
+  "scope": "Experiment predictions and error analysis",
+  "training_provenance": "Retained unchanged. Original training working tree was dirty.",
   "data_retrieval": "README.md preparation with Python 3.12; verify processed hashes",
   "inputs": [
     {
       "path": "configs/pytorch_selection.json",
-      "bytes": 3018,
-      "sha256": "16a9e4e1581c67857a6f5a7b07c06069f80efe10914bc39c381b93df20d05c5d"
+      "bytes": 3040,
+      "sha256": "eaafea6e736bbe27d042a258d85491bae4c6bb4077f1e0d134766a890a16d6c7"
     },
     {
       "path": "data/processed/data_manifest.json",
@@ -41,241 +41,241 @@
     },
     {
       "path": "manifests/path_migration.json",
-      "bytes": 35653,
-      "sha256": "3b406c694dad817c7f035bc91966562851e96063b4adae57d0a48f1e1418f9a9"
+      "bytes": 39695,
+      "sha256": "4860e456dab37acd06fb0e1881785b1c6cde3de27012e7ffea03f6f754c0bb82"
     },
     {
       "path": "outputs/pytorch_runs.csv",
-      "bytes": 10948,
-      "sha256": "0d4c20ea5d45f2595e2cc383510dace880325dfbcb927f75afcd3d217d9b60ac"
+      "bytes": 10829,
+      "sha256": "4edd84191d86f58c3a69a35489b4cd1a251842bb8e1f1a19ce11ec07700fae4b"
     },
     {
       "path": "outputs/runs/bucket_sweep/bucket_sweep_summary.json",
-      "bytes": 5554,
-      "sha256": "b47f6f23d03a0bebabead01f820a801668e7eba4529aa2bcf5eb43c6c55faa63"
+      "bytes": 5549,
+      "sha256": "2778b9267c50d83c56886815f243ad5116e07b0267a1e34e3d1d07f651c665fd"
     },
     {
-      "path": "outputs/runs/bucket_sweep/e09-bucket100000/predictions.csv",
+      "path": "outputs/runs/bucket_sweep/bucket_100000/predictions.csv",
       "bytes": 456032,
       "sha256": "e783afbaabbb7f7d7727adb0e7332d8adc020159a638f8854a832c31fbd0efcb"
     },
     {
-      "path": "outputs/runs/bucket_sweep/e09-bucket1000000/predictions.csv",
+      "path": "outputs/runs/bucket_sweep/bucket_1000000/predictions.csv",
       "bytes": 468032,
       "sha256": "d116efee9bd0a8c0b44dab35dc2e25e679b41533402fd4af455ac0036b89449c"
     },
     {
-      "path": "outputs/runs/bucket_sweep/e09-bucket5000000/predictions.csv",
+      "path": "outputs/runs/bucket_sweep/bucket_5000000/predictions.csv",
       "bytes": 468032,
       "sha256": "04aba7350af99c6a380f91982e80f14ab93bd1ca63f3846672b3c04fc5785e62"
     },
     {
-      "path": "outputs/runs/official_final/e01-final/metrics.json",
-      "bytes": 953,
-      "sha256": "679baecc1942db73da0660f58844ab0af2d1fa564bdf3f2c425320098279ebe7"
+      "path": "outputs/runs/official_final/count_logreg/metrics.json",
+      "bytes": 882,
+      "sha256": "950c12a2354b6ab4a3b7d8dc760cab832acc24b9fd9d10914410f377143b985b"
     },
     {
-      "path": "outputs/runs/official_final/e01-final/predictions.csv",
+      "path": "outputs/runs/official_final/count_logreg/predictions.csv",
       "bytes": 228032,
       "sha256": "ab5153aadf64b25c12ab36acf85fdc7fbb4ee491c350c108d705a16aca7f992f"
     },
     {
-      "path": "outputs/runs/official_final/e02-final/metrics.json",
-      "bytes": 953,
-      "sha256": "93962a2f65d8378f3cffb9ffc1b890f175c5703fb6a14df07e910632351240c9"
+      "path": "outputs/runs/official_final/tfidf_logreg/metrics.json",
+      "bytes": 882,
+      "sha256": "40c3e7a19061af534df574abfe1ecc2a0a0f0a0ff994fb1c0027133f940b7204"
     },
     {
-      "path": "outputs/runs/official_final/e02-final/predictions.csv",
+      "path": "outputs/runs/official_final/tfidf_logreg/predictions.csv",
       "bytes": 228032,
       "sha256": "b48d8b2ae3dd006d5d15f7b1d69057db81749c7aeade9bec9992aa7c905adad2"
     },
     {
-      "path": "outputs/runs/official_final/e03-final-seed42/metrics.json",
-      "bytes": 967,
-      "sha256": "c9fb2c6aaea6a27d48c147dac1e0a92d47082088dcb8e7e7916f98b6ea7fbe2f"
+      "path": "outputs/runs/official_final/unigram_seed42/metrics.json",
+      "bytes": 891,
+      "sha256": "e7a1291273f600392eebecf0a81ba1b4723bcf359b83731059b0f57c7989eea0"
     },
     {
-      "path": "outputs/runs/official_final/e03-final-seed42/predictions.csv",
+      "path": "outputs/runs/official_final/unigram_seed42/predictions.csv",
       "bytes": 281232,
       "sha256": "0c7a87474ee44f021a42111dd97b5b98fe8bba8b76fd1241799381eb62f5a0fe"
     },
     {
-      "path": "outputs/runs/official_final/e03-final-seed43/metrics.json",
-      "bytes": 967,
-      "sha256": "785394ba9524774a21a7e3baba7141dab8eea57162433321de17132c91da8c5c"
+      "path": "outputs/runs/official_final/unigram_seed43/metrics.json",
+      "bytes": 891,
+      "sha256": "d30d1de4e91c447790900e2885502942811fa8c49d535f7b7023b852f630e670"
     },
     {
-      "path": "outputs/runs/official_final/e03-final-seed43/predictions.csv",
+      "path": "outputs/runs/official_final/unigram_seed43/predictions.csv",
       "bytes": 281232,
       "sha256": "2e897be35125bd97f1c8ebf7ce7114394157c4ae980cad7a59fa432839310810"
     },
     {
-      "path": "outputs/runs/official_final/e03-final-seed44/metrics.json",
-      "bytes": 967,
-      "sha256": "f3085da18615ab3b6eb0dfd5014d8850792aecbe333edab7a15818fc70a45f08"
+      "path": "outputs/runs/official_final/unigram_seed44/metrics.json",
+      "bytes": 891,
+      "sha256": "cfeb64cbba0234519da0ed7d9e0a77514133d7858179f32b5de51656ac01b6e1"
     },
     {
-      "path": "outputs/runs/official_final/e03-final-seed44/predictions.csv",
+      "path": "outputs/runs/official_final/unigram_seed44/predictions.csv",
       "bytes": 281232,
       "sha256": "2550e8f2f9bbc52c7214e7cfc079f014f9b307090248cef88df9a9e5ac8bb18b"
     },
     {
-      "path": "outputs/runs/official_final/e04-final-seed42/metrics.json",
-      "bytes": 967,
-      "sha256": "3178044a59b1ff0afe9be569b344831d4d84717fd34c0478b20850530bfedd63"
+      "path": "outputs/runs/official_final/bigram_seed42/metrics.json",
+      "bytes": 890,
+      "sha256": "a3b4d906e1b3c741b814109f7a8a62ca7f0d29589a44f29b93e54accb8164565"
     },
     {
-      "path": "outputs/runs/official_final/e04-final-seed42/predictions.csv",
+      "path": "outputs/runs/official_final/bigram_seed42/predictions.csv",
       "bytes": 281232,
       "sha256": "8a89584f34973a677e884106f0ba1f7be3d3c681129981d32c9226ebf95685e5"
     },
     {
-      "path": "outputs/runs/official_final/e04-final-seed43/metrics.json",
-      "bytes": 967,
-      "sha256": "f8e13a8c9db93e85c43122d6245ef64bad32301eb2215368ed37e9d29c50803d"
+      "path": "outputs/runs/official_final/bigram_seed43/metrics.json",
+      "bytes": 890,
+      "sha256": "06a992ab46de169f1d9369d70c7646bc7eb3dcb828b0e7260932cd43be303304"
     },
     {
-      "path": "outputs/runs/official_final/e04-final-seed43/predictions.csv",
+      "path": "outputs/runs/official_final/bigram_seed43/predictions.csv",
       "bytes": 281232,
       "sha256": "886facc2b4637102154e592400ef825d7d7d5c2edf55d669ae0f264e06c0875b"
     },
     {
-      "path": "outputs/runs/official_final/e04-final-seed44/metrics.json",
-      "bytes": 967,
-      "sha256": "837449c8cb7fe180403b56ff6f0ce18d3e7ee3c50759e8d4bf25b44d2759b6a9"
+      "path": "outputs/runs/official_final/bigram_seed44/metrics.json",
+      "bytes": 890,
+      "sha256": "56934e9fc9f43b0df1c1974ce6bc9c31262dbbcc91ad815dfb0daf1d6b978abc"
     },
     {
-      "path": "outputs/runs/official_final/e04-final-seed44/predictions.csv",
+      "path": "outputs/runs/official_final/bigram_seed44/predictions.csv",
       "bytes": 281232,
       "sha256": "910858866343753208c2a0b22ea74bb152da7b858d665b5511278eb3c8d1cf3b"
     },
     {
       "path": "outputs/runs/official_final/final_summary.json",
-      "bytes": 11404,
-      "sha256": "512afa580d257f1532bd0da3d7df89ece1ed3d945913c83634bd9263404df0f8"
+      "bytes": 11395,
+      "sha256": "38ac62c3d86c9fd8f059be3a87ca5a2a41a96887b1e32e1d9c6589f036b10826"
     },
     {
-      "path": "outputs/runs/official_validation/e04-lr0p25/predictions.csv",
+      "path": "outputs/runs/official_validation/bigram_lr_0p25/predictions.csv",
       "bytes": 384032,
       "sha256": "a9d43de2026ceb44304ed6f8465bf5b15e247d0e895985710491d4aea83ce084"
     },
     {
-      "path": "outputs/runs/pytorch_final/E06_seed42_44f336c2_a1_20261205T212459/metrics.json",
-      "bytes": 886,
-      "sha256": "c1ac342deeb7f0a195bc981dad046a5f2d3f128933a2fbddc63664fe6241876b"
+      "path": "outputs/runs/pytorch_final/unigram_seed42/metrics.json",
+      "bytes": 862,
+      "sha256": "666acbf0c7df7f87f4559adcb047047f15b2c2e59fcb1b88c3b8f292d460cdee"
     },
     {
-      "path": "outputs/runs/pytorch_final/E06_seed42_44f336c2_a1_20261205T212459/predictions.csv",
+      "path": "outputs/runs/pytorch_final/unigram_seed42/predictions.csv",
       "bytes": 782844,
       "sha256": "0d97bcffaccbf9f9f49c65bd0e381188dcfcf027881cc53c9eed6774c769d748"
     },
     {
-      "path": "outputs/runs/pytorch_final/E06_seed42_44f336c2_a1_20261205T212459/provenance.json",
+      "path": "outputs/runs/pytorch_final/unigram_seed42/provenance.json",
       "bytes": 2005,
       "sha256": "74f1eb9fed2ab0c00b929556ef0cdd65f6afbd4a786b9687dbb3e9bbc07da2bc"
     },
     {
-      "path": "outputs/runs/pytorch_final/E06_seed42_44f336c2_a1_20261205T212459/resolved_config.json",
+      "path": "outputs/runs/pytorch_final/unigram_seed42/resolved_config.json",
       "bytes": 522,
       "sha256": "7442b8a50285a0acfbf03279d38fac593d45f189e64a39fa600dfb995c3b883c"
     },
     {
-      "path": "outputs/runs/pytorch_final/E06_seed43_7c43c160_a1_20261205T212743/metrics.json",
-      "bytes": 886,
-      "sha256": "472f4fcc3f6165fa2d85d489795dbcbb5f667a9d234e021565650f71356fc9ff"
+      "path": "outputs/runs/pytorch_final/unigram_seed43/metrics.json",
+      "bytes": 862,
+      "sha256": "4ec6c3319d394afa63d69f4782a548f2d20540b4c880ba9b78f4062b9dcb2ef4"
     },
     {
-      "path": "outputs/runs/pytorch_final/E06_seed43_7c43c160_a1_20261205T212743/predictions.csv",
+      "path": "outputs/runs/pytorch_final/unigram_seed43/predictions.csv",
       "bytes": 782844,
       "sha256": "f4248b0f55d9ff4e2fa0a8547c79325307a7550ca9847e462ac338669148cefe"
     },
     {
-      "path": "outputs/runs/pytorch_final/E06_seed43_7c43c160_a1_20261205T212743/provenance.json",
+      "path": "outputs/runs/pytorch_final/unigram_seed43/provenance.json",
       "bytes": 2009,
       "sha256": "6b28c3178d4a34642d08de994a7433a98d017979b50a1ce5cb62aada9ca9f91a"
     },
     {
-      "path": "outputs/runs/pytorch_final/E06_seed43_7c43c160_a1_20261205T212743/resolved_config.json",
+      "path": "outputs/runs/pytorch_final/unigram_seed43/resolved_config.json",
       "bytes": 522,
       "sha256": "80ed4639cfcf4060274ae9c5aa9b657c4fd451fbdd34d20d9becb175f8059692"
     },
     {
-      "path": "outputs/runs/pytorch_final/E06_seed44_149d7be4_a1_20261205T213023/metrics.json",
-      "bytes": 886,
-      "sha256": "9183e79534f772f6584ba28e4b283b2519bebf42ab909c346d46417af4c75ab4"
+      "path": "outputs/runs/pytorch_final/unigram_seed44/metrics.json",
+      "bytes": 862,
+      "sha256": "e17a515ba28c2d63fc30d7e8657480a1090ac56f3cb7a57c97e5d71d3dfb2909"
     },
     {
-      "path": "outputs/runs/pytorch_final/E06_seed44_149d7be4_a1_20261205T213023/predictions.csv",
+      "path": "outputs/runs/pytorch_final/unigram_seed44/predictions.csv",
       "bytes": 782844,
       "sha256": "c378e79965692d62fed1f18b7e84be616dad90a59385a6bc0d89e6ec32c59aa1"
     },
     {
-      "path": "outputs/runs/pytorch_final/E06_seed44_149d7be4_a1_20261205T213023/provenance.json",
+      "path": "outputs/runs/pytorch_final/unigram_seed44/provenance.json",
       "bytes": 2011,
       "sha256": "da3a2eba2b2d5b110a3a31ee0c439077a9b82a31efd05791cfcfeb8ae308cde3"
     },
     {
-      "path": "outputs/runs/pytorch_final/E06_seed44_149d7be4_a1_20261205T213023/resolved_config.json",
+      "path": "outputs/runs/pytorch_final/unigram_seed44/resolved_config.json",
       "bytes": 522,
       "sha256": "bb575880a633ef951139853afe4d2b25906871261390a292b75e8b3d18d1cf66"
     },
     {
-      "path": "outputs/runs/pytorch_final/E07_seed42_b4d16dfe_a1_20261205T213302/metrics.json",
-      "bytes": 886,
-      "sha256": "b42aa79bfd1f163e15d148ae594a8fef7db75dee1964ccb1b7fca17e6d2109b4"
+      "path": "outputs/runs/pytorch_final/bigram_seed42/metrics.json",
+      "bytes": 861,
+      "sha256": "062b89f7223debe167259c156f4cf0b8e9a090ce1db1d8a7b2f2f72fa883c33d"
     },
     {
-      "path": "outputs/runs/pytorch_final/E07_seed42_b4d16dfe_a1_20261205T213302/predictions.csv",
+      "path": "outputs/runs/pytorch_final/bigram_seed42/predictions.csv",
       "bytes": 782844,
       "sha256": "059688fb6442fedd34cc8b80b83e150652095bfaab2fc441bb20c426d589c373"
     },
     {
-      "path": "outputs/runs/pytorch_final/E07_seed42_b4d16dfe_a1_20261205T213302/provenance.json",
+      "path": "outputs/runs/pytorch_final/bigram_seed42/provenance.json",
       "bytes": 2010,
       "sha256": "773937379199436ca1994f31c1fe265da167f1fc41ee463b68f007452244ea90"
     },
     {
-      "path": "outputs/runs/pytorch_final/E07_seed42_b4d16dfe_a1_20261205T213302/resolved_config.json",
+      "path": "outputs/runs/pytorch_final/bigram_seed42/resolved_config.json",
       "bytes": 530,
       "sha256": "76c607877e0055915fb162093c094a697d0b4820e59255b3d10d05861917265b"
     },
     {
-      "path": "outputs/runs/pytorch_final/E07_seed43_f746466b_a1_20261205T213558/metrics.json",
-      "bytes": 886,
-      "sha256": "71b0e737cc64fc3b6133bd3c759e1c16375f561b52edb09bc9375f7adc6b6729"
+      "path": "outputs/runs/pytorch_final/bigram_seed43/metrics.json",
+      "bytes": 861,
+      "sha256": "0d6e48d19cf392bbe2f66896a934b068de28fea19e9211c86b60b32d0490511a"
     },
     {
-      "path": "outputs/runs/pytorch_final/E07_seed43_f746466b_a1_20261205T213558/predictions.csv",
+      "path": "outputs/runs/pytorch_final/bigram_seed43/predictions.csv",
       "bytes": 782844,
       "sha256": "91fc0370241734285266576de9cc837a60fae00a9577c5bb8c3fe4acc6899c46"
     },
     {
-      "path": "outputs/runs/pytorch_final/E07_seed43_f746466b_a1_20261205T213558/provenance.json",
+      "path": "outputs/runs/pytorch_final/bigram_seed43/provenance.json",
       "bytes": 2010,
       "sha256": "d358e9b119260a50341c3ca47a123f895eba423ceaf470119b79a4fdc14f2096"
     },
     {
-      "path": "outputs/runs/pytorch_final/E07_seed43_f746466b_a1_20261205T213558/resolved_config.json",
+      "path": "outputs/runs/pytorch_final/bigram_seed43/resolved_config.json",
       "bytes": 530,
       "sha256": "620e0d7dd1b45b19fb2c1216cf3549977e62d0de3a637db9a969e6a2b7591116"
     },
     {
-      "path": "outputs/runs/pytorch_final/E07_seed44_e632a0dc_a1_20261205T213859/metrics.json",
-      "bytes": 886,
-      "sha256": "134b9184147a5321fbc29088cc9793e8a5f89a111723a2c5f7a99811c1d943e5"
+      "path": "outputs/runs/pytorch_final/bigram_seed44/metrics.json",
+      "bytes": 861,
+      "sha256": "a384aea3b3ddb1bae656fa04fa001303fc104e1480402067337eb607f5ab514d"
     },
     {
-      "path": "outputs/runs/pytorch_final/E07_seed44_e632a0dc_a1_20261205T213859/predictions.csv",
+      "path": "outputs/runs/pytorch_final/bigram_seed44/predictions.csv",
       "bytes": 782844,
       "sha256": "a7c4dd569bf8769ca66bceb8aaf66d22fb75a713f8fc4c34a9de271d94dbd176"
     },
     {
-      "path": "outputs/runs/pytorch_final/E07_seed44_e632a0dc_a1_20261205T213859/provenance.json",
+      "path": "outputs/runs/pytorch_final/bigram_seed44/provenance.json",
       "bytes": 2010,
       "sha256": "8787434843e0d43167f182d62e8a3da30a0b7d76dbd467c1b1ad7fbb260a2ee8"
     },
     {
-      "path": "outputs/runs/pytorch_final/E07_seed44_e632a0dc_a1_20261205T213859/resolved_config.json",
+      "path": "outputs/runs/pytorch_final/bigram_seed44/resolved_config.json",
       "bytes": 530,
       "sha256": "49aee4626add4e397a720b270a8643bbd6fa09b421a2668a1b6fee3eb255ae7b"
     },
@@ -303,13 +303,13 @@
     },
     {
       "path": "outputs/summary/comparison.json",
-      "bytes": 24327,
-      "sha256": "1d3cf3a1496901e6d9b7d7fed8a2682b75fe2bf54a56415eeed8f76dd273c9eb"
+      "bytes": 24194,
+      "sha256": "871dde10fc5037d7cfb50811fe8a3efc50382417dc5481f3e736ccabaca1c04b"
     },
     {
       "path": "outputs/summary/comparison_report.txt",
-      "bytes": 4306,
-      "sha256": "6fd453a6f6bdc09b65873e02521c1a254f86c57c45f4d450514ed71d1c175191"
+      "bytes": 4299,
+      "sha256": "57c9874aa17da0a6d6f46e5630acaed38a816a2ec19d8c332e5bb4690124e4ff"
     },
     {
       "path": "outputs/summary/comparison_table.csv",
@@ -333,28 +333,28 @@
     },
     {
       "path": "outputs/summary/pytorch_final_summary.csv",
-      "bytes": 1977,
-      "sha256": "0987613f1b27c7caebb58e11b9c19caa6ebbefae8d329b695381fe0ab706ccb0"
+      "bytes": 1830,
+      "sha256": "a8059afac349f26bd3a52972d86d171d0adc4efce0c8fe903ea28fdd795d4b81"
     },
     {
       "path": "outputs/summary/pytorch_final_summary.json",
-      "bytes": 5735,
-      "sha256": "bc79bcf9a0965dd3a0ee88f2cedebbf7574c53ee78e664264b77887d295c3b86"
+      "bytes": 5588,
+      "sha256": "4f01d3bef9bb1f9c9932c5fbcaf2b5cca75f5be454bdb6359655387d53ee3d23"
     },
     {
       "path": "outputs/summary/pytorch_tuning_summary.csv",
-      "bytes": 2400,
-      "sha256": "e9e4fd9119a76c8fafbcb7c49c27f8e0bdf33336f85ca627e50d9da24b487774"
+      "bytes": 2428,
+      "sha256": "2447d7e6d90903eb93c20a43c0c2e903d6ffb2b1ba05d609389fa3bf346f1418"
     },
     {
       "path": "outputs/summary/pytorch_tuning_summary.json",
-      "bytes": 10977,
-      "sha256": "5ae9d75defd808742c2cdd98578f82ca7ea45149d35ee05e780b02f7de6eccce"
+      "bytes": 11047,
+      "sha256": "65de0b3f7ed4a169c9b873127a5ea9505e9a860079f2cc0762c2edba8eaf4118"
     },
     {
       "path": "outputs/error_analysis/error_analysis.json",
-      "bytes": 70293,
-      "sha256": "5a79388a09e4a70fd216b996f56b1b4c2423992ea9e62e01696d4d57b247a18c"
+      "bytes": 70301,
+      "sha256": "6147ccb003f4a76bbf7df3139dbbf63ddc179a5ffb9e2834c5a0d6e333c5a838"
     },
     {
       "path": "outputs/error_analysis/error_breakdown.png",
@@ -368,8 +368,8 @@
     },
     {
       "path": "outputs/error_analysis/error_report.txt",
-      "bytes": 1318,
-      "sha256": "3df28b6799b247803d63df538e83bb1d996fcf97e7eaa3ae19ac05ee4ccc85de"
+      "bytes": 1321,
+      "sha256": "832aa068db4b6f37d98fb84a830461231cee044c684841e1d75c94edd745e765"
     },
     {
       "path": "outputs/error_analysis/errors_by_class.csv",

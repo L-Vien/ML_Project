@@ -256,7 +256,7 @@ def lock_selection(
     lock_payload = {
         "schema_version": "1.0",
         "state": "LOCKED",
-        "scope": "part_b_E06_E07",
+        "scope": "pytorch_unigram_bigram",
         "created_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "grid_config_path": str(grid_path.as_posix()),
         "grid_config_sha256": sha256_file(grid_path),

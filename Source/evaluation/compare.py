@@ -190,7 +190,7 @@ def _collect_part_a_runs(official_summary_path: Path, test_path: Path) -> list[d
         exp_id = str(item["experiment"])
         seed = item.get("seed")
         if (exp_id, seed) in seen_exp_seed:
-            raise ValueError(f"Duplicate Part A entry for {exp_id} seed={seed}")
+            raise ValueError(f"Duplicate official entry for {exp_id} seed={seed}")
         seen_exp_seed.add((exp_id, seed))
 
         run_dir = Path(item["run_dir"])
@@ -232,7 +232,7 @@ def _collect_part_a_runs(official_summary_path: Path, test_path: Path) -> list[d
         )
     expected = {("E01", None), ("E02", None)} | {(e, s) for e in ("E03", "E04") for s in (42, 43, 44)}
     if seen_exp_seed != expected:
-        raise ValueError("Incomplete Part A final run set")
+        raise ValueError("Incomplete baseline and official final run set")
     return runs
 
 
@@ -483,13 +483,13 @@ def run_compare(
         "note": "Paired delta std (ddof=1) reflects seed-to-seed variance of (E07-E06), distinct from per-model std; n=3 seeds is descriptive and not a statistical significance test.",
     }
 
-    b_vs_a = {}
+    pytorch_vs_official = {}
     if "E06" in aggregates and "E03" in aggregates:
-        b_vs_a["unigram_E06_vs_E03"] = compute_accuracy_diff(
+        pytorch_vs_official["unigram_E06_vs_E03"] = compute_accuracy_diff(
             aggregates["E06"]["accuracy_pct_mean"], aggregates["E03"]["accuracy_pct_mean"]
         )
     if "E07" in aggregates and "E04" in aggregates:
-        b_vs_a["bigram_E07_vs_E04"] = compute_accuracy_diff(
+        pytorch_vs_official["bigram_E07_vs_E04"] = compute_accuracy_diff(
             aggregates["E07"]["accuracy_pct_mean"], aggregates["E04"]["accuracy_pct_mean"]
         )
 
@@ -584,9 +584,9 @@ def run_compare(
         },
         "run_ids": [r["run_id"] for r in all_runs],
         "scope": {
-            "part_b_core": "COMPLETE",
-            "part_a_e01_e04": "COMPLETE" if runs_a else "NEEDS_A",
-            "part_a_e09_bucket_sweep": "COMPLETE_EXPLORATORY_1SEED" if e09_data else "NEEDS_A",
+            "pytorch_models": "COMPLETE",
+            "baselines_and_official_models": "COMPLETE" if runs_a else "MISSING_OFFICIAL_RESULTS",
+            "bucket_sweep": "COMPLETE_EXPLORATORY_1SEED" if e09_data else "MISSING_BUCKET_SWEEP_RESULTS",
         },
         "reproduce_command": "python -m evaluation.compare",
     }
@@ -599,12 +599,12 @@ def run_compare(
         "aggregates": aggregates,
         "paired_e07_minus_e06": paired_summary,
         "paired_contrasts": paired_all,
-        "b_vs_a": b_vs_a,
+        "pytorch_vs_official": pytorch_vs_official,
         "e09_bucket_sweep": e09_data,
         "charts": charts,
         "notes": {
             "baselines": "E01 and E02 are classical linear baselines on separate rows; not fastText.",
-            "timing_boundaries": "Part A C++ timing measures supervised CLI seconds on Windows host; Part B measures full Python subprocess wall seconds in WSL2. Report timings separately by measurement boundary.",
+            "timing_boundaries": "Official C++ timing measures supervised CLI seconds on Windows host; PyTorch measures full Python subprocess wall seconds in WSL2. Report timings separately by measurement boundary.",
         },
     }
     (out_dir / "comparison.json").write_text(
@@ -612,7 +612,7 @@ def run_compare(
     )
 
     lines = [
-        f"B11 Quantitative Comparison Report — {dataset_name} ({all_runs[0]['n_samples']} test samples)",
+        f"Quantitative Comparison Report — {dataset_name} ({all_runs[0]['n_samples']} test samples)",
         f"Generated: {payload['generated_at']}",
         "",
         "1. Aggregated Test Accuracy & Macro-F1:",
@@ -640,12 +640,12 @@ def run_compare(
         f"  Paired mean delta = {paired_summary['mean_delta_pp']:+.4f} pp{std_d_str} (descriptive over {len(required_seeds)} seeds; not a significance test)."
     )
 
-    lines += ["", "3. Direct Part PyTorch vs Part Official C++:"]
-    if b_vs_a:
-        for k, d in b_vs_a.items():
+    lines += ["", "3. Direct PyTorch vs Official C++:"]
+    if pytorch_vs_official:
+        for k, d in pytorch_vs_official.items():
             lines.append(f"  {k}: {d['abs_pp']:+.4f} pp ({d['rel_pct']:+.4f}% rel)")
     else:
-        lines.append("  Part A summary not provided (NEEDS_A).")
+        lines.append("  Official results not provided (MISSING_OFFICIAL_RESULTS).")
 
     lines += ["", "Paired contrasts (accuracy pp and Macro-F1 on 0-1 scale)", json.dumps(paired_all, indent=2), "Both models were tuned separately. Learning rate differs between unigram and bigram."]
     lines += [
@@ -661,20 +661,20 @@ def run_compare(
                 f"val_acc={er['accuracy_pct']:.4f}% ({er['accuracy_delta_pp']:+.4f} pp vs 10M), model.bin={er['model_bin_mb']:.2f} MiB"
             )
     else:
-        lines.append("  Status: NEEDS_A (E09 artifacts not yet provided by Part A; no collision claims made).")
+        lines.append("  Status: MISSING_BUCKET_SWEEP_RESULTS (bucket sweep artifacts not provided; no collision claims made).")
     lines += [
         "",
         "5. Observations, Hypotheses, and Uncontrolled Factors:",
         f"  - Observed: Dataset is {dataset_name}; all metrics recomputed from predictions.csv with confusion matrix sums matching sample counts.",
         "  - Hypothesis: Minor differences vs Paper Table 1 (91.5% / 92.5%) may stem from preprocessing/tokenization choices and single-thread deterministic SGD vs multi-thread Hogwild!.",
-        "  - Uncontrolled factors: Part A ran on Windows host and Part B ran in WSL2; wall-clock ratios reflect both language/framework and OS/measurement-boundary differences.",
+        "  - Uncontrolled factors: Official C++ ran on Windows host and PyTorch ran in WSL2; wall-clock ratios reflect both language/framework and OS/measurement-boundary differences.",
     ]
     (out_dir / "comparison_report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return payload
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="B11 quantitative comparison across Part A and Part B")
+    parser = argparse.ArgumentParser(description="Quantitative comparison across official and PyTorch models")
     parser.add_argument("--registry", default="outputs/pytorch_runs.csv")
     parser.add_argument("--selection-lock", default="configs/pytorch_selection.json")
     parser.add_argument("--official-summary", default="outputs/runs/official_final/final_summary.json")
@@ -695,7 +695,7 @@ def main() -> int:
         e09_summary_path=Path(args.e09_summary),
         val_path=Path(args.val),
     )
-    print(json.dumps({"experiments": list(res["aggregates"].keys()), "paired": res["paired_e07_minus_e06"], "b_vs_a": res["b_vs_a"], "charts": res["charts"]}, indent=2))
+    print(json.dumps({"experiments": list(res["aggregates"].keys()), "paired": res["paired_e07_minus_e06"], "pytorch_vs_official": res["pytorch_vs_official"], "charts": res["charts"]}, indent=2))
     return 0
 
 

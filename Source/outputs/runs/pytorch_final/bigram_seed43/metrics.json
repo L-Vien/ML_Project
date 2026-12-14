@@ -1,0 +1,50 @@
+{
+  "run_id": "E07_seed43_f746466b_a1_20261205T213558",
+  "gold_path": "data/processed/test.jsonl",
+  "pred_path": "outputs/runs/pytorch_final/bigram_seed43/predictions.csv",
+  "n_samples": 7600,
+  "labels": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "accuracy": 0.9171052631578948,
+  "accuracy_pct": 91.7105,
+  "macro_f1": 0.9169692135239822,
+  "per_class_f1": {
+    "0": 0.9246284501061571,
+    "1": 0.9648894668400521,
+    "2": 0.8869791666666667,
+    "3": 0.8913797704830531
+  },
+  "confusion_matrix": [
+    [
+      1742,
+      49,
+      65,
+      44
+    ],
+    [
+      24,
+      1855,
+      16,
+      5
+    ],
+    [
+      51,
+      18,
+      1703,
+      128
+    ],
+    [
+      51,
+      23,
+      156,
+      1670
+    ]
+  ],
+  "confusion_matrix_convention": "rows=gold, cols=predicted",
+  "zero_division": 0,
+  "evaluated_at": "2026-12-05T21:38:54.530675+07:00"
+}

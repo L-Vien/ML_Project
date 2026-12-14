@@ -311,24 +311,26 @@ def run_error_analysis(
             name_b="E07_bigram",
         )
 
-    part_a_seed42 = None
-    cross_b_vs_a_seed42 = {}
-    e03_s42_csv = official_dir / "e03-final-seed42" / "predictions.csv"
-    e04_s42_csv = official_dir / "e04-final-seed42" / "predictions.csv"
+    official_seed42 = None
+    cross_pytorch_vs_official_seed42 = {}
+    e03_s42_csv = official_dir / "unigram_seed42" / "predictions.csv"
+    e04_s42_csv = official_dir / "bigram_seed42" / "predictions.csv"
     if e03_s42_csv.exists() and e04_s42_csv.exists() and 42 in required_seeds:
-        e03_preds = _load_preds_by_id(e03_s42_csv, gold_by_id, expected_run_id="e03-final-seed42")
-        e04_preds = _load_preds_by_id(e04_s42_csv, gold_by_id, expected_run_id="e04-final-seed42")
+        e03_run_id = json.loads((e03_s42_csv.parent / "run_metadata.json").read_text(encoding="utf-8"))["run_id"]
+        e04_run_id = json.loads((e04_s42_csv.parent / "run_metadata.json").read_text(encoding="utf-8"))["run_id"]
+        e03_preds = _load_preds_by_id(e03_s42_csv, gold_by_id, expected_run_id=e03_run_id)
+        e04_preds = _load_preds_by_id(e04_s42_csv, gold_by_id, expected_run_id=e04_run_id)
         e06_rid_42, e06_dir_42 = b_runs["E06_seed42"]
         e07_rid_42, e07_dir_42 = b_runs["E07_seed42"]
         e06_preds_42 = _load_preds_by_id(e06_dir_42 / "predictions.csv", gold_by_id, expected_run_id=e06_rid_42)
         e07_preds_42 = _load_preds_by_id(e07_dir_42 / "predictions.csv", gold_by_id, expected_run_id=e07_rid_42)
 
-        part_a_seed42 = compare_pair_by_sample_id(
+        official_seed42 = compare_pair_by_sample_id(
             gold_by_id, e03_preds, e04_preds, train_vocab=train_vocab, name_a="E03_unigram", name_b="E04_bigram"
         )
         agree_uni = sum(1 for sid in gold_by_id if e06_preds_42[sid] == e03_preds[sid])
         agree_bi = sum(1 for sid in gold_by_id if e07_preds_42[sid] == e04_preds[sid])
-        cross_b_vs_a_seed42 = {
+        cross_pytorch_vs_official_seed42 = {
             "unigram_E06_vs_E03_agreement_count": agree_uni,
             "unigram_E06_vs_E03_agreement_pct": agree_uni / len(gold_by_id) * 100.0,
             "bigram_E07_vs_E04_agreement_count": agree_bi,
@@ -350,7 +352,7 @@ def run_error_analysis(
             writer.writerows(rows)
     from evaluation.compare import _collect_e09_bucket_sweep
     e09 = _collect_e09_bucket_sweep(e09_summary_path, val_path) if val_path.exists() else None
-    e09_status = "COMPLETE_EXPLORATORY_1SEED" if e09 else "NEEDS_A"
+    e09_status = "COMPLETE_EXPLORATORY_1SEED" if e09 else "MISSING_BUCKET_SWEEP_RESULTS"
     first_seed_key = f"seed_{required_seeds[0]}"
 
     ex_csv = out_dir / "error_examples.csv"
@@ -426,8 +428,8 @@ def run_error_analysis(
             "train_full_sha256": sha256_file(train_full_path),
         },
         "scope": {
-            "part_b_core": "COMPLETE",
-            "part_a_seed42": "COMPLETE" if part_a_seed42 else "NEEDS_A",
+            "pytorch_models": "COMPLETE",
+            "official_seed42": "COMPLETE" if official_seed42 else "MISSING_OFFICIAL_RESULTS",
             "e09_bucket_collision": e09_status,
         },
         "reproduce_command": "python -m evaluation.error_analysis",
@@ -439,9 +441,9 @@ def run_error_analysis(
         "total_test_samples": len(gold_by_id),
         "train_full_vocab_size": len(train_vocab),
         "manifest": manifest,
-        "part_b_unigram_vs_bigram": part_b_per_seed,
-        "part_a_unigram_vs_bigram_seed42": part_a_seed42,
-        "cross_implementation_seed42": cross_b_vs_a_seed42,
+        "pytorch_unigram_vs_bigram": part_b_per_seed,
+        "official_unigram_vs_bigram_seed42": official_seed42,
+        "cross_implementation_seed42": cross_pytorch_vs_official_seed42,
         "chart": str(chart_path.as_posix()),
     }
     (out_dir / "error_analysis.json").write_text(
@@ -449,13 +451,13 @@ def run_error_analysis(
     )
 
     lines = [
-        f"B11 Paired Error Analysis Report — AG News Test ({len(gold_by_id)} samples)",
+        f"Paired Error Analysis Report — AG News Test ({len(gold_by_id)} samples)",
         f"Generated: {payload['generated_at']}",
         f"Vocab size (train_full lexical tokens, excl. EOS): {len(train_vocab)}",
         f"Length bins: {LENGTH_BINS_CONFIG}",
         f"OOV rate bins: {OOV_RATE_BINS_CONFIG}",
         "",
-        "1. Part B (E06 Unigram vs E07 Bigram) across seeds:",
+        "1. PyTorch (E06 Unigram vs E07 Bigram) across seeds:",
     ]
     for sk, d in part_b_per_seed.items():
         c = d["counts"]
@@ -470,27 +472,27 @@ def run_error_analysis(
         lines.append(
             f"  {bk}: total={bv['total']}, E06_err={bv['a_error_rate']*100:.2f}%, E07_err={bv['b_error_rate']*100:.2f}%"
         )
-    if part_a_seed42:
-        c = part_a_seed42["counts"]
+    if official_seed42:
+        c = official_seed42["counts"]
         lines += [
             "",
-            "3. Part A (E03 Unigram vs E04 Bigram, seed 42):",
+            "3. Official C++ (E03 Unigram vs E04 Bigram, seed 42):",
             f"  E03_wrong/E04_right={c['a_wrong_b_right']}, E03_right/E04_wrong={c['a_right_b_wrong']}, "
-            f"both_wrong={c['both_wrong']}, both_right={c['both_right']} (net={part_a_seed42['net_gain_b_minus_a']:+d})",
-            f"  Cross-implementation agreement (seed 42): E06==E03 on {cross_b_vs_a_seed42['unigram_E06_vs_E03_agreement_count']}/{len(gold_by_id)} "
-            f"({cross_b_vs_a_seed42['unigram_E06_vs_E03_agreement_pct']:.2f}%), "
-            f"E07==E04 on {cross_b_vs_a_seed42['bigram_E07_vs_E04_agreement_count']}/{len(gold_by_id)} "
-            f"({cross_b_vs_a_seed42['bigram_E07_vs_E04_agreement_pct']:.2f}%)",
+            f"both_wrong={c['both_wrong']}, both_right={c['both_right']} (net={official_seed42['net_gain_b_minus_a']:+d})",
+            f"  Cross-implementation agreement (seed 42): E06==E03 on {cross_pytorch_vs_official_seed42['unigram_E06_vs_E03_agreement_count']}/{len(gold_by_id)} "
+            f"({cross_pytorch_vs_official_seed42['unigram_E06_vs_E03_agreement_pct']:.2f}%), "
+            f"E07==E04 on {cross_pytorch_vs_official_seed42['bigram_E07_vs_E04_agreement_count']}/{len(gold_by_id)} "
+            f"({cross_pytorch_vs_official_seed42['bigram_E07_vs_E04_agreement_pct']:.2f}%)",
         ]
     else:
-        lines += ["", "3. Part A cross-implementation: NEEDS_A (Day 5 Part A predictions not present)."]
+        lines += ["", "3. Official cross-implementation: MISSING_OFFICIAL_RESULTS (official final predictions not present)."]
     lines += ["", f"4. E09 Bucket Collision {e09_status}. See comparison_report.txt for validated collision data."]
     (out_dir / "error_report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return payload
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="B11 paired error analysis")
+    parser = argparse.ArgumentParser(description="Paired error analysis")
     parser.add_argument("--registry", default="outputs/pytorch_runs.csv")
     parser.add_argument("--official-dir", default="outputs/runs/official_final")
     parser.add_argument("--test", default="data/processed/test.jsonl")
@@ -511,7 +513,7 @@ def main() -> int:
     print(
         json.dumps(
             {
-                "part_b_seed42_counts": res["part_b_unigram_vs_bigram"]["seed_42"]["counts"],
+                "pytorch_seed42_counts": res["pytorch_unigram_vs_bigram"]["seed_42"]["counts"],
                 "cross_implementation_seed42": res["cross_implementation_seed42"],
                 "chart": res["chart"],
             },

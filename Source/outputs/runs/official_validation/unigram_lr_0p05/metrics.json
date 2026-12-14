@@ -1,0 +1,50 @@
+{
+  "run_id": "e03-lr0p05",
+  "gold_path": "data/processed/validation.jsonl",
+  "pred_path": "outputs/runs/official_validation/unigram_lr_0p05/predictions.csv",
+  "n_samples": 12000,
+  "labels": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "accuracy": 0.9155833333333333,
+  "accuracy_pct": 91.5583,
+  "macro_f1": 0.9154489802234596,
+  "per_class_f1": {
+    "0": 0.9176036247692566,
+    "1": 0.9670293438839432,
+    "2": 0.8843179200263288,
+    "3": 0.8928450322143099
+  },
+  "confusion_matrix": [
+    [
+      2734,
+      76,
+      118,
+      72
+    ],
+    [
+      35,
+      2933,
+      17,
+      15
+    ],
+    [
+      104,
+      31,
+      2687,
+      178
+    ],
+    [
+      86,
+      26,
+      255,
+      2633
+    ]
+  ],
+  "confusion_matrix_convention": "rows=gold, cols=predicted",
+  "zero_division": 0,
+  "evaluated_at": "2026-12-05T01:52:00.106085+07:00"
+}

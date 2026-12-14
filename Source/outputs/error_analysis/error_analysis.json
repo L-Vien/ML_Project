@@ -35,20 +35,20 @@
     },
     "inputs": {
       "registry_path": "outputs/pytorch_runs.csv",
-      "registry_sha256": "0d4c20ea5d45f2595e2cc383510dace880325dfbcb927f75afcd3d217d9b60ac",
+      "registry_sha256": "4edd84191d86f58c3a69a35489b4cd1a251842bb8e1f1a19ce11ec07700fae4b",
       "test_path": "data/processed/test.jsonl",
       "test_sha256": "fca2b0a6a3e990f803bada5d65732508c29a896fb15a53cdf660e3e6cc91e462",
       "train_full_path": "data/processed/train_full.jsonl",
       "train_full_sha256": "027cddf24cdea2c360228a883cc085df3656d449ca689d3fbf1049b543c4382a"
     },
     "scope": {
-      "part_b_core": "COMPLETE",
-      "part_a_seed42": "COMPLETE",
+      "pytorch_models": "COMPLETE",
+      "official_seed42": "COMPLETE",
       "e09_bucket_collision": "COMPLETE_EXPLORATORY_1SEED"
     },
     "reproduce_command": "python -m evaluation.error_analysis"
   },
-  "part_b_unigram_vs_bigram": {
+  "pytorch_unigram_vs_bigram": {
     "seed_42": {
       "pair": "E06_unigram_vs_E07_bigram",
       "total_samples": 7600,
@@ -1229,7 +1229,7 @@
       }
     }
   },
-  "part_a_unigram_vs_bigram_seed42": {
+  "official_unigram_vs_bigram_seed42": {
     "pair": "E03_unigram_vs_E04_bigram",
     "total_samples": 7600,
     "counts": {

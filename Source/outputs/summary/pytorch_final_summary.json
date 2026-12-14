@@ -26,7 +26,7 @@
       "peak_rss_mb": 564.44,
       "run_identity": "44f336c20c2f92c1",
       "config_hash": "c23e260a3f13d771a20ee55ad8f1dafc7202ecf5a07bd59648e672b46b47e3a1",
-      "run_dir": "outputs/runs/pytorch_final/E06_seed42_44f336c2_a1_20261205T212459"
+      "run_dir": "outputs/runs/pytorch_final/unigram_seed42"
     },
     {
       "job_id": "E06_seed43",
@@ -45,7 +45,7 @@
       "peak_rss_mb": 567.39,
       "run_identity": "7c43c1605514fc7e",
       "config_hash": "d31c60da4e1be15bd0004b415037322b191b6caeba95c36d9b099da086b9f01a",
-      "run_dir": "outputs/runs/pytorch_final/E06_seed43_7c43c160_a1_20261205T212743"
+      "run_dir": "outputs/runs/pytorch_final/unigram_seed43"
     },
     {
       "job_id": "E06_seed44",
@@ -64,7 +64,7 @@
       "peak_rss_mb": 580.42,
       "run_identity": "149d7be49145061d",
       "config_hash": "3583ba1550cdb63aa5f1b32728c90b5e8d0ff510baa99950fa632c6e7a1f1dec",
-      "run_dir": "outputs/runs/pytorch_final/E06_seed44_149d7be4_a1_20261205T213023"
+      "run_dir": "outputs/runs/pytorch_final/unigram_seed44"
     },
     {
       "job_id": "E07_seed42",
@@ -83,7 +83,7 @@
       "peak_rss_mb": 1126.17,
       "run_identity": "b4d16dfee76e3f79",
       "config_hash": "c37887a11d8918892586c5eb032ed1a6c9f7254ed51b115f3cd46c80ba61ef6c",
-      "run_dir": "outputs/runs/pytorch_final/E07_seed42_b4d16dfe_a1_20261205T213302"
+      "run_dir": "outputs/runs/pytorch_final/bigram_seed42"
     },
     {
       "job_id": "E07_seed43",
@@ -102,7 +102,7 @@
       "peak_rss_mb": 1127.77,
       "run_identity": "f746466b0102e7c7",
       "config_hash": "cacd0d5509382759ab81f7d0f0291dc36c4298075d5b8a8974a2873baf6f669c",
-      "run_dir": "outputs/runs/pytorch_final/E07_seed43_f746466b_a1_20261205T213558"
+      "run_dir": "outputs/runs/pytorch_final/bigram_seed43"
     },
     {
       "job_id": "E07_seed44",
@@ -121,7 +121,7 @@
       "peak_rss_mb": 1127.25,
       "run_identity": "e632a0dcd7689907",
       "config_hash": "499945e5dd12dfc62bd31c872153665d777ea7000506a0eadfa82b8612b93d57",
-      "run_dir": "outputs/runs/pytorch_final/E07_seed44_e632a0dc_a1_20261205T213859"
+      "run_dir": "outputs/runs/pytorch_final/bigram_seed44"
     }
   ],
   "aggregates": {

@@ -12,17 +12,17 @@
     "dataset": "AG News CSV (Xiang Zhang)",
     "inputs": {
       "registry_path": "outputs/pytorch_runs.csv",
-      "registry_sha256": "0d4c20ea5d45f2595e2cc383510dace880325dfbcb927f75afcd3d217d9b60ac",
+      "registry_sha256": "4edd84191d86f58c3a69a35489b4cd1a251842bb8e1f1a19ce11ec07700fae4b",
       "selection_lock_path": "configs/pytorch_selection.json",
-      "selection_lock_sha256": "16a9e4e1581c67857a6f5a7b07c06069f80efe10914bc39c381b93df20d05c5d",
+      "selection_lock_sha256": "eaafea6e736bbe27d042a258d85491bae4c6bb4077f1e0d134766a890a16d6c7",
       "test_path": "data/processed/test.jsonl",
       "test_sha256": "fca2b0a6a3e990f803bada5d65732508c29a896fb15a53cdf660e3e6cc91e462",
       "data_manifest_path": "data/processed/data_manifest.json",
       "data_manifest_sha256": "f1e0707f43a253114f9b6294fea2fcb2b04caae5eaf0413b1955f13e1d528cb5",
       "official_summary_path": "outputs/runs/official_final/final_summary.json",
-      "official_summary_sha256": "512afa580d257f1532bd0da3d7df89ece1ed3d945913c83634bd9263404df0f8",
+      "official_summary_sha256": "38ac62c3d86c9fd8f059be3a87ca5a2a41a96887b1e32e1d9c6589f036b10826",
       "e09_summary_path": "outputs/runs/bucket_sweep/bucket_sweep_summary.json",
-      "e09_summary_sha256": "b47f6f23d03a0bebabead01f820a801668e7eba4529aa2bcf5eb43c6c55faa63"
+      "e09_summary_sha256": "2778b9267c50d83c56886815f243ad5116e07b0267a1e34e3d1d07f651c665fd"
     },
     "run_ids": [
       "e01-final",
@@ -41,9 +41,9 @@
       "E07_seed44_e632a0dc_a1_20261205T213859"
     ],
     "scope": {
-      "part_b_core": "COMPLETE",
-      "part_a_e01_e04": "COMPLETE",
-      "part_a_e09_bucket_sweep": "COMPLETE_EXPLORATORY_1SEED"
+      "pytorch_models": "COMPLETE",
+      "baselines_and_official_models": "COMPLETE",
+      "bucket_sweep": "COMPLETE_EXPLORATORY_1SEED"
     },
     "reproduce_command": "python -m evaluation.compare"
   },
@@ -67,7 +67,7 @@
       "train_wall_sec": 33.46812600000703,
       "timing_boundary": "vectorize_train + fit_classifier (scikit-learn, Windows)",
       "peak_rss_mb": null,
-      "run_dir": "outputs/runs/official_final/e01-final",
+      "run_dir": "outputs/runs/official_final/count_logreg",
       "vs_paper": null
     },
     {
@@ -89,7 +89,7 @@
       "train_wall_sec": 393.05622980000044,
       "timing_boundary": "vectorize_train + fit_classifier (scikit-learn, Windows)",
       "peak_rss_mb": null,
-      "run_dir": "outputs/runs/official_final/e02-final",
+      "run_dir": "outputs/runs/official_final/tfidf_logreg",
       "vs_paper": null
     },
     {
@@ -111,7 +111,7 @@
       "train_wall_sec": 13.897784000000684,
       "timing_boundary": "C++ fasttext supervised CLI wall (Windows, 1 thread)",
       "peak_rss_mb": 142.1,
-      "run_dir": "outputs/runs/official_final/e03-final-seed42",
+      "run_dir": "outputs/runs/official_final/unigram_seed42",
       "vs_paper": {
         "abs_pp": -0.2631578947368354,
         "rel_pct": -0.2876042565429895
@@ -136,7 +136,7 @@
       "train_wall_sec": 14.215683799993712,
       "timing_boundary": "C++ fasttext supervised CLI wall (Windows, 1 thread)",
       "peak_rss_mb": 142.1,
-      "run_dir": "outputs/runs/official_final/e03-final-seed43",
+      "run_dir": "outputs/runs/official_final/unigram_seed43",
       "vs_paper": {
         "abs_pp": -0.2631578947368354,
         "rel_pct": -0.2876042565429895
@@ -161,7 +161,7 @@
       "train_wall_sec": 14.684541299997363,
       "timing_boundary": "C++ fasttext supervised CLI wall (Windows, 1 thread)",
       "peak_rss_mb": 142.08,
-      "run_dir": "outputs/runs/official_final/e03-final-seed44",
+      "run_dir": "outputs/runs/official_final/unigram_seed44",
       "vs_paper": {
         "abs_pp": -0.23684210526315042,
         "rel_pct": -0.25884383088868895
@@ -186,7 +186,7 @@
       "train_wall_sec": 21.394046799992793,
       "timing_boundary": "C++ fasttext supervised CLI wall (Windows, 1 thread)",
       "peak_rss_mb": 521.26,
-      "run_dir": "outputs/runs/official_final/e04-final-seed42",
+      "run_dir": "outputs/runs/official_final/bigram_seed42",
       "vs_paper": {
         "abs_pp": -0.7368421052631504,
         "rel_pct": -0.7965860597439465
@@ -211,7 +211,7 @@
       "train_wall_sec": 12.953614099998958,
       "timing_boundary": "C++ fasttext supervised CLI wall (Windows, 1 thread)",
       "peak_rss_mb": 521.23,
-      "run_dir": "outputs/runs/official_final/e04-final-seed43",
+      "run_dir": "outputs/runs/official_final/bigram_seed43",
       "vs_paper": {
         "abs_pp": -0.776315789473685,
         "rel_pct": -0.8392603129445243
@@ -236,7 +236,7 @@
       "train_wall_sec": 8.077382799994666,
       "timing_boundary": "C++ fasttext supervised CLI wall (Windows, 1 thread)",
       "peak_rss_mb": 521.2,
-      "run_dir": "outputs/runs/official_final/e04-final-seed44",
+      "run_dir": "outputs/runs/official_final/bigram_seed44",
       "vs_paper": {
         "abs_pp": -0.8026315789473699,
         "rel_pct": -0.8677098150782377
@@ -261,7 +261,7 @@
       "train_wall_sec": 162.7059,
       "timing_boundary": "end-to-end subprocess wall (PyTorch CPU, WSL2, 1 thread)",
       "peak_rss_mb": 564.44,
-      "run_dir": "outputs/runs/pytorch_final/E06_seed42_44f336c2_a1_20261205T212459",
+      "run_dir": "outputs/runs/pytorch_final/unigram_seed42",
       "vs_paper": {
         "abs_pp": -0.27631578947368496,
         "rel_pct": -0.3019844693701475
@@ -286,7 +286,7 @@
       "train_wall_sec": 159.7005,
       "timing_boundary": "end-to-end subprocess wall (PyTorch CPU, WSL2, 1 thread)",
       "peak_rss_mb": 567.39,
-      "run_dir": "outputs/runs/pytorch_final/E06_seed43_7c43c160_a1_20261205T212743",
+      "run_dir": "outputs/runs/pytorch_final/unigram_seed43",
       "vs_paper": {
         "abs_pp": -0.3026315789473699,
         "rel_pct": -0.330744895024448
@@ -311,7 +311,7 @@
       "train_wall_sec": 157.5585,
       "timing_boundary": "end-to-end subprocess wall (PyTorch CPU, WSL2, 1 thread)",
       "peak_rss_mb": 580.42,
-      "run_dir": "outputs/runs/pytorch_final/E06_seed44_149d7be4_a1_20261205T213023",
+      "run_dir": "outputs/runs/pytorch_final/unigram_seed44",
       "vs_paper": {
         "abs_pp": -0.1315789473684248,
         "rel_pct": -0.14380212827150252
@@ -336,7 +336,7 @@
       "train_wall_sec": 172.2391,
       "timing_boundary": "end-to-end subprocess wall (PyTorch CPU, WSL2, 1 thread)",
       "peak_rss_mb": 1126.17,
-      "run_dir": "outputs/runs/pytorch_final/E07_seed42_b4d16dfe_a1_20261205T213302",
+      "run_dir": "outputs/runs/pytorch_final/bigram_seed42",
       "vs_paper": {
         "abs_pp": -0.8947368421052602,
         "rel_pct": -0.9672830725462273
@@ -361,7 +361,7 @@
       "train_wall_sec": 176.7669,
       "timing_boundary": "end-to-end subprocess wall (PyTorch CPU, WSL2, 1 thread)",
       "peak_rss_mb": 1127.77,
-      "run_dir": "outputs/runs/pytorch_final/E07_seed43_f746466b_a1_20261205T213558",
+      "run_dir": "outputs/runs/pytorch_final/bigram_seed43",
       "vs_paper": {
         "abs_pp": -0.7894736842105203,
         "rel_pct": -0.8534850640113733
@@ -386,7 +386,7 @@
       "train_wall_sec": 190.3536,
       "timing_boundary": "end-to-end subprocess wall (PyTorch CPU, WSL2, 1 thread)",
       "peak_rss_mb": 1127.25,
-      "run_dir": "outputs/runs/pytorch_final/E07_seed44_e632a0dc_a1_20261205T213859",
+      "run_dir": "outputs/runs/pytorch_final/bigram_seed44",
       "vs_paper": {
         "abs_pp": -0.8684210526315752,
         "rel_pct": -0.9388335704125138
@@ -672,7 +672,7 @@
       }
     }
   },
-  "b_vs_a": {
+  "pytorch_vs_official": {
     "unigram_E06_vs_E03": {
       "abs_pp": 0.017543859649109095,
       "rel_pct": 0.019227071716962474
@@ -763,6 +763,6 @@
   ],
   "notes": {
     "baselines": "E01 and E02 are classical linear baselines on separate rows; not fastText.",
-    "timing_boundaries": "Part A C++ timing measures supervised CLI seconds on Windows host; Part B measures full Python subprocess wall seconds in WSL2. Report timings separately by measurement boundary."
+    "timing_boundaries": "Official C++ timing measures supervised CLI seconds on Windows host; PyTorch measures full Python subprocess wall seconds in WSL2. Report timings separately by measurement boundary."
   }
 }

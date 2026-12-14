@@ -417,7 +417,8 @@ def run_grid_command(
         attempt = len(existing_attempts) + 1
         supersedes = existing_attempts[-1]["run_id"] if existing_attempts else ""
 
-        run_id = f"{job['job_id']}_{identity[:8]}_a{attempt}_{ts_tag}"
+        output_label = job["job_id"].replace("E06", "unigram").replace("E07", "bigram")
+        run_id = f"{output_label}_{identity[:8]}_a{attempt}_{ts_tag}"
         run_dir = out_root / run_id
         tmp_cfg_path = run_dir / "grid_job_config.json"
         run_dir.mkdir(parents=True, exist_ok=False)

@@ -1,5 +1,5 @@
 {
-  "description": "Functional path rename. Run IDs and original training provenance hash fields are retained. Historical hashes refer to the original files. result_checksums.json verifies current inputs and outputs.",
+  "description": "Functional directory and presentation names. Historical run IDs and training provenance hashes are retained. old_path and sha256_before describe original files; result_checksums.json verifies current paths and bytes.",
   "source_commit": "cfac923aee58a59d8bbc909d1f917fb9599a454b",
   "files": [
     {
@@ -199,272 +199,272 @@
     },
     {
       "old_path": "outputs/runs/b10/E06_seed42_44f336c2_a1_20261205T212459/metrics.json",
-      "path": "outputs/runs/pytorch_final/E06_seed42_44f336c2_a1_20261205T212459/metrics.json",
+      "path": "outputs/runs/pytorch_final/unigram_seed42/metrics.json",
       "sha256_before": "738c9b88280dbfc0018f6344b8cad8849285ecd2c8e088b1136776237671e856"
     },
     {
       "old_path": "outputs/runs/b10/E06_seed42_44f336c2_a1_20261205T212459/predictions.csv",
-      "path": "outputs/runs/pytorch_final/E06_seed42_44f336c2_a1_20261205T212459/predictions.csv",
+      "path": "outputs/runs/pytorch_final/unigram_seed42/predictions.csv",
       "sha256_before": "0d97bcffaccbf9f9f49c65bd0e381188dcfcf027881cc53c9eed6774c769d748"
     },
     {
       "old_path": "outputs/runs/b10/E06_seed42_44f336c2_a1_20261205T212459/provenance.json",
-      "path": "outputs/runs/pytorch_final/E06_seed42_44f336c2_a1_20261205T212459/provenance.json",
+      "path": "outputs/runs/pytorch_final/unigram_seed42/provenance.json",
       "sha256_before": "74f1eb9fed2ab0c00b929556ef0cdd65f6afbd4a786b9687dbb3e9bbc07da2bc"
     },
     {
       "old_path": "outputs/runs/b10/E06_seed42_44f336c2_a1_20261205T212459/resolved_config.json",
-      "path": "outputs/runs/pytorch_final/E06_seed42_44f336c2_a1_20261205T212459/resolved_config.json",
+      "path": "outputs/runs/pytorch_final/unigram_seed42/resolved_config.json",
       "sha256_before": "7442b8a50285a0acfbf03279d38fac593d45f189e64a39fa600dfb995c3b883c"
     },
     {
       "old_path": "outputs/runs/b10/E06_seed43_7c43c160_a1_20261205T212743/metrics.json",
-      "path": "outputs/runs/pytorch_final/E06_seed43_7c43c160_a1_20261205T212743/metrics.json",
+      "path": "outputs/runs/pytorch_final/unigram_seed43/metrics.json",
       "sha256_before": "8c291722d3d7726c3d3a8718276c939dec0cfea9f16d0110ef25f6085a308ecc"
     },
     {
       "old_path": "outputs/runs/b10/E06_seed43_7c43c160_a1_20261205T212743/predictions.csv",
-      "path": "outputs/runs/pytorch_final/E06_seed43_7c43c160_a1_20261205T212743/predictions.csv",
+      "path": "outputs/runs/pytorch_final/unigram_seed43/predictions.csv",
       "sha256_before": "f4248b0f55d9ff4e2fa0a8547c79325307a7550ca9847e462ac338669148cefe"
     },
     {
       "old_path": "outputs/runs/b10/E06_seed43_7c43c160_a1_20261205T212743/provenance.json",
-      "path": "outputs/runs/pytorch_final/E06_seed43_7c43c160_a1_20261205T212743/provenance.json",
+      "path": "outputs/runs/pytorch_final/unigram_seed43/provenance.json",
       "sha256_before": "6b28c3178d4a34642d08de994a7433a98d017979b50a1ce5cb62aada9ca9f91a"
     },
     {
       "old_path": "outputs/runs/b10/E06_seed43_7c43c160_a1_20261205T212743/resolved_config.json",
-      "path": "outputs/runs/pytorch_final/E06_seed43_7c43c160_a1_20261205T212743/resolved_config.json",
+      "path": "outputs/runs/pytorch_final/unigram_seed43/resolved_config.json",
       "sha256_before": "80ed4639cfcf4060274ae9c5aa9b657c4fd451fbdd34d20d9becb175f8059692"
     },
     {
       "old_path": "outputs/runs/b10/E06_seed44_149d7be4_a1_20261205T213023/metrics.json",
-      "path": "outputs/runs/pytorch_final/E06_seed44_149d7be4_a1_20261205T213023/metrics.json",
+      "path": "outputs/runs/pytorch_final/unigram_seed44/metrics.json",
       "sha256_before": "671d9af9e45a4961dd56d410700665e58de5dfdf75ecca0e78eecad7707ae193"
     },
     {
       "old_path": "outputs/runs/b10/E06_seed44_149d7be4_a1_20261205T213023/predictions.csv",
-      "path": "outputs/runs/pytorch_final/E06_seed44_149d7be4_a1_20261205T213023/predictions.csv",
+      "path": "outputs/runs/pytorch_final/unigram_seed44/predictions.csv",
       "sha256_before": "c378e79965692d62fed1f18b7e84be616dad90a59385a6bc0d89e6ec32c59aa1"
     },
     {
       "old_path": "outputs/runs/b10/E06_seed44_149d7be4_a1_20261205T213023/provenance.json",
-      "path": "outputs/runs/pytorch_final/E06_seed44_149d7be4_a1_20261205T213023/provenance.json",
+      "path": "outputs/runs/pytorch_final/unigram_seed44/provenance.json",
       "sha256_before": "da3a2eba2b2d5b110a3a31ee0c439077a9b82a31efd05791cfcfeb8ae308cde3"
     },
     {
       "old_path": "outputs/runs/b10/E06_seed44_149d7be4_a1_20261205T213023/resolved_config.json",
-      "path": "outputs/runs/pytorch_final/E06_seed44_149d7be4_a1_20261205T213023/resolved_config.json",
+      "path": "outputs/runs/pytorch_final/unigram_seed44/resolved_config.json",
       "sha256_before": "bb575880a633ef951139853afe4d2b25906871261390a292b75e8b3d18d1cf66"
     },
     {
       "old_path": "outputs/runs/b10/E07_seed42_b4d16dfe_a1_20261205T213302/metrics.json",
-      "path": "outputs/runs/pytorch_final/E07_seed42_b4d16dfe_a1_20261205T213302/metrics.json",
+      "path": "outputs/runs/pytorch_final/bigram_seed42/metrics.json",
       "sha256_before": "0246002f7ba38a5184cdfc3dcbc1acafaf05b06fd8c7cb1969ab97445374a71e"
     },
     {
       "old_path": "outputs/runs/b10/E07_seed42_b4d16dfe_a1_20261205T213302/predictions.csv",
-      "path": "outputs/runs/pytorch_final/E07_seed42_b4d16dfe_a1_20261205T213302/predictions.csv",
+      "path": "outputs/runs/pytorch_final/bigram_seed42/predictions.csv",
       "sha256_before": "059688fb6442fedd34cc8b80b83e150652095bfaab2fc441bb20c426d589c373"
     },
     {
       "old_path": "outputs/runs/b10/E07_seed42_b4d16dfe_a1_20261205T213302/provenance.json",
-      "path": "outputs/runs/pytorch_final/E07_seed42_b4d16dfe_a1_20261205T213302/provenance.json",
+      "path": "outputs/runs/pytorch_final/bigram_seed42/provenance.json",
       "sha256_before": "773937379199436ca1994f31c1fe265da167f1fc41ee463b68f007452244ea90"
     },
     {
       "old_path": "outputs/runs/b10/E07_seed42_b4d16dfe_a1_20261205T213302/resolved_config.json",
-      "path": "outputs/runs/pytorch_final/E07_seed42_b4d16dfe_a1_20261205T213302/resolved_config.json",
+      "path": "outputs/runs/pytorch_final/bigram_seed42/resolved_config.json",
       "sha256_before": "76c607877e0055915fb162093c094a697d0b4820e59255b3d10d05861917265b"
     },
     {
       "old_path": "outputs/runs/b10/E07_seed43_f746466b_a1_20261205T213558/metrics.json",
-      "path": "outputs/runs/pytorch_final/E07_seed43_f746466b_a1_20261205T213558/metrics.json",
+      "path": "outputs/runs/pytorch_final/bigram_seed43/metrics.json",
       "sha256_before": "5455ea248291b210d0eb3d29384f089b832db5e2490801cee2e3193fc9c984f2"
     },
     {
       "old_path": "outputs/runs/b10/E07_seed43_f746466b_a1_20261205T213558/predictions.csv",
-      "path": "outputs/runs/pytorch_final/E07_seed43_f746466b_a1_20261205T213558/predictions.csv",
+      "path": "outputs/runs/pytorch_final/bigram_seed43/predictions.csv",
       "sha256_before": "91fc0370241734285266576de9cc837a60fae00a9577c5bb8c3fe4acc6899c46"
     },
     {
       "old_path": "outputs/runs/b10/E07_seed43_f746466b_a1_20261205T213558/provenance.json",
-      "path": "outputs/runs/pytorch_final/E07_seed43_f746466b_a1_20261205T213558/provenance.json",
+      "path": "outputs/runs/pytorch_final/bigram_seed43/provenance.json",
       "sha256_before": "d358e9b119260a50341c3ca47a123f895eba423ceaf470119b79a4fdc14f2096"
     },
     {
       "old_path": "outputs/runs/b10/E07_seed43_f746466b_a1_20261205T213558/resolved_config.json",
-      "path": "outputs/runs/pytorch_final/E07_seed43_f746466b_a1_20261205T213558/resolved_config.json",
+      "path": "outputs/runs/pytorch_final/bigram_seed43/resolved_config.json",
       "sha256_before": "620e0d7dd1b45b19fb2c1216cf3549977e62d0de3a637db9a969e6a2b7591116"
     },
     {
       "old_path": "outputs/runs/b10/E07_seed44_e632a0dc_a1_20261205T213859/metrics.json",
-      "path": "outputs/runs/pytorch_final/E07_seed44_e632a0dc_a1_20261205T213859/metrics.json",
+      "path": "outputs/runs/pytorch_final/bigram_seed44/metrics.json",
       "sha256_before": "ef2e4cc11a1b75c7c47bf88e46d01dc40fe87cb5912af084f429fca31f4a2f93"
     },
     {
       "old_path": "outputs/runs/b10/E07_seed44_e632a0dc_a1_20261205T213859/predictions.csv",
-      "path": "outputs/runs/pytorch_final/E07_seed44_e632a0dc_a1_20261205T213859/predictions.csv",
+      "path": "outputs/runs/pytorch_final/bigram_seed44/predictions.csv",
       "sha256_before": "a7c4dd569bf8769ca66bceb8aaf66d22fb75a713f8fc4c34a9de271d94dbd176"
     },
     {
       "old_path": "outputs/runs/b10/E07_seed44_e632a0dc_a1_20261205T213859/provenance.json",
-      "path": "outputs/runs/pytorch_final/E07_seed44_e632a0dc_a1_20261205T213859/provenance.json",
+      "path": "outputs/runs/pytorch_final/bigram_seed44/provenance.json",
       "sha256_before": "8787434843e0d43167f182d62e8a3da30a0b7d76dbd467c1b1ad7fbb260a2ee8"
     },
     {
       "old_path": "outputs/runs/b10/E07_seed44_e632a0dc_a1_20261205T213859/resolved_config.json",
-      "path": "outputs/runs/pytorch_final/E07_seed44_e632a0dc_a1_20261205T213859/resolved_config.json",
+      "path": "outputs/runs/pytorch_final/bigram_seed44/resolved_config.json",
       "sha256_before": "49aee4626add4e397a720b270a8643bbd6fa09b421a2668a1b6fee3eb255ae7b"
     },
     {
       "old_path": "outputs/runs/day4/e01-c0p1/metrics.json",
-      "path": "outputs/runs/official_validation/e01-c0p1/metrics.json",
+      "path": "outputs/runs/official_validation/count_logreg_c_0p1/metrics.json",
       "sha256_before": "b9a8248ba9b717d38622964ebc5c638ca1a30f3dc229590a580910bb5ae415ef"
     },
     {
       "old_path": "outputs/runs/day4/e01-c0p1/predictions.csv",
-      "path": "outputs/runs/official_validation/e01-c0p1/predictions.csv",
+      "path": "outputs/runs/official_validation/count_logreg_c_0p1/predictions.csv",
       "sha256_before": "278009888649586295d1b12c16212bee9a03b874aadc9db22f5ea537e22af003"
     },
     {
       "old_path": "outputs/runs/day4/e01-c0p1/run_metadata.json",
-      "path": "outputs/runs/official_validation/e01-c0p1/run_metadata.json",
+      "path": "outputs/runs/official_validation/count_logreg_c_0p1/run_metadata.json",
       "sha256_before": "f41994445408780197fb6ec96ab7e5684c9812f8f397ca8d20c4cca4c919f51a"
     },
     {
       "old_path": "outputs/runs/day4/e01-c10/metrics.json",
-      "path": "outputs/runs/official_validation/e01-c10/metrics.json",
+      "path": "outputs/runs/official_validation/count_logreg_c_10/metrics.json",
       "sha256_before": "0821069b88e38d3597e147832af50e6a440ce36a3c30fc422d6d34f4d06b8cf2"
     },
     {
       "old_path": "outputs/runs/day4/e01-c10/predictions.csv",
-      "path": "outputs/runs/official_validation/e01-c10/predictions.csv",
+      "path": "outputs/runs/official_validation/count_logreg_c_10/predictions.csv",
       "sha256_before": "6af25c2d89848fb1a44f883a4025a42156c2e633a3e3ac147927b4e89a4de0f5"
     },
     {
       "old_path": "outputs/runs/day4/e01-c10/run_metadata.json",
-      "path": "outputs/runs/official_validation/e01-c10/run_metadata.json",
+      "path": "outputs/runs/official_validation/count_logreg_c_10/run_metadata.json",
       "sha256_before": "03a14266224ab30f7872b0959e158e98328af5999a7315c6a17c3d8fe2a9e10c"
     },
     {
       "old_path": "outputs/runs/day4/e02-c0p1/metrics.json",
-      "path": "outputs/runs/official_validation/e02-c0p1/metrics.json",
+      "path": "outputs/runs/official_validation/tfidf_logreg_c_0p1/metrics.json",
       "sha256_before": "a929688c41749ea76745a8e38557e032db6d866748c22a1acee383f28d0abaf6"
     },
     {
       "old_path": "outputs/runs/day4/e02-c0p1/predictions.csv",
-      "path": "outputs/runs/official_validation/e02-c0p1/predictions.csv",
+      "path": "outputs/runs/official_validation/tfidf_logreg_c_0p1/predictions.csv",
       "sha256_before": "5c781dc87edc9d888f6289f0a7e7eb2d2977c9817eb5560edae9ee73c71eee6b"
     },
     {
       "old_path": "outputs/runs/day4/e02-c0p1/run_metadata.json",
-      "path": "outputs/runs/official_validation/e02-c0p1/run_metadata.json",
+      "path": "outputs/runs/official_validation/tfidf_logreg_c_0p1/run_metadata.json",
       "sha256_before": "97e599e5f61fd84696a4f61a35dedf1cb6b11f74a4e3bdec6e31ac156a1451f2"
     },
     {
       "old_path": "outputs/runs/day4/e02-c10/metrics.json",
-      "path": "outputs/runs/official_validation/e02-c10/metrics.json",
+      "path": "outputs/runs/official_validation/tfidf_logreg_c_10/metrics.json",
       "sha256_before": "b2c9da3afa51fb7a717fd713dda2a909f25ca4ad1b5dd482e4109de564da792d"
     },
     {
       "old_path": "outputs/runs/day4/e02-c10/predictions.csv",
-      "path": "outputs/runs/official_validation/e02-c10/predictions.csv",
+      "path": "outputs/runs/official_validation/tfidf_logreg_c_10/predictions.csv",
       "sha256_before": "6374bae7e095f7b7311b90abc861ba72066ed8430b990d2ecc97c77c6dabd69e"
     },
     {
       "old_path": "outputs/runs/day4/e02-c10/run_metadata.json",
-      "path": "outputs/runs/official_validation/e02-c10/run_metadata.json",
+      "path": "outputs/runs/official_validation/tfidf_logreg_c_10/run_metadata.json",
       "sha256_before": "c87385d34c8380657233a2d1563636e20c695d892600e4916b4a0108c76c6bb6"
     },
     {
       "old_path": "outputs/runs/day4/e03-lr0p05/metrics.json",
-      "path": "outputs/runs/official_validation/e03-lr0p05/metrics.json",
+      "path": "outputs/runs/official_validation/unigram_lr_0p05/metrics.json",
       "sha256_before": "e347db525f3ad172b71c246c282e982a4834c6f7f98763d3b006bf03b1090cc6"
     },
     {
       "old_path": "outputs/runs/day4/e03-lr0p05/predictions.csv",
-      "path": "outputs/runs/official_validation/e03-lr0p05/predictions.csv",
+      "path": "outputs/runs/official_validation/unigram_lr_0p05/predictions.csv",
       "sha256_before": "bd9c71782230b85244a4df188f07531de71132d39d19e379cec6c109e955120a"
     },
     {
       "old_path": "outputs/runs/day4/e03-lr0p05/run_metadata.json",
-      "path": "outputs/runs/official_validation/e03-lr0p05/run_metadata.json",
+      "path": "outputs/runs/official_validation/unigram_lr_0p05/run_metadata.json",
       "sha256_before": "ea94bff0dfd87cf54743beff590214add398408ffa4753b8e4f7e7da0983cb33"
     },
     {
       "old_path": "outputs/runs/day4/e03-lr0p25/metrics.json",
-      "path": "outputs/runs/official_validation/e03-lr0p25/metrics.json",
+      "path": "outputs/runs/official_validation/unigram_lr_0p25/metrics.json",
       "sha256_before": "76f3d2e2627fba1ba55cc04fa76ef4bfc787395707fae84b11f1936fb659fb49"
     },
     {
       "old_path": "outputs/runs/day4/e03-lr0p25/predictions.csv",
-      "path": "outputs/runs/official_validation/e03-lr0p25/predictions.csv",
+      "path": "outputs/runs/official_validation/unigram_lr_0p25/predictions.csv",
       "sha256_before": "22ae01ec7ed2cbe47240df36deb738d9c861b972469c46ac13d8691fd1ce244d"
     },
     {
       "old_path": "outputs/runs/day4/e03-lr0p25/run_metadata.json",
-      "path": "outputs/runs/official_validation/e03-lr0p25/run_metadata.json",
+      "path": "outputs/runs/official_validation/unigram_lr_0p25/run_metadata.json",
       "sha256_before": "aa6014c559672ea2a741fe5ab448b634abefa78a7ca4d87fa9e2933dd8f920ff"
     },
     {
       "old_path": "outputs/runs/day4/e03-lr0p5/metrics.json",
-      "path": "outputs/runs/official_validation/e03-lr0p5/metrics.json",
+      "path": "outputs/runs/official_validation/unigram_lr_0p5/metrics.json",
       "sha256_before": "856bceffa3843b97953c361d89a7ca0ef18d8612012ff0329c59ef9ebfcbdd8d"
     },
     {
       "old_path": "outputs/runs/day4/e03-lr0p5/predictions.csv",
-      "path": "outputs/runs/official_validation/e03-lr0p5/predictions.csv",
+      "path": "outputs/runs/official_validation/unigram_lr_0p5/predictions.csv",
       "sha256_before": "9f4a2a0c2c7cd955edab528b38ff0bdbb199befa8db38be03463d68d03fea73d"
     },
     {
       "old_path": "outputs/runs/day4/e03-lr0p5/run_metadata.json",
-      "path": "outputs/runs/official_validation/e03-lr0p5/run_metadata.json",
+      "path": "outputs/runs/official_validation/unigram_lr_0p5/run_metadata.json",
       "sha256_before": "93ecdbc60ed6c7bfed85f6120beb7efdab1746729bc6edbbab19806d46a9d4ee"
     },
     {
       "old_path": "outputs/runs/day4/e04-lr0p05/metrics.json",
-      "path": "outputs/runs/official_validation/e04-lr0p05/metrics.json",
+      "path": "outputs/runs/official_validation/bigram_lr_0p05/metrics.json",
       "sha256_before": "364c08687fd8cb916db8ea0f800e0eccc5d4c4ddd059e6ffa9503a7041114267"
     },
     {
       "old_path": "outputs/runs/day4/e04-lr0p05/predictions.csv",
-      "path": "outputs/runs/official_validation/e04-lr0p05/predictions.csv",
+      "path": "outputs/runs/official_validation/bigram_lr_0p05/predictions.csv",
       "sha256_before": "cf2a20db22a9e0187ee8920577821e7c83199493bf87a565d4e57ef8450182eb"
     },
     {
       "old_path": "outputs/runs/day4/e04-lr0p05/run_metadata.json",
-      "path": "outputs/runs/official_validation/e04-lr0p05/run_metadata.json",
+      "path": "outputs/runs/official_validation/bigram_lr_0p05/run_metadata.json",
       "sha256_before": "08a961b7b4c15d1b5ac0da0509035e30e1d4b62fc7168a765f73f82bfe3de56d"
     },
     {
       "old_path": "outputs/runs/day4/e04-lr0p25/metrics.json",
-      "path": "outputs/runs/official_validation/e04-lr0p25/metrics.json",
+      "path": "outputs/runs/official_validation/bigram_lr_0p25/metrics.json",
       "sha256_before": "c958a93d8469e8e9239c16e0fdd2f00c4d6a09e3857bbf6118cf681ffe9b9c52"
     },
     {
       "old_path": "outputs/runs/day4/e04-lr0p25/predictions.csv",
-      "path": "outputs/runs/official_validation/e04-lr0p25/predictions.csv",
+      "path": "outputs/runs/official_validation/bigram_lr_0p25/predictions.csv",
       "sha256_before": "a9d43de2026ceb44304ed6f8465bf5b15e247d0e895985710491d4aea83ce084"
     },
     {
       "old_path": "outputs/runs/day4/e04-lr0p25/run_metadata.json",
-      "path": "outputs/runs/official_validation/e04-lr0p25/run_metadata.json",
+      "path": "outputs/runs/official_validation/bigram_lr_0p25/run_metadata.json",
       "sha256_before": "28d151e479b73fd10a3294e5b2b102a2fbd5bc1038cb56a1f19f57c35d1b5c28"
     },
     {
       "old_path": "outputs/runs/day4/e04-lr0p5/metrics.json",
-      "path": "outputs/runs/official_validation/e04-lr0p5/metrics.json",
+      "path": "outputs/runs/official_validation/bigram_lr_0p5/metrics.json",
       "sha256_before": "67a4feb454b81030be15ee0e6a6d16f99995b98b25b5670fc8b2b499b7f37ba0"
     },
     {
       "old_path": "outputs/runs/day4/e04-lr0p5/predictions.csv",
-      "path": "outputs/runs/official_validation/e04-lr0p5/predictions.csv",
+      "path": "outputs/runs/official_validation/bigram_lr_0p5/predictions.csv",
       "sha256_before": "d2b7faf17c53801f8d67cbc216c622a61ffd586259e8cf93878ce5c39ec13d02"
     },
     {
       "old_path": "outputs/runs/day4/e04-lr0p5/run_metadata.json",
-      "path": "outputs/runs/official_validation/e04-lr0p5/run_metadata.json",
+      "path": "outputs/runs/official_validation/bigram_lr_0p5/run_metadata.json",
       "sha256_before": "06acf852df1b34f2cd419054cf346d1f11c83cfd4a6360ce121b5fb7af7fbe21"
     },
     {
@@ -479,122 +479,122 @@
     },
     {
       "old_path": "outputs/runs/day5/e01-final/metrics.json",
-      "path": "outputs/runs/official_final/e01-final/metrics.json",
+      "path": "outputs/runs/official_final/count_logreg/metrics.json",
       "sha256_before": "679baecc1942db73da0660f58844ab0af2d1fa564bdf3f2c425320098279ebe7"
     },
     {
       "old_path": "outputs/runs/day5/e01-final/predictions.csv",
-      "path": "outputs/runs/official_final/e01-final/predictions.csv",
+      "path": "outputs/runs/official_final/count_logreg/predictions.csv",
       "sha256_before": "ab5153aadf64b25c12ab36acf85fdc7fbb4ee491c350c108d705a16aca7f992f"
     },
     {
       "old_path": "outputs/runs/day5/e01-final/run_metadata.json",
-      "path": "outputs/runs/official_final/e01-final/run_metadata.json",
+      "path": "outputs/runs/official_final/count_logreg/run_metadata.json",
       "sha256_before": "119ca3315cdeeaffe690a6f842b39b338c03f4fd8073030200791c64173fd334"
     },
     {
       "old_path": "outputs/runs/day5/e02-final/metrics.json",
-      "path": "outputs/runs/official_final/e02-final/metrics.json",
+      "path": "outputs/runs/official_final/tfidf_logreg/metrics.json",
       "sha256_before": "93962a2f65d8378f3cffb9ffc1b890f175c5703fb6a14df07e910632351240c9"
     },
     {
       "old_path": "outputs/runs/day5/e02-final/predictions.csv",
-      "path": "outputs/runs/official_final/e02-final/predictions.csv",
+      "path": "outputs/runs/official_final/tfidf_logreg/predictions.csv",
       "sha256_before": "b48d8b2ae3dd006d5d15f7b1d69057db81749c7aeade9bec9992aa7c905adad2"
     },
     {
       "old_path": "outputs/runs/day5/e02-final/run_metadata.json",
-      "path": "outputs/runs/official_final/e02-final/run_metadata.json",
+      "path": "outputs/runs/official_final/tfidf_logreg/run_metadata.json",
       "sha256_before": "aa120a1c65fb059c9244c3ae6b698dae51895b92eb960feaf32eb6c8cda87d85"
     },
     {
       "old_path": "outputs/runs/day5/e03-final-seed42/metrics.json",
-      "path": "outputs/runs/official_final/e03-final-seed42/metrics.json",
+      "path": "outputs/runs/official_final/unigram_seed42/metrics.json",
       "sha256_before": "c9fb2c6aaea6a27d48c147dac1e0a92d47082088dcb8e7e7916f98b6ea7fbe2f"
     },
     {
       "old_path": "outputs/runs/day5/e03-final-seed42/predictions.csv",
-      "path": "outputs/runs/official_final/e03-final-seed42/predictions.csv",
+      "path": "outputs/runs/official_final/unigram_seed42/predictions.csv",
       "sha256_before": "0c7a87474ee44f021a42111dd97b5b98fe8bba8b76fd1241799381eb62f5a0fe"
     },
     {
       "old_path": "outputs/runs/day5/e03-final-seed42/run_metadata.json",
-      "path": "outputs/runs/official_final/e03-final-seed42/run_metadata.json",
+      "path": "outputs/runs/official_final/unigram_seed42/run_metadata.json",
       "sha256_before": "3be9ea8a4898de7ed9fdcac49fc04d1dc47ea21f51e909538f90b4c65c165893"
     },
     {
       "old_path": "outputs/runs/day5/e03-final-seed43/metrics.json",
-      "path": "outputs/runs/official_final/e03-final-seed43/metrics.json",
+      "path": "outputs/runs/official_final/unigram_seed43/metrics.json",
       "sha256_before": "785394ba9524774a21a7e3baba7141dab8eea57162433321de17132c91da8c5c"
     },
     {
       "old_path": "outputs/runs/day5/e03-final-seed43/predictions.csv",
-      "path": "outputs/runs/official_final/e03-final-seed43/predictions.csv",
+      "path": "outputs/runs/official_final/unigram_seed43/predictions.csv",
       "sha256_before": "2e897be35125bd97f1c8ebf7ce7114394157c4ae980cad7a59fa432839310810"
     },
     {
       "old_path": "outputs/runs/day5/e03-final-seed43/run_metadata.json",
-      "path": "outputs/runs/official_final/e03-final-seed43/run_metadata.json",
+      "path": "outputs/runs/official_final/unigram_seed43/run_metadata.json",
       "sha256_before": "02508aa19ce54cdfb06dccd5678ee399f5bbca385b35b5ec475896a75ead941a"
     },
     {
       "old_path": "outputs/runs/day5/e03-final-seed44/metrics.json",
-      "path": "outputs/runs/official_final/e03-final-seed44/metrics.json",
+      "path": "outputs/runs/official_final/unigram_seed44/metrics.json",
       "sha256_before": "f3085da18615ab3b6eb0dfd5014d8850792aecbe333edab7a15818fc70a45f08"
     },
     {
       "old_path": "outputs/runs/day5/e03-final-seed44/predictions.csv",
-      "path": "outputs/runs/official_final/e03-final-seed44/predictions.csv",
+      "path": "outputs/runs/official_final/unigram_seed44/predictions.csv",
       "sha256_before": "2550e8f2f9bbc52c7214e7cfc079f014f9b307090248cef88df9a9e5ac8bb18b"
     },
     {
       "old_path": "outputs/runs/day5/e03-final-seed44/run_metadata.json",
-      "path": "outputs/runs/official_final/e03-final-seed44/run_metadata.json",
+      "path": "outputs/runs/official_final/unigram_seed44/run_metadata.json",
       "sha256_before": "9d79a3eab4157468a636828fd2115511a7afa1715d9ac66af45db466baeaa71a"
     },
     {
       "old_path": "outputs/runs/day5/e04-final-seed42/metrics.json",
-      "path": "outputs/runs/official_final/e04-final-seed42/metrics.json",
+      "path": "outputs/runs/official_final/bigram_seed42/metrics.json",
       "sha256_before": "3178044a59b1ff0afe9be569b344831d4d84717fd34c0478b20850530bfedd63"
     },
     {
       "old_path": "outputs/runs/day5/e04-final-seed42/predictions.csv",
-      "path": "outputs/runs/official_final/e04-final-seed42/predictions.csv",
+      "path": "outputs/runs/official_final/bigram_seed42/predictions.csv",
       "sha256_before": "8a89584f34973a677e884106f0ba1f7be3d3c681129981d32c9226ebf95685e5"
     },
     {
       "old_path": "outputs/runs/day5/e04-final-seed42/run_metadata.json",
-      "path": "outputs/runs/official_final/e04-final-seed42/run_metadata.json",
+      "path": "outputs/runs/official_final/bigram_seed42/run_metadata.json",
       "sha256_before": "e162e3771f6b2325c0eafe44a73961ad14b95709ee462cef12e5e39c39bd9840"
     },
     {
       "old_path": "outputs/runs/day5/e04-final-seed43/metrics.json",
-      "path": "outputs/runs/official_final/e04-final-seed43/metrics.json",
+      "path": "outputs/runs/official_final/bigram_seed43/metrics.json",
       "sha256_before": "f8e13a8c9db93e85c43122d6245ef64bad32301eb2215368ed37e9d29c50803d"
     },
     {
       "old_path": "outputs/runs/day5/e04-final-seed43/predictions.csv",
-      "path": "outputs/runs/official_final/e04-final-seed43/predictions.csv",
+      "path": "outputs/runs/official_final/bigram_seed43/predictions.csv",
       "sha256_before": "886facc2b4637102154e592400ef825d7d7d5c2edf55d669ae0f264e06c0875b"
     },
     {
       "old_path": "outputs/runs/day5/e04-final-seed43/run_metadata.json",
-      "path": "outputs/runs/official_final/e04-final-seed43/run_metadata.json",
+      "path": "outputs/runs/official_final/bigram_seed43/run_metadata.json",
       "sha256_before": "cca429ee9fb30251cd3b81f943269e6d5be4300078dfbaae4c5d6b49ba0233d6"
     },
     {
       "old_path": "outputs/runs/day5/e04-final-seed44/metrics.json",
-      "path": "outputs/runs/official_final/e04-final-seed44/metrics.json",
+      "path": "outputs/runs/official_final/bigram_seed44/metrics.json",
       "sha256_before": "837449c8cb7fe180403b56ff6f0ce18d3e7ee3c50759e8d4bf25b44d2759b6a9"
     },
     {
       "old_path": "outputs/runs/day5/e04-final-seed44/predictions.csv",
-      "path": "outputs/runs/official_final/e04-final-seed44/predictions.csv",
+      "path": "outputs/runs/official_final/bigram_seed44/predictions.csv",
       "sha256_before": "910858866343753208c2a0b22ea74bb152da7b858d665b5511278eb3c8d1cf3b"
     },
     {
       "old_path": "outputs/runs/day5/e04-final-seed44/run_metadata.json",
-      "path": "outputs/runs/official_final/e04-final-seed44/run_metadata.json",
+      "path": "outputs/runs/official_final/bigram_seed44/run_metadata.json",
       "sha256_before": "48bfbc2a9776b61aaa1104ad4cc174849ac0b7f01996020e20eb20ad6ecb86b1"
     },
     {
@@ -609,47 +609,47 @@
     },
     {
       "old_path": "outputs/runs/day6/e09-bucket100000/metrics.json",
-      "path": "outputs/runs/bucket_sweep/e09-bucket100000/metrics.json",
+      "path": "outputs/runs/bucket_sweep/bucket_100000/metrics.json",
       "sha256_before": "e26b49679ae6d6bed349c0d1989302c77b77c56e3f2a87d89426e496e3171794"
     },
     {
       "old_path": "outputs/runs/day6/e09-bucket100000/predictions.csv",
-      "path": "outputs/runs/bucket_sweep/e09-bucket100000/predictions.csv",
+      "path": "outputs/runs/bucket_sweep/bucket_100000/predictions.csv",
       "sha256_before": "e783afbaabbb7f7d7727adb0e7332d8adc020159a638f8854a832c31fbd0efcb"
     },
     {
       "old_path": "outputs/runs/day6/e09-bucket100000/run_metadata.json",
-      "path": "outputs/runs/bucket_sweep/e09-bucket100000/run_metadata.json",
+      "path": "outputs/runs/bucket_sweep/bucket_100000/run_metadata.json",
       "sha256_before": "aa9022d9db53b31f5a625417f379e30aa1cbcf1ed8625603651fb3204e36e43c"
     },
     {
       "old_path": "outputs/runs/day6/e09-bucket1000000/metrics.json",
-      "path": "outputs/runs/bucket_sweep/e09-bucket1000000/metrics.json",
+      "path": "outputs/runs/bucket_sweep/bucket_1000000/metrics.json",
       "sha256_before": "32523b880485bf6e16c204f0dbffff5e42b1603d129488392b3e5627b6cf8b6a"
     },
     {
       "old_path": "outputs/runs/day6/e09-bucket1000000/predictions.csv",
-      "path": "outputs/runs/bucket_sweep/e09-bucket1000000/predictions.csv",
+      "path": "outputs/runs/bucket_sweep/bucket_1000000/predictions.csv",
       "sha256_before": "d116efee9bd0a8c0b44dab35dc2e25e679b41533402fd4af455ac0036b89449c"
     },
     {
       "old_path": "outputs/runs/day6/e09-bucket1000000/run_metadata.json",
-      "path": "outputs/runs/bucket_sweep/e09-bucket1000000/run_metadata.json",
+      "path": "outputs/runs/bucket_sweep/bucket_1000000/run_metadata.json",
       "sha256_before": "17e4d1d8f19204b7425198265b18591753b2409163f4bc23456544ce63e0cfa9"
     },
     {
       "old_path": "outputs/runs/day6/e09-bucket5000000/metrics.json",
-      "path": "outputs/runs/bucket_sweep/e09-bucket5000000/metrics.json",
+      "path": "outputs/runs/bucket_sweep/bucket_5000000/metrics.json",
       "sha256_before": "74748acf21a596676e671cba6feee055b103d79dedf7737e7fccc436570bb2a3"
     },
     {
       "old_path": "outputs/runs/day6/e09-bucket5000000/predictions.csv",
-      "path": "outputs/runs/bucket_sweep/e09-bucket5000000/predictions.csv",
+      "path": "outputs/runs/bucket_sweep/bucket_5000000/predictions.csv",
       "sha256_before": "04aba7350af99c6a380f91982e80f14ab93bd1ca63f3846672b3c04fc5785e62"
     },
     {
       "old_path": "outputs/runs/day6/e09-bucket5000000/run_metadata.json",
-      "path": "outputs/runs/bucket_sweep/e09-bucket5000000/run_metadata.json",
+      "path": "outputs/runs/bucket_sweep/bucket_5000000/run_metadata.json",
       "sha256_before": "173349ff6b27bd70512f7f5fd024a9cdb17af9e55f2f762f5a3f2d70383f0f99"
     },
     {
@@ -721,6 +721,132 @@
       "old_path": "verify_project.py",
       "path": "verify_project.py",
       "sha256_before": "fca4d13c71f7dd292705a663247567d767fb1bd2400761b9e39091c263deb401"
+    }
+  ],
+  "output_directory_renames": [
+    {
+      "old_path": "outputs/runs/bucket_sweep/e09-bucket100000",
+      "path": "outputs/runs/bucket_sweep/bucket_100000"
+    },
+    {
+      "old_path": "outputs/runs/bucket_sweep/e09-bucket1000000",
+      "path": "outputs/runs/bucket_sweep/bucket_1000000"
+    },
+    {
+      "old_path": "outputs/runs/bucket_sweep/e09-bucket5000000",
+      "path": "outputs/runs/bucket_sweep/bucket_5000000"
+    },
+    {
+      "old_path": "outputs/runs/e01-pilot",
+      "path": "outputs/runs/count_logreg_validation"
+    },
+    {
+      "old_path": "outputs/runs/e02-pilot",
+      "path": "outputs/runs/tfidf_logreg_validation"
+    },
+    {
+      "old_path": "outputs/runs/e03-pilot",
+      "path": "outputs/runs/official_unigram_validation"
+    },
+    {
+      "old_path": "outputs/runs/e04-pilot",
+      "path": "outputs/runs/official_bigram_validation"
+    },
+    {
+      "old_path": "outputs/runs/official_final/e01-final",
+      "path": "outputs/runs/official_final/count_logreg"
+    },
+    {
+      "old_path": "outputs/runs/official_final/e02-final",
+      "path": "outputs/runs/official_final/tfidf_logreg"
+    },
+    {
+      "old_path": "outputs/runs/official_final/e03-final-seed42",
+      "path": "outputs/runs/official_final/unigram_seed42"
+    },
+    {
+      "old_path": "outputs/runs/official_final/e03-final-seed43",
+      "path": "outputs/runs/official_final/unigram_seed43"
+    },
+    {
+      "old_path": "outputs/runs/official_final/e03-final-seed44",
+      "path": "outputs/runs/official_final/unigram_seed44"
+    },
+    {
+      "old_path": "outputs/runs/official_final/e04-final-seed42",
+      "path": "outputs/runs/official_final/bigram_seed42"
+    },
+    {
+      "old_path": "outputs/runs/official_final/e04-final-seed43",
+      "path": "outputs/runs/official_final/bigram_seed43"
+    },
+    {
+      "old_path": "outputs/runs/official_final/e04-final-seed44",
+      "path": "outputs/runs/official_final/bigram_seed44"
+    },
+    {
+      "old_path": "outputs/runs/official_validation/e01-c0p1",
+      "path": "outputs/runs/official_validation/count_logreg_c_0p1"
+    },
+    {
+      "old_path": "outputs/runs/official_validation/e01-c10",
+      "path": "outputs/runs/official_validation/count_logreg_c_10"
+    },
+    {
+      "old_path": "outputs/runs/official_validation/e02-c0p1",
+      "path": "outputs/runs/official_validation/tfidf_logreg_c_0p1"
+    },
+    {
+      "old_path": "outputs/runs/official_validation/e02-c10",
+      "path": "outputs/runs/official_validation/tfidf_logreg_c_10"
+    },
+    {
+      "old_path": "outputs/runs/official_validation/e03-lr0p05",
+      "path": "outputs/runs/official_validation/unigram_lr_0p05"
+    },
+    {
+      "old_path": "outputs/runs/official_validation/e03-lr0p25",
+      "path": "outputs/runs/official_validation/unigram_lr_0p25"
+    },
+    {
+      "old_path": "outputs/runs/official_validation/e03-lr0p5",
+      "path": "outputs/runs/official_validation/unigram_lr_0p5"
+    },
+    {
+      "old_path": "outputs/runs/official_validation/e04-lr0p05",
+      "path": "outputs/runs/official_validation/bigram_lr_0p05"
+    },
+    {
+      "old_path": "outputs/runs/official_validation/e04-lr0p25",
+      "path": "outputs/runs/official_validation/bigram_lr_0p25"
+    },
+    {
+      "old_path": "outputs/runs/official_validation/e04-lr0p5",
+      "path": "outputs/runs/official_validation/bigram_lr_0p5"
+    },
+    {
+      "old_path": "outputs/runs/pytorch_final/E06_seed42_44f336c2_a1_20261205T212459",
+      "path": "outputs/runs/pytorch_final/unigram_seed42"
+    },
+    {
+      "old_path": "outputs/runs/pytorch_final/E06_seed43_7c43c160_a1_20261205T212743",
+      "path": "outputs/runs/pytorch_final/unigram_seed43"
+    },
+    {
+      "old_path": "outputs/runs/pytorch_final/E06_seed44_149d7be4_a1_20261205T213023",
+      "path": "outputs/runs/pytorch_final/unigram_seed44"
+    },
+    {
+      "old_path": "outputs/runs/pytorch_final/E07_seed42_b4d16dfe_a1_20261205T213302",
+      "path": "outputs/runs/pytorch_final/bigram_seed42"
+    },
+    {
+      "old_path": "outputs/runs/pytorch_final/E07_seed43_f746466b_a1_20261205T213558",
+      "path": "outputs/runs/pytorch_final/bigram_seed43"
+    },
+    {
+      "old_path": "outputs/runs/pytorch_final/E07_seed44_e632a0dc_a1_20261205T213859",
+      "path": "outputs/runs/pytorch_final/bigram_seed44"
     }
   ]
 }

@@ -59,15 +59,15 @@ def main():
         "bucket", baseline, "validation_locked_e04",
     )
     if any(reference_result[key] != selection[key] for key in ("run_id", "accuracy", "macro_f1")):
-        raise ValueError("The E04 reference results differ from the Day 4 selection lock")
-    log(f"Reused verified Day 4 run {reference_result['run_id']} for bucket={baseline:,}.")
+        raise ValueError("The E04 reference results differ from the validation selection lock")
+    log(f"Reused verified validation run {reference_result['run_id']} for bucket={baseline:,}.")
 
     results = []
     for bucket in buckets:
         if bucket == baseline:
             results.append(reference_result)
             continue
-        out = OUT / f"e09-bucket{bucket}"
+        out = OUT / f"bucket_{bucket}"
         resolved = {**options, "bucket": bucket}
         metadata = {**common, "experiment": "E09", "reference_run_id": reference_result["run_id"]}
         if not out.exists():

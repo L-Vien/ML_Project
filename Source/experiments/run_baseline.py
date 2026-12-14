@@ -26,6 +26,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/processed"
 CONFIG = ROOT / "configs/baselines.json"
 RUNS = ROOT / "outputs/runs"
+MODEL_OUTPUT_NAMES = {"e01": "count_logreg", "e02": "tfidf_logreg", "e03": "unigram", "e04": "bigram"}
+
 VECTORIZERS = {"e01": CountVectorizer, "e02": TfidfVectorizer}
 
 
@@ -240,7 +242,7 @@ def main():
     args = parser.parse_args()
     if args.c is not None and (not math.isfinite(args.c) or args.c <= 0):
         parser.error("--c must be a positive finite number")
-    out = (args.output_dir or RUNS / f"{args.experiment}-pilot").resolve()
+    out = (args.output_dir or RUNS / f"{MODEL_OUTPUT_NAMES[args.experiment]}_validation").resolve()
     if not args.check_data and out.exists():
         parser.error(f"Output directory already exists: {out}. Use --output-dir for a new run.")
 

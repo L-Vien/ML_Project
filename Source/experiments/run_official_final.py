@@ -8,7 +8,7 @@ import sklearn
 from evaluation.evaluate import evaluate_files
 from experiments.export_fasttext_oracle import build_fasttext
 from experiments.run_baseline import (
-    DATA, ROOT, RUNS, build_estimators, fit_and_predict, load_verified_data,
+    DATA, ROOT, RUNS, MODEL_OUTPUT_NAMES, build_estimators, fit_and_predict, load_verified_data,
     log, read_json, sha256, write_json, write_results,
 )
 from experiments.run_official import CONFIG as FASTTEXT_CONFIG, check_fasttext_inputs, run_pilot
@@ -38,13 +38,13 @@ def load_locked_selection(path):
         or len(results) != len(expected)
         or lock["selected"] != select_candidates(results)
     ):
-        raise ValueError("Day 4 selection lock does not match the complete validation grid")
+        raise ValueError("Validation selection lock does not match the complete validation grid")
     return lock["selected"]
 
 
 def prepare_jobs(selected, seeds, lock_path, jsonl_hashes, fasttext_hashes, rows, reference, binary_hash):
     if len(seeds) != 3 or len(set(seeds)) != 3 or any(type(seed) is not int for seed in seeds):
-        raise ValueError("Day 5 requires three distinct integer seeds for E03/E04")
+        raise ValueError("Final evaluation requires three distinct integer seeds for E03/E04")
     fasttext_config = read_json(FASTTEXT_CONFIG)
     for experiment, selection in sorted(selected.items()):
         name = experiment.lower()
@@ -66,7 +66,7 @@ def prepare_jobs(selected, seeds, lock_path, jsonl_hashes, fasttext_hashes, rows
             _, _, settings = build_estimators(name, selection["value"])
             if settings != selection["configuration"] or source["scikit_learn_version"] != sklearn.__version__:
                 raise ValueError(f"{experiment}: baseline settings or scikit-learn differ from the selected run")
-            yield f"{name}-final", {
+            yield MODEL_OUTPUT_NAMES[name], {
                 **common, **settings, "scikit_learn_version": sklearn.__version__, "data_sha256": jsonl_hashes,
             }
         else:
@@ -79,7 +79,7 @@ def prepare_jobs(selected, seeds, lock_path, jsonl_hashes, fasttext_hashes, rows
             ):
                 raise ValueError(f"{experiment}: fastText settings or executable differ from the selected run")
             for seed in seeds:
-                yield f"{name}-final-seed{seed}", {
+                yield f"{MODEL_OUTPUT_NAMES[name]}_seed{seed}", {
                     **common,
                     "options": {**options, "seed": seed},
                     "fasttext_tag": reference["tag"],
@@ -91,18 +91,18 @@ def prepare_jobs(selected, seeds, lock_path, jsonl_hashes, fasttext_hashes, rows
 
 def verified_result(out, expected):
     metadata = read_json(out / "run_metadata.json")
-    if metadata.get("run_id") != out.name or any(metadata.get(key) != value for key, value in expected.items()):
+    if not metadata.get("run_id") or any(metadata.get(key) != value for key, value in expected.items()):
         raise ValueError(f"{out.name}: existing output has a different configuration or input")
 
     saved = read_json(out / "metrics.json")
     scores = evaluate_files(GOLD, out / "predictions.csv", expected_split=SCORE_SPLIT)
-    if scores["run_id"] != out.name or any(saved[key] != scores[key] for key in SCORE_FIELDS):
+    if scores["run_id"] != metadata["run_id"] or any(saved[key] != scores[key] for key in SCORE_FIELDS):
         raise ValueError(f"{out.name}: existing output differs from re-evaluation")
     for name, size in metadata.get("artifact_sizes_bytes", {}).items():
         if (out / name).stat().st_size != size:
             raise ValueError(f"{out.name}: size mismatch for {name}")
     return {
-        "run_id": out.name,
+        "run_id": metadata["run_id"],
         "run_dir": out.relative_to(ROOT).as_posix(),
         "experiment": metadata["experiment"],
         "seed": metadata.get("options", {}).get("seed"),

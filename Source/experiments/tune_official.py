@@ -13,6 +13,7 @@ from experiments.run_baseline import (
     DATA,
     ROOT,
     RUNS,
+    MODEL_OUTPUT_NAMES,
     build_estimators,
     load_pilot_data,
     log,
@@ -38,7 +39,7 @@ def candidate_result(path, expected, parameter, value, source):
     saved = read_json(path / "metrics.json")
     scores = evaluate_files(GOLD, path / "predictions.csv", expected_split="validation")
     if (
-        scores["run_id"] != path.name
+        scores["run_id"] != metadata["run_id"]
         or scores["n_samples"] != expected["rows"]["validation"]
         or any(scores[field] != saved[field] for field in SCORE_FIELDS)
     ):
@@ -113,9 +114,9 @@ def main():
                     input_sha256={"jsonl": jsonl_hashes, "fasttext": fasttext_hashes},
                 )
 
-            name = f"{experiment}-{parameter.lower()}{value:g}".replace(".", "p")
+            name = f"{MODEL_OUTPUT_NAMES[experiment]}_{parameter.lower()}_{value:g}".replace(".", "p")
             out = VALIDATION_RUNS / name
-            pilot = RUNS / f"{experiment}-pilot"
+            pilot = RUNS / f"{'' if is_baseline else 'official_'}{MODEL_OUTPUT_NAMES[experiment]}_validation"
             if out.exists():
                 results.append(candidate_result(out, expected, parameter, value, "completed_tuning_run"))
                 log(f"[Reuse verified run] {name}")
