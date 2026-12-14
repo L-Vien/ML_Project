@@ -1,5 +1,7 @@
 # Published experiment results
 
+For model codes in tables, charts and historical run IDs, see the [experiment-ID table](../README.md#experiment-identifiers). The [summary label guide](summary/README.md#reading-coded-labels) also explains paired-comparison keys.
+
 This directory retains scientific evidence: predictions, scores, run settings and final analyses. Commands in these guides run from `Source/`, not from an output subdirectory.
 
 ## Where to start

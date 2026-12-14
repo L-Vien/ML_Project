@@ -4,6 +4,8 @@
 
 This directory is produced by `evaluation.error_analysis`. It explains which predictions differ between unigram and bigram models, beyond their aggregate accuracy. Comparisons match the same sample ID and seed on the 7,600-sample test set.
 
+In column names such as `run_id_E06`, `run_id_E07`, `E06_unigram_pred` and `E07_bigram_pred`, E06 means PyTorch unigram and E07 means PyTorch bigram. Official comparisons use E03 for unigram and E04 for bigram. See the [central ID table](../../README.md#experiment-identifiers). The generic `a`/`b` error-group names below mean the first/second model in a comparison, not the historical coder or implementation-track labels A/B.
+
 ## File map
 
 | File | Contents |

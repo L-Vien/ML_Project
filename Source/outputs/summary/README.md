@@ -4,6 +4,23 @@
 
 This directory keeps 13 scientific result files in one stable location. The groups below explain their roles without moving files or changing script paths. This README is additional documentation, not a new experiment result.
 
+## Reading coded labels
+
+The result files and charts retain the original experiment IDs. Use the [central experiment-ID table](../../README.md#experiment-identifiers) to translate every model label. In particular, E01/E02 are the Count/TF-IDF Logistic Regression baselines, E03/E04 are official unigram/bigram, E06/E07 are PyTorch unigram/bigram, and E09 is the bucket study. The `(A)` and `(B)` in the accuracy-chart title denote official and PyTorch implementation tracks, respectively.
+
+| Label or JSON key | Meaning |
+| --- | --- |
+| `E04_minus_E03` | Official bigram minus official unigram, paired by seed. |
+| `E07_minus_E06`, `paired_e07_minus_e06` | PyTorch bigram minus PyTorch unigram, paired by seed. |
+| `unigram_E06_vs_E03` | PyTorch unigram compared with official unigram; signed difference is PyTorch minus official. |
+| `bigram_E07_vs_E04` | PyTorch bigram compared with official bigram; signed difference is PyTorch minus official. |
+| `e09_bucket_sweep` | The exploratory bucket/collision study on validation. |
+| `experiment_id` | Model/study ID from the central table. |
+| `job_id` | A model configuration or seed requested by an experiment grid, such as `E06_lr0p1` or `E07_seed42`. |
+| `run_id`, `run_ids` | Identifiers of actual executions, retained to match predictions, registry records and provenance. |
+
+The accompanying documentation explains these labels without modifying the scientific result files or their generating code.
+
 ## PyTorch selection and final-run summaries
 
 | Files | Contents | Producer |

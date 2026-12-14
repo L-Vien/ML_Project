@@ -76,3 +76,23 @@ Read the output guides according to the question:
 - [error_analysis/](outputs/error_analysis/README.md): which samples were misclassified, and how do errors vary?
 
 `manifests/path_migration.json` records original paths and pre-rename hashes. Historical training hashes and run IDs are retained. `manifests/result_checksums.json` verifies the current delivery paths and bytes. Stable experiment IDs identify E01/E02 as the baselines, E03/E04 as official unigram/bigram, E06/E07 as PyTorch unigram/bigram and E09 as the bucket study.
+
+## Experiment identifiers
+
+The following IDs are retained consistently in configurations, tables, charts, registries and run metadata. They identify experiments, not unfinished tasks or a required execution order. Uppercase and lowercase forms refer to the same experiment.
+
+| ID | Model or study | Functional directory names |
+| --- | --- | --- |
+| `E01` / `e01` | CountVectorizer + Logistic Regression baseline | `count_logreg`, `count_logreg_validation`, `count_logreg_c_*` |
+| `E02` / `e02` | TF-IDF unigram/bigram + Logistic Regression baseline | `tfidf_logreg`, `tfidf_logreg_validation`, `tfidf_logreg_c_*` |
+| `E03` / `e03` | Official C++ fastText unigram | `official_unigram_validation`, `official_final/unigram_seed*`, `official_validation/unigram_lr_*` |
+| `E04` / `e04` | Official C++ fastText bigram | `official_bigram_validation`, `official_final/bigram_seed*`, `official_validation/bigram_lr_*` |
+| `E06` / `e06` | Custom PyTorch fastText unigram | `pytorch_final/unigram_seed*`; tuning records use `unigram_lr*` paths |
+| `E07` / `e07` | Custom PyTorch fastText bigram | `pytorch_final/bigram_seed*`; tuning records use `bigram_lr*` paths |
+| `E09` / `e09` | Official bigram bucket/collision study | `bucket_sweep/bucket_*` |
+
+The retained ID sequence is not consecutive; a gap does not imply a missing submitted result. In historical plot titles, `Official C++ (A)` and `PyTorch (B)` distinguish the two implementation tracks. They are not AG News class labels. AG News classes are World, Sports, Business and Sci/Tech.
+
+Historical run IDs remain unchanged even when their containing directories have functional names. For example, `E06_seed42_44f336c2_a1_20261205T212459` identifies a PyTorch unigram run, seed 42, with a short run-identity hash, attempt 1 and an execution timestamp. `e03-final-seed42` identifies an official unigram final run with seed 42. `lr0p25` denotes learning rate 0.25, while `c0p1` denotes Logistic Regression C=0.1. `P01`-style entries in the PyTorch registry are historical pilot job IDs, distinct from the final model IDs above; their settings are defined in `configs/pytorch_pilot.json`.
+
+Keep these identifiers intact when tracing a summary back to predictions and provenance. See the [summary guide](outputs/summary/README.md#reading-coded-labels) for the names of paired comparisons.

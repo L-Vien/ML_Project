@@ -4,6 +4,8 @@
 
 Each model-run directory represents one configuration and evaluation. Folder names describe the model, parameter or seed. Original `run_id` values inside records are preserved for traceability, so they need not equal the renamed folder name.
 
+Use the [experiment-ID and run-ID guide](../../README.md#experiment-identifiers) to read E01/E02 baseline IDs, E03/E04 official IDs, E06/E07 PyTorch IDs and E09 bucket-study IDs in these files. Their presence records which experiment ran, not an incomplete plan step.
+
 ## Default validation candidates
 
 These four directories were created before the broader validation search and are reused as its default-parameter candidates:

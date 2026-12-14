@@ -1,5 +1,7 @@
 # Experiment workflows
 
+Model arguments and configuration keys such as `e01`, `E03` and `E06` follow the [experiment-ID table](../README.md#experiment-identifiers). These IDs identify models/studies; they do not mean that a project task remains pending.
+
 Choose the workflow according to the task. To inspect or recompute the submitted final results, use the [evaluation commands in the project guide](../README.md#recompute-the-submitted-results); training is not required. To produce new training runs, follow the workflows below in a dedicated experiment workspace.
 
 The published checkout includes results and selection locks, but omits large model.bin/model.vec and checkpoint.pt files and the raw PyTorch pilot/tuning run directories. It is not a complete training-resume workspace. Fresh training needs its own output directories, registry and selection locks, rather than reusing the published ones. Prepare the canonical data and official dependency in that workspace first. Preserve the submitted results. Binary identity and software version checks may reject reuse across build environments.
