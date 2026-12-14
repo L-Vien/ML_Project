@@ -203,5 +203,3 @@ def compare_pair_by_sample_id(
         "by_oov_rate_bucket": _finalize_strata(by_oov_rate),
         "examples_first_5_sorted": examples,
     }
-
-
