@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Feature extraction for MiniFastText (B03).
+Feature extraction for MiniFastText.
 
 - Preserves token order until n-grams are generated; returns a bag (list with repetition).
 - Unigrams occupy [0, vocab.nwords - 1].

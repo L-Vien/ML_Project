@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Training loop and CLI for MiniFastText (B05).
+Training loop and CLI for MiniFastText.
 
 Implements:
 - Deterministic seeding (Python/NumPy/PyTorch) and explicit CPU thread count.

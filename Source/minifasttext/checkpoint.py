@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Checkpoint save/load for MiniFastText (B05).
+Checkpoint save/load for MiniFastText.
 
 Stores model weights, architecture config, vocabulary mapping + checksum,
 label map, feature version, and training provenance.

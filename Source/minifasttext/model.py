@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-MiniFastText PyTorch architecture (B04).
+MiniFastText PyTorch architecture.
 
 Matches Section 2 of Joulin et al. (EACL 2017) and fastText v0.9.2 initialization:
 - EmbeddingBag(num_features, dim, mode="mean", sparse=True) without padding_idx (ID 0 is valid).

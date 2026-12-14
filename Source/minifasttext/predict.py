@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Inference / prediction CLI and library helpers for MiniFastText (B05).
+Inference / prediction CLI and library helpers for MiniFastText.
 """
 from __future__ import annotations
 

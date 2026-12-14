@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Deterministic pilot subset builder and membership verifier (B08).
+Deterministic pilot subset builder and membership verifier.
 
 Creates stratified subsets from train_fit and validation (NEVER train_full or test)
 with subset_seed=42, preserving source file order, and records parent hashes,

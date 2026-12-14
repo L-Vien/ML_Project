@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-Deterministic selection lock generator and validator for Part B tuning (B09).
+Deterministic selection lock generator and validator for PyTorch tuning.
 Validates all expected tuning candidates from outputs/pytorch_runs.csv against
 configs/pytorch_tuning.json, recomputes validation metrics from eval_predictions.jsonl,
-applies the M3c selection rule, writes pytorch_tuning_summary.{csv,json} and
+applies the validation selection rule, writes pytorch_tuning_summary.{csv,json} and
 pytorch_tuning_report.txt, and atomically writes configs/pytorch_selection.json.
 """
 from __future__ import annotations
@@ -30,7 +30,7 @@ from minifasttext.fingerprint import sha256_file
 
 def select_best_candidate(candidates: list[dict[str, Any]], tol: float = 1e-12) -> dict[str, Any]:
     """
-    M3c selection rule:
+    validation selection rule:
       1. Higher validation correct_count (exact int)
       2. Higher validation macro_f1 (if |a - b| > 1e-12)
       3. Smaller lr

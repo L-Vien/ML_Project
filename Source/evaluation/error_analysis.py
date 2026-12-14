@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-B11 Rule-based Paired Error Analysis (Unigram vs Bigram, Part B vs Part A).
+Rule-based Paired Error Analysis (Unigram vs Bigram, PyTorch vs official).
 
 Strictly validates gold JSONL, prediction CSVs (no duplicate sample_id,
 valid labels, matching y_true/run_id), registry completeness, and training

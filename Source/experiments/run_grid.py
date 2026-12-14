@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Sequential grid runner with deterministic run identity, registry tracking,
-verified resume, and B08 budget estimation (B08 / B09).
+verified resume, and pilot budget estimation.
 """
 from __future__ import annotations
 

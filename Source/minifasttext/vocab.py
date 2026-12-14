@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Vocabulary builder and lookup for MiniFastText (B03).
+Vocabulary builder and lookup for MiniFastText.
 
 Matches fastText supervised dictionary rules:
 - Fit ONLY on allowed training split (train_fit or train_full).

@@ -1,4 +1,4 @@
-"""Build a portable checksum manifest and interpretation for the B11 handoff."""
+"""Build a portable checksum manifest and interpretation for experiment results."""
 from pathlib import Path
 import json
 import hashlib

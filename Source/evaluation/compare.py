@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-B11 Quantitative Comparison & Paper/Official Diff Summarizer.
+Quantitative Comparison & Paper/Official Diff Summarizer.
 
-Independently recomputes test metrics from predictions.csv for Part B (E06, E07)
-and Part A (E01-E04), enforces strict registry/seed/metadata completeness,
+Independently recomputes test metrics from predictions.csv for PyTorch models (E06, E07)
+and baseline and official models (E01-E04), enforces strict registry/seed/metadata completeness,
 computes mean ± sample std (ddof=1), paired E07-E06 deltas, absolute pp &
 relative % diffs vs Paper Table 1 and Official C++ fastText, and writes
 tables, manifest, and PNG charts.

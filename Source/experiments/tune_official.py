@@ -1,4 +1,4 @@
-"""Verify or run the Day 4 validation grid for E01 through E04."""
+"""Verify or run the official validation grid for E01 through E04."""
 
 import argparse
 import subprocess

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Strict configuration schema and validation for MiniFastText (B05).
+Strict configuration schema and validation for MiniFastText.
 
 Rejects unknown keys and invalid parameter combinations instead of silently
 ignoring them. Computes deterministic SHA-256 config_hash.

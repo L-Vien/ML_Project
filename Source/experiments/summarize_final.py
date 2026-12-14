@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-B10 Final 3-seed summary generator and protocol validator.
+Final 3-seed summary generator and protocol validator.
 Reads outputs/pytorch_runs.csv, configs/pytorch_final.json, and configs/pytorch_selection.json,
 recomputes test metrics from predictions.csv, computes mean and sample std (ddof=1),
 and writes outputs/summary/pytorch_final_summary.{json,csv} and pytorch_final_report.txt.

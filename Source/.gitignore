@@ -5,7 +5,7 @@ __pycache__/
 *$py.class
 .pytest_cache/
 
-# Upstream C++ checkout and local build/test products (Part A)
+# Upstream C++ checkout and local build/test products (official implementation)
 /build/
 /artifacts/
 
@@ -15,7 +15,7 @@ __pycache__/
 !/data/processed/data_manifest.json
 !/data/processed/label_map.json
 
-# Large run artifacts, model weights, and local QA outputs (Part B)
+# Large run artifacts, model weights, and local QA outputs (PyTorch implementation)
 /outputs/qa/
 /outputs.zip
 *.bin

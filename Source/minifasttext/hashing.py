@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-fastText v0.9.2 compatible hashing utilities (B03).
+fastText v0.9.2 compatible hashing utilities.
 
 Matches facebookresearch/fastText v0.9.2 src/dictionary.cc:
 - Dictionary::hash(str): 32-bit FNV-1a over UTF-8 bytes cast via signed int8_t -> uint32_t.

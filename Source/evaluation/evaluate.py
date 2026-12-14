@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Shared evaluator for fastText AG News replication (B02).
+Shared evaluator for fastText AG News replication.
 
 Strictly joins gold JSONL and prediction CSV by `sample_id`, validates schema,
 run_id uniqueness, label domain {0, 1, 2, 3}, y_true consistency, and finite

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Child-process runner with monotonic timing, RSS polling, and resource budgets (B08).
+Child-process runner with monotonic timing, RSS polling, and resource budgets.
 """
 from __future__ import annotations
 

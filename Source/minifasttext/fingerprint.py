@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Source, dependency, and artifact fingerprinting for provenance & run identity (F05).
+Source, dependency, and artifact fingerprinting for provenance & run identity.
 
 Hashes ONLY relevant executable source files and dependency lockfiles — never
 hashes outputs/, logs, registries, or selection_lock.json to avoid circularity.
