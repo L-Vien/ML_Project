@@ -62,3 +62,5 @@ data/processed/*.json -text
 requirements-lock.txt -text
 
 outputs/runs/**/predictions.csv -text
+
+manifests/path_migration.json -text
