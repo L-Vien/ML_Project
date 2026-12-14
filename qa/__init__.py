@@ -1,1 +1,0 @@
-# Automated QA package

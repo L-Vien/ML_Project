@@ -1,0 +1,3 @@
+[submodule "fastText"]
+	path = Source/vendor/fastText
+	url = https://github.com/facebookresearch/fastText.git
