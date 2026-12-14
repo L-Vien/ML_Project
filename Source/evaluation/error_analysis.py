@@ -240,7 +240,7 @@ def _collect_validated_b_runs(
     if not registry_path.exists():
         raise FileNotFoundError(f"Registry not found: {registry_path}")
     rows = _read_registry(registry_path)
-    final_rows = [r for r in rows if r.get("suite_id") == "b10_final" and r.get("status") == "COMPLETE"]
+    final_rows = [r for r in rows if r.get("suite_id") == "pytorch_final" and r.get("status") == "COMPLETE"]
 
     required_jobs = {f"{exp}_seed{s}" for exp in ("E06", "E07") for s in required_seeds}
     by_job: dict[str, list[dict[str, str]]] = {jid: [] for jid in required_jobs}
@@ -270,12 +270,12 @@ def _collect_validated_b_runs(
 
 def run_error_analysis(
     registry_path: Path,
-    day5_dir: Path,
+    official_dir: Path,
     test_path: Path,
     train_full_path: Path,
     out_dir: Path,
     required_seeds: tuple[int, ...] = (42, 43, 44),
-    e09_summary_path: Path = Path("outputs/runs/day6/bucket_sweep_summary.json"),
+    e09_summary_path: Path = Path("outputs/runs/bucket_sweep/bucket_sweep_summary.json"),
     val_path: Path = Path("data/processed/validation.jsonl"),
 ) -> dict[str, Any]:
     gold_by_id = _load_jsonl_by_id(test_path)
@@ -313,8 +313,8 @@ def run_error_analysis(
 
     part_a_seed42 = None
     cross_b_vs_a_seed42 = {}
-    e03_s42_csv = day5_dir / "e03-final-seed42" / "predictions.csv"
-    e04_s42_csv = day5_dir / "e04-final-seed42" / "predictions.csv"
+    e03_s42_csv = official_dir / "e03-final-seed42" / "predictions.csv"
+    e04_s42_csv = official_dir / "e04-final-seed42" / "predictions.csv"
     if e03_s42_csv.exists() and e04_s42_csv.exists() and 42 in required_seeds:
         e03_preds = _load_preds_by_id(e03_s42_csv, gold_by_id, expected_run_id="e03-final-seed42")
         e04_preds = _load_preds_by_id(e04_s42_csv, gold_by_id, expected_run_id="e04-final-seed42")
@@ -336,14 +336,14 @@ def run_error_analysis(
         }
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    with (out_dir / "b11_per_sample_errors.csv").open("w", encoding="utf8", newline="") as f:
+    with (out_dir / "per_sample_errors.csv").open("w", encoding="utf8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(sample_rows[0]))
         writer.writeheader()
         writer.writerows(sample_rows)
     for key, filename in (("by_class", "class"), ("by_length_bucket", "length"), ("by_oov_rate_bucket", "oov")):
         rows = [dict(seed=int(sk.split("_")[1]), stratum=bin_name, **counts)
                 for sk, result in part_b_per_seed.items() for bin_name, counts in result[key].items()]
-        with (out_dir / f"b11_errors_by_{filename}.csv").open("w", encoding="utf8", newline="") as f:
+        with (out_dir / f"errors_by_{filename}.csv").open("w", encoding="utf8", newline="") as f:
             fields = list(dict.fromkeys(k for row in rows for k in row))
             writer = csv.DictWriter(f, fieldnames=fields)
             writer.writeheader()
@@ -353,7 +353,7 @@ def run_error_analysis(
     e09_status = "COMPLETE_EXPLORATORY_1SEED" if e09 else "NEEDS_A"
     first_seed_key = f"seed_{required_seeds[0]}"
 
-    ex_csv = out_dir / "b11_error_examples.csv"
+    ex_csv = out_dir / "error_examples.csv"
     ex_fields = [
         "seed", "run_id_E06", "run_id_E07",
         "group",
@@ -405,7 +405,7 @@ def run_error_analysis(
     axes[1].legend(fontsize=8)
     axes[1].grid(axis="y", alpha=0.3)
     fig.tight_layout()
-    chart_path = out_dir / "b11_error_breakdown.png"
+    chart_path = out_dir / "error_breakdown.png"
     fig.savefig(chart_path, dpi=150)
     plt.close(fig)
 
@@ -444,7 +444,7 @@ def run_error_analysis(
         "cross_implementation_seed42": cross_b_vs_a_seed42,
         "chart": str(chart_path.as_posix()),
     }
-    (out_dir / "b11_error_analysis.json").write_text(
+    (out_dir / "error_analysis.json").write_text(
         json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
@@ -484,18 +484,18 @@ def run_error_analysis(
         ]
     else:
         lines += ["", "3. Part A cross-implementation: NEEDS_A (Day 5 Part A predictions not present)."]
-    lines += ["", f"4. E09 Bucket Collision {e09_status}. See b11_comparison_report.txt for validated collision data."]
-    (out_dir / "b11_error_report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    lines += ["", f"4. E09 Bucket Collision {e09_status}. See comparison_report.txt for validated collision data."]
+    (out_dir / "error_report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return payload
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="B11 paired error analysis")
-    parser.add_argument("--registry", default="outputs/run_registry_b.csv")
-    parser.add_argument("--day5-dir", default="outputs/runs/day5")
+    parser.add_argument("--registry", default="outputs/pytorch_runs.csv")
+    parser.add_argument("--official-dir", default="outputs/runs/official_final")
     parser.add_argument("--test", default="data/processed/test.jsonl")
     parser.add_argument("--train-full", default="data/processed/train_full.jsonl")
-    parser.add_argument("--e09-summary", default="outputs/runs/day6/bucket_sweep_summary.json")
+    parser.add_argument("--e09-summary", default="outputs/runs/bucket_sweep/bucket_sweep_summary.json")
     parser.add_argument("--val", default="data/processed/validation.jsonl")
     parser.add_argument("--out", default="outputs/error_analysis")
     args = parser.parse_args()
@@ -503,7 +503,7 @@ def main() -> int:
     res = run_error_analysis(
         e09_summary_path=Path(args.e09_summary), val_path=Path(args.val),
         registry_path=Path(args.registry),
-        day5_dir=Path(args.day5_dir),
+        official_dir=Path(args.official_dir),
         test_path=Path(args.test),
         train_full_path=Path(args.train_full),
         out_dir=Path(args.out),

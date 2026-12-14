@@ -60,13 +60,13 @@ def verify_data():
 
 
 def run_smoke():
-    fixture = Path("data/fixtures/day1")
-    out = ROOT / "artifacts" / "day1"
+    fixture = Path("data/fixtures/classification_smoke")
+    out = ROOT / "artifacts" / "classification_smoke"
     out.mkdir(parents=True, exist_ok=True)
     from experiments.export_fasttext_oracle import build_fasttext
     reference = json.loads((ROOT / "manifests/official_reference.json").read_text(encoding="utf8"))
     executable = str(build_fasttext(reference))
-    model = "artifacts/day1/smoke"
+    model = "artifacts/classification_smoke/smoke"
     held_out = fixture / "test.fasttext.txt"
 
     def run(name, *args):
@@ -92,7 +92,7 @@ def run_smoke():
         writer = csv.writer(stream)
         writer.writerow(["run_id", "sample_id", "y_true", "y_pred"])
         for index, (truth, prediction) in enumerate(zip(truths, predictions)):
-            writer.writerow(["day1-smoke", f"smoke_test_{index:02d}", label_ids[truth], label_ids[prediction]])
+            writer.writerow(["classification-smoke", f"smoke_test_{index:02d}", label_ids[truth], label_ids[prediction]])
     correct = sum(truth == prediction for truth, prediction in zip(truths, predictions))
     check(correct > 0, "Smoke model did not predict any fixture item correctly")
     print(f"Smoke test: {len(predictions)} predictions, {correct}/{len(truths)} correct on synthetic fixture")

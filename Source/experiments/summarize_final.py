@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
 B10 Final 3-seed summary generator and protocol validator.
-Reads outputs/run_registry_b.csv, configs/b_final.json, and configs/selection_lock.json,
+Reads outputs/pytorch_runs.csv, configs/pytorch_final.json, and configs/pytorch_selection.json,
 recomputes test metrics from predictions.csv, computes mean and sample std (ddof=1),
-and writes outputs/summary/b10_final_summary.{json,csv} and b10_report.txt.
+and writes outputs/summary/pytorch_final_summary.{json,csv} and pytorch_final_report.txt.
 """
 from __future__ import annotations
 
@@ -177,7 +177,7 @@ def summarize_final(
         "config_hash",
         "run_dir",
     ]
-    with (summary_dir / "b10_final_summary.csv").open("w", encoding="utf-8", newline="") as f:
+    with (summary_dir / "pytorch_final_summary.csv").open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=csv_fields)
         writer.writeheader()
         for r in runs:
@@ -196,7 +196,7 @@ def summarize_final(
         "runs": runs,
         "aggregates": aggregates,
     }
-    (summary_dir / "b10_final_summary.json").write_text(
+    (summary_dir / "pytorch_final_summary.json").write_text(
         json.dumps(summary_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
@@ -223,15 +223,15 @@ def summarize_final(
             f"macro_f1={agg['macro_f1_mean']:.6f} ± {agg['macro_f1_std_ddof1']:.6f}, "
             f"median_wall={agg['wall_sec_median']:.2f}s, max_rss={agg['peak_rss_mb_max']:.2f}MB"
         )
-    (summary_dir / "b10_report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (summary_dir / "pytorch_final_report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return summary_payload
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Summarize B10 final 3-seed test runs")
-    parser.add_argument("--registry", default="outputs/run_registry_b.csv")
-    parser.add_argument("--grid", default="configs/b_final.json")
-    parser.add_argument("--selection-lock", default="configs/selection_lock.json")
+    parser.add_argument("--registry", default="outputs/pytorch_runs.csv")
+    parser.add_argument("--grid", default="configs/pytorch_final.json")
+    parser.add_argument("--selection-lock", default="configs/pytorch_selection.json")
     parser.add_argument("--summary-dir", default="outputs/summary")
     args = parser.parse_args()
 

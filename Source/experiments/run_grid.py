@@ -235,8 +235,8 @@ def verify_complete_run_for_reuse(
     return True, "verified reusable"
 
 
-def _write_b08_budget(out_root: Path, registry_rows: list[dict[str, Any]], budget_seconds: int) -> None:
-    by_job = {r["job_id"]: r for r in registry_rows if r.get("suite_id") == "b08_pilot" and r.get("status") == "COMPLETE"}
+def _write_pilot_budget(out_root: Path, registry_rows: list[dict[str, Any]], budget_seconds: int) -> None:
+    by_job = {r["job_id"]: r for r in registry_rows if r.get("suite_id") == "pytorch_pilot" and r.get("status") == "COMPLETE"}
     p04 = by_job.get("P04")
     p05 = by_job.get("P05")
     if not p04 or not p05:
@@ -281,7 +281,7 @@ def _write_b08_budget(out_root: Path, registry_rows: list[dict[str, Any]], budge
             }
             for job_id, r in sorted(by_job.items())
         },
-        "estimates_b09_tuning": {
+        "estimates_pytorch_tuning": {
             "e06_one_fit_sec_est": round(e06_one_fit, 2),
             "e07_one_fit_sec_est": round(e07_one_fit, 2),
             "raw_8_fits_sec_est": round(raw_8_fits, 2),
@@ -298,7 +298,7 @@ def _write_b08_budget(out_root: Path, registry_rows: list[dict[str, Any]], budge
     }
     summary_dir = Path("outputs/summary")
     summary_dir.mkdir(parents=True, exist_ok=True)
-    (summary_dir / "b08_budget.json").write_text(
+    (summary_dir / "pilot_budget.json").write_text(
         json.dumps(budget, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
@@ -319,9 +319,9 @@ def _write_b08_budget(out_root: Path, registry_rows: list[dict[str, Any]], budge
         f"  E06 (unigram) est/fit: {e06_one_fit:.2f}s",
         f"  E07 (bigram 10M) est/fit: {e07_one_fit:.2f}s",
         f"  Raw 8 fits est: {raw_8_fits:.2f}s ({raw_8_fits/60:.2f} min)",
-        f"  With 1.5x margin: {margined_8_fits:.2f}s ({margined_8_fits/60:.2f} min) <= {budget_seconds}s: {budget['estimates_b09_tuning']['within_budget']}",
+        f"  With 1.5x margin: {margined_8_fits:.2f}s ({margined_8_fits/60:.2f} min) <= {budget_seconds}s: {budget['estimates_pytorch_tuning']['within_budget']}",
     ]
-    (summary_dir / "b08_report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (summary_dir / "pilot_report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def run_grid_command(

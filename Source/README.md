@@ -29,15 +29,15 @@ outputs/runs contains scientific predictions, metrics and run configuration/prov
 
 ## Run the experiments
 
-    python -m experiments.tune_day4 --plan
-    python -m experiments.tune_day4 --run
-    python -m experiments.run_day5 --plan
-    python -m experiments.run_day5 --run
-    python -m experiments.run_grid --config configs/b_tune.json --plan
-    python -m experiments.run_grid --config configs/b_tune.json --run
-    python -m experiments.lock_selection --registry outputs/run_registry_b.csv --grid configs/b_tune.json --out configs/selection_lock.json
-    python -m experiments.run_grid --config configs/b_final.json --plan
-    python -m experiments.run_grid --config configs/b_final.json --run
+    python -m experiments.tune_official --plan
+    python -m experiments.tune_official --run
+    python -m experiments.run_official_final --plan
+    python -m experiments.run_official_final --run
+    python -m experiments.run_grid --config configs/pytorch_tuning.json --plan
+    python -m experiments.run_grid --config configs/pytorch_tuning.json --run
+    python -m experiments.select_pytorch_config --registry outputs/pytorch_runs.csv --grid configs/pytorch_tuning.json --out configs/pytorch_selection.json
+    python -m experiments.run_grid --config configs/pytorch_final.json --plan
+    python -m experiments.run_grid --config configs/pytorch_final.json --run
     python -m experiments.run_bucket_sweep
 
 Official selection and final configuration are validated against the retained validation records. The four original official pilot folders also contribute default-parameter candidates to the tuning grid. They are retained for that scientific role. PyTorch final runs use the locked validation settings.
@@ -53,3 +53,14 @@ Learning rates are selected on validation from 0.05, 0.1, 0.25 and 0.5. Final un
 Paper Table 1 reports 91.5% and 92.5%. The PyTorch means are 91.2632% and 91.6491%. Report signed differences in percentage points and relative accuracy, with sample standard deviation across seeds.
 
 E09 is an exploratory validation study with seed 42, train_fit, buckets 100K/1M/5M/10M and lr 0.25. It reuses the matching 10M validation reference. Collision is 1-U/M over distinct adjacent training word pairs including EOS. One seed does not establish robustness. Official Windows CLI and PyTorch WSL subprocess timings have different boundaries. The manifest records normalized text overlap across original dataset splits, whose membership is preserved. Upstream v0.9.2 is a reference implementation and is not claimed to be the exact 2017 binary.
+
+
+## Code organization
+
+minifasttext/ implements the custom PyTorch model, feature extraction, training and inference. vendor/fastText/ contains the pinned official C++ implementation. experiments/ supplies the runnable experiment procedures that call these implementations with data, hyperparameters and seeds. evaluation/ recomputes metrics and analyzes predictions.
+
+The main official entrypoints are run_official.py, tune_official.py and run_official_final.py. PyTorch uses run_grid.py with pytorch_tuning.json or pytorch_final.json and selects validation settings through select_pytorch_config.py. run_bucket_sweep.py performs the bucket experiment. Resource monitoring and subset creation are supporting functions, not additional models.
+
+data/fixtures/classification_smoke contains the small end-to-end input used by verify_project.py. data/fixtures/official_features contains feature-reference probes used by the optional official feature exporter.
+
+manifests/path_migration.json records the original file paths and pre-rename hashes. Historical training provenance fields and run IDs remain unchanged. manifests/result_checksums.json verifies the current paths and bytes.

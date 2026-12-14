@@ -1,0 +1,50 @@
+{
+  "run_id": "E07_seed42_b4d16dfe_a1_20261205T213302",
+  "gold_path": "data/processed/test.jsonl",
+  "pred_path": "outputs/runs/pytorch_final/E07_seed42_b4d16dfe_a1_20261205T213302/predictions.csv",
+  "n_samples": 7600,
+  "labels": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "accuracy": 0.9160526315789473,
+  "accuracy_pct": 91.6053,
+  "macro_f1": 0.9159070288527293,
+  "per_class_f1": {
+    "0": 0.9223841059602649,
+    "1": 0.9648711943793911,
+    "2": 0.8861746361746362,
+    "3": 0.8901981788966256
+  },
+  "confusion_matrix": [
+    [
+      1741,
+      52,
+      68,
+      39
+    ],
+    [
+      24,
+      1854,
+      15,
+      7
+    ],
+    [
+      54,
+      15,
+      1705,
+      126
+    ],
+    [
+      56,
+      22,
+      160,
+      1662
+    ]
+  ],
+  "confusion_matrix_convention": "rows=gold, cols=predicted",
+  "zero_division": 0,
+  "evaluated_at": "2026-12-05T21:35:53.555463+07:00"
+}

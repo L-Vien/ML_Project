@@ -2,13 +2,13 @@
 
 from experiments.export_fasttext_oracle import BUILD, VENDOR, build_fasttext, run
 from experiments.run_baseline import DATA, ROOT, RUNS, load_pilot_data, log, read_json, sha256, write_json
-from experiments.run_day5 import load_locked_selection
-from experiments.run_fasttext import check_fasttext_inputs, run_pilot
-from experiments.tune_day4 import candidate_result
+from experiments.run_official_final import load_locked_selection
+from experiments.run_official import check_fasttext_inputs, run_pilot
+from experiments.tune_official import candidate_result
 
 
-CONFIG = ROOT / "configs/day6_bucket_sweep.json"
-OUT = RUNS / "day6"
+CONFIG = ROOT / "configs/bucket_sweep.json"
+OUT = RUNS / "bucket_sweep"
 
 
 def measure_collisions(binary, buckets):
@@ -56,7 +56,7 @@ def main():
     baseline_path = ROOT / selection["run_dir"]
     reference_result = candidate_result(
         baseline_path, {**common, "experiment": "E04", "options": options},
-        "bucket", baseline, "day4_locked_e04",
+        "bucket", baseline, "validation_locked_e04",
     )
     if any(reference_result[key] != selection[key] for key in ("run_id", "accuracy", "macro_f1")):
         raise ValueError("The E04 reference results differ from the Day 4 selection lock")
@@ -77,7 +77,7 @@ def main():
         else:
             log(f"Checking existing result for bucket={bucket:,}...")
         results.append(candidate_result(out, {**metadata, "options": resolved},
-                                        "bucket", bucket, "day6_sweep"))
+                                        "bucket", bucket, "bucket_sweep"))
 
     distinct, occupied = measure_collisions(binary, buckets)
     for row in results:

@@ -9,8 +9,8 @@
     "cmake": "4.1.2",
     "generator": "Ninja 1.13.1"
   },
-  "day1_smoke_fixture": {
-    "train": "data/fixtures/day1/train.fasttext.txt",
-    "test": "data/fixtures/day1/test.fasttext.txt"
+  "classification_smoke_fixture": {
+    "train": "data/fixtures/classification_smoke/train.fasttext.txt",
+    "test": "data/fixtures/classification_smoke/test.fasttext.txt"
   }
 }

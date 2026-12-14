@@ -13,9 +13,9 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 VENDOR = ROOT / "vendor/fastText"
 BUILD = ROOT / "build/fasttext-oracle"
-TRAIN = Path("data/fixtures/fasttext_oracle/train.fasttext.txt")
-PROBES = Path("data/fixtures/fasttext_oracle/probes.jsonl")
-OUTPUT = ROOT / "manifests/a_oracle.jsonl"
+TRAIN = Path("data/fixtures/official_features/train.fasttext.txt")
+PROBES = Path("data/fixtures/official_features/probes.jsonl")
+OUTPUT = ROOT / "manifests/official_features.jsonl"
 CONFIG = {"word_ngrams": 2, "bucket": 1000, "min_count": 1, "minn": 0, "maxn": 0}
 
 
@@ -146,7 +146,7 @@ def main():
     content = "".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n" for row in rows).encode("utf-8")
     if args.check:
         if OUTPUT.read_bytes() != content:
-            raise ValueError("The generated oracle differs from manifests/a_oracle.jsonl")
+            raise ValueError("The generated oracle differs from manifests/official_features.jsonl")
         action = "Verified"
     else:
         OUTPUT.write_bytes(content)

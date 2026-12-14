@@ -24,7 +24,7 @@ from evaluation.evaluate import LABELS, evaluate_files
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/processed"
-CONFIG = ROOT / "configs/day2_baselines.json"
+CONFIG = ROOT / "configs/baselines.json"
 RUNS = ROOT / "outputs/runs"
 VECTORIZERS = {"e01": CountVectorizer, "e02": TfidfVectorizer}
 

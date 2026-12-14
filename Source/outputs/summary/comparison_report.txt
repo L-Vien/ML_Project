@@ -1,0 +1,92 @@
+B11 Quantitative Comparison Report — AG News CSV (Xiang Zhang) (7600 test samples)
+Generated: 2026-12-14T16:22:56.303923+00:00
+
+1. Aggregated Test Accuracy & Macro-F1:
+  E01 [Baseline]: acc=91.4211% (1 run), macro_f1=0.914065, median_wall=33.47s (vectorize_train + fit_classifier (scikit-learn, Windows))
+  E02 [Baseline]: acc=92.3684% (1 run), macro_f1=0.923467, median_wall=393.06s (vectorize_train + fit_classifier (scikit-learn, Windows))
+  E03 [Official C++]: acc=91.2456% ± 0.0152%, macro_f1=0.912262, median_wall=14.22s (C++ fasttext supervised CLI wall (Windows, 1 thread)) | vs Paper 91.5%: -0.2544 pp (-0.2780% rel)
+  E06 [PyTorch]: acc=91.2632% ± 0.0921%, macro_f1=0.912453, median_wall=159.70s (end-to-end subprocess wall (PyTorch CPU, WSL2, 1 thread)) | vs Paper 91.5%: -0.2368 pp (-0.2588% rel)
+  E04 [Official C++]: acc=91.7281% ± 0.0331%, macro_f1=0.917123, median_wall=12.95s (C++ fasttext supervised CLI wall (Windows, 1 thread)) | vs Paper 92.5%: -0.7719 pp (-0.8345% rel)
+  E07 [PyTorch]: acc=91.6491% ± 0.0548%, macro_f1=0.916340, median_wall=176.77s (end-to-end subprocess wall (PyTorch CPU, WSL2, 1 thread)) | vs Paper 92.5%: -0.8509 pp (-0.9199% rel)
+
+2. Paired Delta (E07 Bigram - E06 Unigram, per seed):
+  seed=42: E07=91.6053% - E06=91.2237% = +0.3816 pp
+  seed=43: E07=91.7105% - E06=91.1974% = +0.5132 pp
+  seed=44: E07=91.6316% - E06=91.3684% = +0.2632 pp
+  Paired mean delta = +0.3860 pp ± 0.1251 pp (descriptive over 3 seeds; not a significance test).
+
+3. Direct Part PyTorch vs Part Official C++:
+  unigram_E06_vs_E03: +0.0175 pp (+0.0192% rel)
+  bigram_E07_vs_E04: -0.0789 pp (-0.0861% rel)
+
+Paired contrasts (accuracy pp and Macro-F1 on 0-1 scale)
+{
+  "E04_minus_E03": {
+    "per_seed": [
+      {
+        "seed": 42,
+        "delta_pp": 0.526315789473685,
+        "delta_macro_f1": 0.005270340013242003
+      },
+      {
+        "seed": 43,
+        "delta_pp": 0.4868421052631504,
+        "delta_macro_f1": 0.004911632714595493
+      },
+      {
+        "seed": 44,
+        "delta_pp": 0.4342105263157805,
+        "delta_macro_f1": 0.004402366784743372
+      }
+    ],
+    "delta_pp": {
+      "mean": 0.482456140350872,
+      "std_ddof1": 0.04620900768795529
+    },
+    "delta_macro_f1": {
+      "mean": 0.004861446504193623,
+      "std_ddof1": 0.00043615750954610383
+    }
+  },
+  "E07_minus_E06": {
+    "per_seed": [
+      {
+        "seed": 42,
+        "delta_pp": 0.3815789473684248,
+        "delta_macro_f1": 0.0038275775336451545
+      },
+      {
+        "seed": 43,
+        "delta_pp": 0.5131578947368496,
+        "delta_macro_f1": 0.005187165092173651
+      },
+      {
+        "seed": 44,
+        "delta_pp": 0.2631578947368496,
+        "delta_macro_f1": 0.002648419188320039
+      }
+    ],
+    "delta_pp": {
+      "mean": 0.385964912280708,
+      "std_ddof1": 0.12505769674897596
+    },
+    "delta_macro_f1": {
+      "mean": 0.0038877206047129484,
+      "std_ddof1": 0.0012704410977418326
+    }
+  }
+}
+Both models were tuned separately. Learning rate differs between unigram and bigram.
+
+4. E09 Bucket Sweep / Collision:
+  Single-seed (seed=42) exploratory sweep on validation (12,000 samples); only bucket varies.
+  Distinct training bigrams: 1,330,415; collision_definition: (distinct training bigrams - occupied buckets) / distinct training bigrams
+  bucket=100,000: occupied=100,000, collision=92.48%, val_acc=91.6167% (-0.4833 pp vs 10M), model.bin=12.26 MiB
+  bucket=1,000,000: occupied=735,834, collision=44.69%, val_acc=91.9750% (-0.1250 pp vs 10M), model.bin=46.59 MiB
+  bucket=5,000,000: occupied=1,168,357, collision=12.18%, val_acc=92.0583% (-0.0417 pp vs 10M), model.bin=199.18 MiB
+  bucket=10,000,000: occupied=1,245,809, collision=6.36%, val_acc=92.1000% (+0.0000 pp vs 10M), model.bin=389.91 MiB
+
+5. Observations, Hypotheses, and Uncontrolled Factors:
+  - Observed: Dataset is AG News CSV (Xiang Zhang); all metrics recomputed from predictions.csv with confusion matrix sums matching sample counts.
+  - Hypothesis: Minor differences vs Paper Table 1 (91.5% / 92.5%) may stem from preprocessing/tokenization choices and single-thread deterministic SGD vs multi-thread Hogwild!.
+  - Uncontrolled factors: Part A ran on Windows host and Part B ran in WSL2; wall-clock ratios reflect both language/framework and OS/measurement-boundary differences.

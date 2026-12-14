@@ -86,7 +86,7 @@ def _collect_part_b_runs(
         raise ValueError(f"Selection lock is not LOCKED: state={lock.get('state')!r}")
 
     rows = _read_registry(registry_path)
-    final_rows = [r for r in rows if r.get("suite_id") == "b10_final" and r.get("status") == "COMPLETE"]
+    final_rows = [r for r in rows if r.get("suite_id") == "pytorch_final" and r.get("status") == "COMPLETE"]
 
     required_pairs = {(exp_id, s) for exp_id in ("E06", "E07") for s in required_seeds}
     by_pair: dict[tuple[str, int], list[dict[str, str]]] = {pair: [] for pair in required_pairs}
@@ -153,7 +153,7 @@ def _collect_part_b_runs(
 
         runs.append(
             {
-                "part": "B (PyTorch)",
+                "part": "PyTorch",
                 "experiment_id": exp_id,
                 "label": f"{exp_id} PyTorch {'Unigram' if exp_id == 'E06' else 'Bigram 10M'}",
                 "run_id": r["run_id"],
@@ -172,10 +172,10 @@ def _collect_part_b_runs(
     return runs
 
 
-def _collect_part_a_runs(day5_summary_path: Path, test_path: Path) -> list[dict[str, Any]]:
-    if not day5_summary_path.exists():
+def _collect_part_a_runs(official_summary_path: Path, test_path: Path) -> list[dict[str, Any]]:
+    if not official_summary_path.exists():
         return []
-    day5 = json.loads(day5_summary_path.read_text(encoding="utf-8"))
+    official_results = json.loads(official_summary_path.read_text(encoding="utf-8"))
     runs: list[dict[str, Any]] = []
     seen_exp_seed: set[tuple[str, int | None]] = set()
 
@@ -186,7 +186,7 @@ def _collect_part_a_runs(day5_summary_path: Path, test_path: Path) -> list[dict[
         "E04": "E04 Official C++ Bigram 10M",
     }
 
-    for item in day5.get("results", []):
+    for item in official_results.get("results", []):
         exp_id = str(item["experiment"])
         seed = item.get("seed")
         if (exp_id, seed) in seen_exp_seed:
@@ -214,7 +214,7 @@ def _collect_part_a_runs(day5_summary_path: Path, test_path: Path) -> list[dict[
 
         runs.append(
             {
-                "part": "A (Baseline)" if exp_id in ("E01", "E02") else "A (Official C++)",
+                "part": "Baseline" if exp_id in ("E01", "E02") else "Official C++",
                 "experiment_id": exp_id,
                 "label": labels.get(exp_id, exp_id),
                 "run_id": item["run_id"],
@@ -327,7 +327,7 @@ def _generate_e09_chart(e09_data: dict[str, Any] | None, out_dir: Path) -> str |
     for b, c in zip(bars, cols):
         axes[1].text(b.get_x() + b.get_width() / 2.0, c + 1.5, f"{c:.1f}%", ha="center", va="bottom", fontsize=8)
     fig.tight_layout()
-    png_path = out_dir / "b11_e09_bucket_sweep.png"
+    png_path = out_dir / "bucket_sweep.png"
     fig.savefig(png_path, dpi=150)
     plt.close(fig)
     return str(png_path.as_posix())
@@ -362,7 +362,7 @@ def _generate_charts(aggregates: dict[str, dict[str, Any]], out_dir: Path) -> li
     for bar, m in zip(bars, means):
         ax.text(bar.get_x() + bar.get_width() / 2.0, m + 0.06, f"{m:.2f}%", ha="center", va="bottom", fontsize=8)
     fig.tight_layout()
-    acc_png = out_dir / "b11_accuracy_comparison.png"
+    acc_png = out_dir / "accuracy_comparison.png"
     fig.savefig(acc_png, dpi=150)
     plt.close(fig)
 
@@ -384,7 +384,7 @@ def _generate_charts(aggregates: dict[str, dict[str, Any]], out_dir: Path) -> li
         ax.grid(axis="y", alpha=0.3)
         ax.legend(loc="lower right", fontsize=8)
         fig.tight_layout()
-        f1_png = out_dir / "b11_per_class_f1.png"
+        f1_png = out_dir / "per_class_f1.png"
         fig.savefig(f1_png, dpi=150)
         plt.close(fig)
         created.append(str(f1_png.as_posix()))
@@ -395,16 +395,16 @@ def _generate_charts(aggregates: dict[str, dict[str, Any]], out_dir: Path) -> li
 def run_compare(
     registry_path: Path,
     lock_path: Path,
-    day5_summary_path: Path,
+    official_summary_path: Path,
     test_path: Path,
     out_dir: Path,
     data_manifest_path: Path = Path("data/processed/data_manifest.json"),
-    e09_summary_path: Path = Path("outputs/runs/day6/bucket_sweep_summary.json"),
+    e09_summary_path: Path = Path("outputs/runs/bucket_sweep/bucket_sweep_summary.json"),
     val_path: Path = Path("data/processed/validation.jsonl"),
     required_seeds: tuple[int, ...] = (42, 43, 44),
 ) -> dict[str, Any]:
     runs_b = _collect_part_b_runs(registry_path, lock_path, test_path, required_seeds=required_seeds)
-    runs_a = _collect_part_a_runs(day5_summary_path, test_path)
+    runs_a = _collect_part_a_runs(official_summary_path, test_path)
     e09_data = _collect_e09_bucket_sweep(e09_summary_path, val_path) if val_path.exists() else None
     all_runs = runs_a + runs_b
 
@@ -509,8 +509,8 @@ def run_compare(
         ref = PAPER_TABLE1_PCT.get(r["experiment_id"])
         r["vs_paper"] = compute_accuracy_diff(r["accuracy_pct"], ref) if ref else None
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "b11_paired_deltas.json").write_text(json.dumps(paired_all, indent=2) + "\n", encoding="utf8")
-    with (out_dir / "b11_per_seed_metrics.csv").open("w", encoding="utf8", newline="") as f:
+    (out_dir / "paired_deltas.json").write_text(json.dumps(paired_all, indent=2) + "\n", encoding="utf8")
+    with (out_dir / "per_seed_metrics.csv").open("w", encoding="utf8", newline="") as f:
         fields = ["experiment_id", "run_id", "seed", "correct", "n_samples", "accuracy_pct", "macro_f1", "diff_pp", "relative_pct"]
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
@@ -523,7 +523,7 @@ def run_compare(
     if e09_png:
         charts.append(e09_png)
 
-    csv_path = out_dir / "b11_comparison_table.csv"
+    csv_path = out_dir / "comparison_table.csv"
     csv_fields = [
         "experiment_id",
         "part",
@@ -577,8 +577,8 @@ def run_compare(
             "test_sha256": sha256_file(test_path),
             "data_manifest_path": str(data_manifest_path.as_posix()) if data_manifest_path.exists() else None,
             "data_manifest_sha256": sha256_file(data_manifest_path) if data_manifest_path.exists() else None,
-            "day5_summary_path": str(day5_summary_path.as_posix()) if day5_summary_path.exists() else None,
-            "day5_summary_sha256": sha256_file(day5_summary_path) if day5_summary_path.exists() else None,
+            "official_summary_path": str(official_summary_path.as_posix()) if official_summary_path.exists() else None,
+            "official_summary_sha256": sha256_file(official_summary_path) if official_summary_path.exists() else None,
             "e09_summary_path": str(e09_summary_path.as_posix()) if e09_data else None,
             "e09_summary_sha256": sha256_file(e09_summary_path) if e09_data else None,
         },
@@ -607,7 +607,7 @@ def run_compare(
             "timing_boundaries": "Part A C++ timing measures supervised CLI seconds on Windows host; Part B measures full Python subprocess wall seconds in WSL2. Report timings separately by measurement boundary.",
         },
     }
-    (out_dir / "b11_comparison.json").write_text(
+    (out_dir / "comparison.json").write_text(
         json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
@@ -640,7 +640,7 @@ def run_compare(
         f"  Paired mean delta = {paired_summary['mean_delta_pp']:+.4f} pp{std_d_str} (descriptive over {len(required_seeds)} seeds; not a significance test)."
     )
 
-    lines += ["", "3. Direct Part B (PyTorch) vs Part A (Official C++):"]
+    lines += ["", "3. Direct Part PyTorch vs Part Official C++:"]
     if b_vs_a:
         for k, d in b_vs_a.items():
             lines.append(f"  {k}: {d['abs_pp']:+.4f} pp ({d['rel_pct']:+.4f}% rel)")
@@ -669,16 +669,16 @@ def run_compare(
         "  - Hypothesis: Minor differences vs Paper Table 1 (91.5% / 92.5%) may stem from preprocessing/tokenization choices and single-thread deterministic SGD vs multi-thread Hogwild!.",
         "  - Uncontrolled factors: Part A ran on Windows host and Part B ran in WSL2; wall-clock ratios reflect both language/framework and OS/measurement-boundary differences.",
     ]
-    (out_dir / "b11_comparison_report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (out_dir / "comparison_report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return payload
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="B11 quantitative comparison across Part A and Part B")
-    parser.add_argument("--registry", default="outputs/run_registry_b.csv")
-    parser.add_argument("--selection-lock", default="configs/selection_lock.json")
-    parser.add_argument("--day5-summary", default="outputs/runs/day5/final_summary.json")
-    parser.add_argument("--e09-summary", default="outputs/runs/day6/bucket_sweep_summary.json")
+    parser.add_argument("--registry", default="outputs/pytorch_runs.csv")
+    parser.add_argument("--selection-lock", default="configs/pytorch_selection.json")
+    parser.add_argument("--official-summary", default="outputs/runs/official_final/final_summary.json")
+    parser.add_argument("--e09-summary", default="outputs/runs/bucket_sweep/bucket_sweep_summary.json")
     parser.add_argument("--test", default="data/processed/test.jsonl")
     parser.add_argument("--val", default="data/processed/validation.jsonl")
     parser.add_argument("--data-manifest", default="data/processed/data_manifest.json")
@@ -688,7 +688,7 @@ def main() -> int:
     res = run_compare(
         registry_path=Path(args.registry),
         lock_path=Path(args.selection_lock),
-        day5_summary_path=Path(args.day5_summary),
+        official_summary_path=Path(args.official_summary),
         test_path=Path(args.test),
         out_dir=Path(args.out),
         data_manifest_path=Path(args.data_manifest),
