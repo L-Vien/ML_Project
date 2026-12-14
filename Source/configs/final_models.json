@@ -1,0 +1,426 @@
+{
+  "selected": {
+    "E01": {
+      "experiment": "E01",
+      "parameter": "C",
+      "value": 0.1,
+      "source": "tuning_run",
+      "run_id": "e01-c0p1",
+      "n_samples": 12000,
+      "correct": 11039,
+      "accuracy": 0.9199166666666667,
+      "macro_f1": 0.9197528374028486,
+      "eligible": true,
+      "convergence_warnings": [],
+      "configuration": {
+        "classifier": {
+          "C": 0.1,
+          "solver": "lbfgs",
+          "max_iter": 500
+        },
+        "vectorizer": "CountVectorizer",
+        "vectorizer_options": {
+          "ngram_range": [
+            1,
+            1
+          ],
+          "tokenizer": "str.split",
+          "token_pattern": null,
+          "lowercase": false
+        }
+      },
+      "timings": {
+        "vectorize_train": 1.7846226999972714,
+        "fit_classifier": 13.141597400001046,
+        "vectorize_validation": 0.14415219999864348,
+        "predict": 0.0032768999990366865
+      },
+      "artifact_sizes_bytes": {},
+      "source_metadata": {
+        "run_id": "e01-c0p1",
+        "experiment": "E01",
+        "scikit_learn_version": "1.9.1",
+        "data_sha256": {
+          "train_fit": "4db045862c97ee706814bf6cbb5a8848dc990e23804f2b19642d1886322adfbd",
+          "validation": "7c5fa8735d5e2fa2cffc512ec256064515afd8960e46c997bff34830a29ee40e"
+        },
+        "rows": {
+          "train_fit": 108000,
+          "validation": 12000
+        },
+        "vectorizer": "CountVectorizer",
+        "vectorizer_options": {
+          "ngram_range": [
+            1,
+            1
+          ],
+          "tokenizer": "str.split",
+          "token_pattern": null,
+          "lowercase": false
+        },
+        "classifier": {
+          "C": 0.1,
+          "solver": "lbfgs",
+          "max_iter": 500
+        },
+        "features": 150094,
+        "n_iter": [
+          159
+        ],
+        "convergence_warnings": [],
+        "timing_seconds": {
+          "vectorize_train": 1.7846226999972714,
+          "fit_classifier": 13.141597400001046,
+          "vectorize_validation": 0.14415219999864348,
+          "predict": 0.0032768999990366865
+        }
+      }
+    },
+    "E02": {
+      "experiment": "E02",
+      "parameter": "C",
+      "value": 10.0,
+      "source": "tuning_run",
+      "run_id": "e02-c10",
+      "n_samples": 12000,
+      "correct": 11094,
+      "accuracy": 0.9245,
+      "macro_f1": 0.9243217519217722,
+      "eligible": true,
+      "convergence_warnings": [],
+      "configuration": {
+        "classifier": {
+          "C": 10.0,
+          "solver": "lbfgs",
+          "max_iter": 500
+        },
+        "vectorizer": "TfidfVectorizer",
+        "vectorizer_options": {
+          "ngram_range": [
+            1,
+            2
+          ],
+          "use_idf": true,
+          "smooth_idf": true,
+          "sublinear_tf": false,
+          "norm": "l2",
+          "tokenizer": "str.split",
+          "token_pattern": null,
+          "lowercase": false
+        }
+      },
+      "timings": {
+        "vectorize_train": 7.000984899998002,
+        "fit_classifier": 83.40814659999887,
+        "vectorize_validation": 0.5938360999971337,
+        "predict": 0.0077292000023589935
+      },
+      "artifact_sizes_bytes": {},
+      "source_metadata": {
+        "run_id": "e02-c10",
+        "experiment": "E02",
+        "scikit_learn_version": "1.9.1",
+        "data_sha256": {
+          "train_fit": "4db045862c97ee706814bf6cbb5a8848dc990e23804f2b19642d1886322adfbd",
+          "validation": "7c5fa8735d5e2fa2cffc512ec256064515afd8960e46c997bff34830a29ee40e"
+        },
+        "rows": {
+          "train_fit": 108000,
+          "validation": 12000
+        },
+        "vectorizer": "TfidfVectorizer",
+        "vectorizer_options": {
+          "ngram_range": [
+            1,
+            2
+          ],
+          "use_idf": true,
+          "smooth_idf": true,
+          "sublinear_tf": false,
+          "norm": "l2",
+          "tokenizer": "str.split",
+          "token_pattern": null,
+          "lowercase": false
+        },
+        "classifier": {
+          "C": 10.0,
+          "solver": "lbfgs",
+          "max_iter": 500
+        },
+        "features": 1460438,
+        "n_iter": [
+          118
+        ],
+        "convergence_warnings": [],
+        "timing_seconds": {
+          "vectorize_train": 7.000984899998002,
+          "fit_classifier": 83.40814659999887,
+          "vectorize_validation": 0.5938360999971337,
+          "predict": 0.0077292000023589935
+        }
+      }
+    },
+    "E03": {
+      "experiment": "E03",
+      "parameter": "lr",
+      "value": 0.1,
+      "source": "pilot",
+      "run_id": "e03-pilot",
+      "n_samples": 12000,
+      "correct": 10996,
+      "accuracy": 0.9163333333333333,
+      "macro_f1": 0.9162051446001751,
+      "eligible": true,
+      "convergence_warnings": [],
+      "configuration": {
+        "options": {
+          "dim": 10,
+          "epoch": 5,
+          "lr": 0.1,
+          "loss": "softmax",
+          "minCount": 1,
+          "minn": 0,
+          "maxn": 0,
+          "seed": 42,
+          "thread": 1,
+          "wordNgrams": 1,
+          "bucket": 0
+        }
+      },
+      "timings": {
+        "supervised": {
+          "seconds": 3.557055599998421,
+          "peak_memory_bytes": 147693568
+        },
+        "predict": {
+          "seconds": 0.1444660000015574,
+          "peak_memory_bytes": 25997312
+        }
+      },
+      "artifact_sizes_bytes": {
+        "model.bin": 8851472,
+        "model.vec": 17013804
+      },
+      "source_metadata": {
+        "experiment": "E03",
+        "fasttext_tag": "v0.9.2",
+        "fasttext_commit": "5b5943c118b0ec5fb9cd8d20587de2b2d3966dfe",
+        "fasttext_binary_sha256": "e1e8372c14e82a3414206b1c7362544003001dc3a94338c4c719182d1670a157",
+        "input_sha256": {
+          "jsonl": {
+            "train_fit": "4db045862c97ee706814bf6cbb5a8848dc990e23804f2b19642d1886322adfbd",
+            "validation": "7c5fa8735d5e2fa2cffc512ec256064515afd8960e46c997bff34830a29ee40e"
+          },
+          "fasttext": {
+            "train_fit": "b5235c4d68bd02e083d7766e05cef95627a9dd4a65575c45e0e365afbcbc1417",
+            "validation": "1513f11e2c4a2e0bf64afce16fb0eb5175bb45133d1ec7aba30ea0dbe0dfe65f"
+          }
+        },
+        "rows": {
+          "train_fit": 108000,
+          "validation": 12000
+        },
+        "run_id": "e03-pilot",
+        "options": {
+          "dim": 10,
+          "epoch": 5,
+          "lr": 0.1,
+          "loss": "softmax",
+          "minCount": 1,
+          "minn": 0,
+          "maxn": 0,
+          "seed": 42,
+          "thread": 1,
+          "wordNgrams": 1,
+          "bucket": 0
+        },
+        "commands": {
+          "supervised": [
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\build\\fasttext-oracle\\fasttext.exe",
+            "supervised",
+            "-input",
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\data\\processed\\train_fit.fasttext.txt",
+            "-output",
+            "model",
+            "-dim",
+            "10",
+            "-epoch",
+            "5",
+            "-lr",
+            "0.1",
+            "-loss",
+            "softmax",
+            "-minCount",
+            "1",
+            "-minn",
+            "0",
+            "-maxn",
+            "0",
+            "-seed",
+            "42",
+            "-thread",
+            "1",
+            "-wordNgrams",
+            "1",
+            "-bucket",
+            "0"
+          ],
+          "predict": [
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\build\\fasttext-oracle\\fasttext.exe",
+            "predict",
+            "model.bin",
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\data\\processed\\validation.fasttext.txt",
+            "1"
+          ]
+        },
+        "timings_and_memory": {
+          "supervised": {
+            "seconds": 3.557055599998421,
+            "peak_memory_bytes": 147693568
+          },
+          "predict": {
+            "seconds": 0.1444660000015574,
+            "peak_memory_bytes": 25997312
+          }
+        },
+        "peak_memory_method": "Windows peak working set queried while process is live",
+        "memory_poll_seconds": 0.05,
+        "artifact_sizes_bytes": {
+          "model.bin": 8851472,
+          "model.vec": 17013804
+        }
+      }
+    },
+    "E04": {
+      "experiment": "E04",
+      "parameter": "lr",
+      "value": 0.25,
+      "source": "tuning_run",
+      "run_id": "e04-lr0p25",
+      "n_samples": 12000,
+      "correct": 11052,
+      "accuracy": 0.921,
+      "macro_f1": 0.9208620805954546,
+      "eligible": true,
+      "convergence_warnings": [],
+      "configuration": {
+        "options": {
+          "dim": 10,
+          "epoch": 5,
+          "lr": 0.25,
+          "loss": "softmax",
+          "minCount": 1,
+          "minn": 0,
+          "maxn": 0,
+          "seed": 42,
+          "thread": 1,
+          "wordNgrams": 2,
+          "bucket": 10000000
+        }
+      },
+      "timings": {
+        "supervised": {
+          "seconds": 5.611661900002218,
+          "peak_memory_bytes": 545415168
+        },
+        "predict": {
+          "seconds": 0.36170769999807817,
+          "peak_memory_bytes": 426057728
+        }
+      },
+      "artifact_sizes_bytes": {
+        "model.bin": 408851472,
+        "model.vec": 15861328
+      },
+      "source_metadata": {
+        "experiment": "E04",
+        "fasttext_tag": "v0.9.2",
+        "fasttext_commit": "5b5943c118b0ec5fb9cd8d20587de2b2d3966dfe",
+        "fasttext_binary_sha256": "e1e8372c14e82a3414206b1c7362544003001dc3a94338c4c719182d1670a157",
+        "input_sha256": {
+          "jsonl": {
+            "train_fit": "4db045862c97ee706814bf6cbb5a8848dc990e23804f2b19642d1886322adfbd",
+            "validation": "7c5fa8735d5e2fa2cffc512ec256064515afd8960e46c997bff34830a29ee40e"
+          },
+          "fasttext": {
+            "train_fit": "b5235c4d68bd02e083d7766e05cef95627a9dd4a65575c45e0e365afbcbc1417",
+            "validation": "1513f11e2c4a2e0bf64afce16fb0eb5175bb45133d1ec7aba30ea0dbe0dfe65f"
+          }
+        },
+        "rows": {
+          "train_fit": 108000,
+          "validation": 12000
+        },
+        "run_id": "e04-lr0p25",
+        "options": {
+          "dim": 10,
+          "epoch": 5,
+          "lr": 0.25,
+          "loss": "softmax",
+          "minCount": 1,
+          "minn": 0,
+          "maxn": 0,
+          "seed": 42,
+          "thread": 1,
+          "wordNgrams": 2,
+          "bucket": 10000000
+        },
+        "commands": {
+          "supervised": [
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\build\\fasttext-oracle\\fasttext.exe",
+            "supervised",
+            "-input",
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\data\\processed\\train_fit.fasttext.txt",
+            "-output",
+            "model",
+            "-dim",
+            "10",
+            "-epoch",
+            "5",
+            "-lr",
+            "0.25",
+            "-loss",
+            "softmax",
+            "-minCount",
+            "1",
+            "-minn",
+            "0",
+            "-maxn",
+            "0",
+            "-seed",
+            "42",
+            "-thread",
+            "1",
+            "-wordNgrams",
+            "2",
+            "-bucket",
+            "10000000"
+          ],
+          "predict": [
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\build\\fasttext-oracle\\fasttext.exe",
+            "predict",
+            "model.bin",
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\data\\processed\\validation.fasttext.txt",
+            "1"
+          ]
+        },
+        "timings_and_memory": {
+          "supervised": {
+            "seconds": 5.611661900002218,
+            "peak_memory_bytes": 545415168
+          },
+          "predict": {
+            "seconds": 0.36170769999807817,
+            "peak_memory_bytes": 426057728
+          }
+        },
+        "peak_memory_method": "Windows peak working set queried while process is live",
+        "memory_poll_seconds": 0.05,
+        "artifact_sizes_bytes": {
+          "model.bin": 408851472,
+          "model.vec": 15861328
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+# Python & virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Upstream C++ checkout and local build/test products (Part A)
+/build/
+/artifacts/
+
+# Generated data. Keep the manifest and label map under version control.
+/data/raw/
+/data/processed/*
+!/data/processed/data_manifest.json
+!/data/processed/label_map.json
+
+# Large run artifacts, model weights, and local QA outputs (Part B)
+/outputs/qa/
+/outputs.zip
+*.bin
+*.pt
+*.pth
+*.vec
+
+# Internal handoff stays local
+/BIEN_BAN_BAN_GIAO_NGAY_1.txt
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Generated experiment histories remain local.
+/outputs/runs/
+/outputs/summary/
+/outputs/error_analysis/
+/outputs/run_registry_b.csv
+/data/pilots/

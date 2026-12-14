@@ -1,0 +1,8 @@
+{
+  "selection_lock": "configs/final_models.json",
+  "fasttext_seeds": [
+    42,
+    43,
+    44
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "aggregates": {
+    "E01": {
+      "n": 1,
+      "accuracy_pct": {
+        "mean": 91.42105263157895,
+        "std_ddof1": null
+      },
+      "macro_f1": {
+        "mean": 0.9140645777866416,
+        "std_ddof1": null
+      }
+    },
+    "E02": {
+      "n": 1,
+      "accuracy_pct": {
+        "mean": 92.36842105263158,
+        "std_ddof1": null
+      },
+      "macro_f1": {
+        "mean": 0.9234668224951833,
+        "std_ddof1": null
+      }
+    },
+    "E03": {
+      "n": 3,
+      "accuracy_pct": {
+        "mean": 91.24561403508773,
+        "std_ddof1": 0.01519342813656953
+      },
+      "macro_f1": {
+        "mean": 0.9122618030927915,
+        "std_ddof1": 0.00012928089259808565
+      }
+    },
+    "E04": {
+      "n": 3,
+      "accuracy_pct": {
+        "mean": 91.7280701754386,
+        "std_ddof1": 0.0331133089266308
+      },
+      "macro_f1": {
+        "mean": 0.9171232495969851,
+        "std_ddof1": 0.000328488354076921
+      }
+    },
+    "E06": {
+      "n": 3,
+      "accuracy_pct": {
+        "mean": 91.26315789473684,
+        "std_ddof1": 0.0921052631578933
+      },
+      "macro_f1": {
+        "mean": 0.912452660334835,
+        "std_ddof1": 0.0009161242831611995
+      }
+    },
+    "E07": {
+      "n": 3,
+      "accuracy_pct": {
+        "mean": 91.64912280701755,
+        "std_ddof1": 0.05478068419647873
+      },
+      "macro_f1": {
+        "mean": 0.916340380939548,
+        "std_ddof1": 0.0005574213286843251
+      }
+    }
+  },
+  "paired": {
+    "E04-E03": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "delta_pp": 0.526315789473685,
+          "delta_macro_f1": 0.005270340013242003
+        },
+        {
+          "seed": 43,
+          "delta_pp": 0.4868421052631504,
+          "delta_macro_f1": 0.004911632714595493
+        },
+        {
+          "seed": 44,
+          "delta_pp": 0.4342105263157805,
+          "delta_macro_f1": 0.004402366784743372
+        }
+      ],
+      "delta_pp": {
+        "mean": 0.482456140350872,
+        "std_ddof1": 0.04620900768795529
+      },
+      "delta_macro_f1": {
+        "mean": 0.004861446504193623,
+        "std_ddof1": 0.0004361575095461039
+      }
+    },
+    "E07-E06": {
+      "per_seed": [
+        {
+          "seed": 42,
+          "delta_pp": 0.3815789473684248,
+          "delta_macro_f1": 0.0038275775336451545
+        },
+        {
+          "seed": 43,
+          "delta_pp": 0.5131578947368496,
+          "delta_macro_f1": 0.005187165092173651
+        },
+        {
+          "seed": 44,
+          "delta_pp": 0.2631578947368496,
+          "delta_macro_f1": 0.002648419188320039
+        }
+      ],
+      "delta_pp": {
+        "mean": 0.385964912280708,
+        "std_ddof1": 0.12505769674897596
+      },
+      "delta_macro_f1": {
+        "mean": 0.0038877206047129484,
+        "std_ddof1": 0.0012704410977418326
+      }
+    }
+  },
+  "e09": [
+    {
+      "bucket": 100000,
+      "accuracy_pct": 91.61666666666667,
+      "collision_fraction": 0.9248354836648714,
+      "model_mib": 12.256118774414062
+    },
+    {
+      "bucket": 1000000,
+      "accuracy_pct": 91.975,
+      "collision_fraction": 0.44691393287057046,
+      "model_mib": 46.58839416503906
+    },
+    {
+      "bucket": 5000000,
+      "accuracy_pct": 92.05833333333334,
+      "collision_fraction": 0.12181011188238255,
+      "model_mib": 199.17628479003906
+    },
+    {
+      "bucket": 10000000,
+      "accuracy_pct": 92.10000000000001,
+      "collision_fraction": 0.0635936906904988,
+      "model_mib": 389.91114807128906
+    }
+  ],
+  "limits": [
+    "Three seeds describe run variation.",
+    "Unigram and bigram learning rates were tuned separately.",
+    "E09 uses validation with seed 42.",
+    "Windows C++ and WSL PyTorch timings are not a matched benchmark."
+  ]
+}

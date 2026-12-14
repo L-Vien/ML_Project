@@ -1,0 +1,1530 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "experiment": "E01",
+      "seed": null,
+      "run_id": "e01-final",
+      "split": "test",
+      "prediction": "outputs/predictions/test/e01-final.csv",
+      "sha256": "ab5153aadf64b25c12ab36acf85fdc7fbb4ee491c350c108d705a16aca7f992f",
+      "metadata": {
+        "experiment": "E01",
+        "fit_split": "train_full",
+        "score_split": "test",
+        "selected_on_validation": {
+          "parameter": "C",
+          "value": 0.1,
+          "run_id": "e01-c0p1",
+          "lock_path": "outputs/runs/day4/selection_lock.json"
+        },
+        "rows": {
+          "train_full": 120000,
+          "test": 7600
+        },
+        "vectorizer": "CountVectorizer",
+        "vectorizer_options": {
+          "ngram_range": [
+            1,
+            1
+          ],
+          "tokenizer": "str.split",
+          "token_pattern": null,
+          "lowercase": false
+        },
+        "classifier": {
+          "C": 0.1,
+          "solver": "lbfgs",
+          "max_iter": 500
+        },
+        "scikit_learn_version": "1.9.1",
+        "data_sha256": {
+          "train_full": "027cddf24cdea2c360228a883cc085df3656d449ca689d3fbf1049b543c4382a",
+          "test": "fca2b0a6a3e990f803bada5d65732508c29a896fb15a53cdf660e3e6cc91e462"
+        },
+        "run_id": "e01-final",
+        "features": 158733,
+        "n_iter": [
+          182
+        ],
+        "convergence_warnings": [],
+        "timing_seconds": {
+          "vectorize_train": 2.7294638000021223,
+          "fit_classifier": 30.73866220000491,
+          "vectorize_test": 0.13801309998962097,
+          "predict": 0.0030873000068822876
+        }
+      },
+      "config": {
+        "C": 0.1,
+        "solver": "lbfgs",
+        "max_iter": 500
+      }
+    },
+    {
+      "experiment": "E02",
+      "seed": null,
+      "run_id": "e02-final",
+      "split": "test",
+      "prediction": "outputs/predictions/test/e02-final.csv",
+      "sha256": "b48d8b2ae3dd006d5d15f7b1d69057db81749c7aeade9bec9992aa7c905adad2",
+      "metadata": {
+        "experiment": "E02",
+        "fit_split": "train_full",
+        "score_split": "test",
+        "selected_on_validation": {
+          "parameter": "C",
+          "value": 10.0,
+          "run_id": "e02-c10",
+          "lock_path": "outputs/runs/day4/selection_lock.json"
+        },
+        "rows": {
+          "train_full": 120000,
+          "test": 7600
+        },
+        "vectorizer": "TfidfVectorizer",
+        "vectorizer_options": {
+          "ngram_range": [
+            1,
+            2
+          ],
+          "use_idf": true,
+          "smooth_idf": true,
+          "sublinear_tf": false,
+          "norm": "l2",
+          "tokenizer": "str.split",
+          "token_pattern": null,
+          "lowercase": false
+        },
+        "classifier": {
+          "C": 10.0,
+          "solver": "lbfgs",
+          "max_iter": 500
+        },
+        "scikit_learn_version": "1.9.1",
+        "data_sha256": {
+          "train_full": "027cddf24cdea2c360228a883cc085df3656d449ca689d3fbf1049b543c4382a",
+          "test": "fca2b0a6a3e990f803bada5d65732508c29a896fb15a53cdf660e3e6cc91e462"
+        },
+        "run_id": "e02-final",
+        "features": 1569232,
+        "n_iter": [
+          163
+        ],
+        "convergence_warnings": [],
+        "timing_seconds": {
+          "vectorize_train": 11.283412200005841,
+          "fit_classifier": 381.7728175999946,
+          "vectorize_test": 2.6001453999924706,
+          "predict": 0.026996600005077198
+        }
+      },
+      "config": {
+        "C": 10.0,
+        "solver": "lbfgs",
+        "max_iter": 500
+      }
+    },
+    {
+      "experiment": "E03",
+      "seed": 42,
+      "run_id": "e03-final-seed42",
+      "split": "test",
+      "prediction": "outputs/predictions/test/e03-final-seed42.csv",
+      "sha256": "0c7a87474ee44f021a42111dd97b5b98fe8bba8b76fd1241799381eb62f5a0fe",
+      "metadata": {
+        "experiment": "E03",
+        "fit_split": "train_full",
+        "score_split": "test",
+        "selected_on_validation": {
+          "parameter": "lr",
+          "value": 0.1,
+          "run_id": "e03-pilot",
+          "lock_path": "outputs/runs/day4/selection_lock.json"
+        },
+        "rows": {
+          "train_full": 120000,
+          "test": 7600
+        },
+        "options": {
+          "dim": 10,
+          "epoch": 5,
+          "lr": 0.1,
+          "loss": "softmax",
+          "minCount": 1,
+          "minn": 0,
+          "maxn": 0,
+          "seed": 42,
+          "thread": 1,
+          "wordNgrams": 1,
+          "bucket": 0
+        },
+        "fasttext_tag": "v0.9.2",
+        "fasttext_commit": "5b5943c118b0ec5fb9cd8d20587de2b2d3966dfe",
+        "fasttext_binary_sha256": "e1e8372c14e82a3414206b1c7362544003001dc3a94338c4c719182d1670a157",
+        "input_sha256": {
+          "jsonl": {
+            "train_full": "027cddf24cdea2c360228a883cc085df3656d449ca689d3fbf1049b543c4382a",
+            "test": "fca2b0a6a3e990f803bada5d65732508c29a896fb15a53cdf660e3e6cc91e462"
+          },
+          "fasttext": {
+            "train_full": "336933819aea7e1b921878cd23301d32936faca85b7cfd6d620ff66607190fb2",
+            "test": "ed9687dc186d791857877c31cb7b6b036f1dfdfe7ee7e6544985d30cc2b6154e"
+          }
+        },
+        "run_id": "e03-final-seed42",
+        "commands": {
+          "supervised": [
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\build\\fasttext-oracle\\fasttext.exe",
+            "supervised",
+            "-input",
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\data\\processed\\train_full.fasttext.txt",
+            "-output",
+            "model",
+            "-dim",
+            "10",
+            "-epoch",
+            "5",
+            "-lr",
+            "0.1",
+            "-loss",
+            "softmax",
+            "-minCount",
+            "1",
+            "-minn",
+            "0",
+            "-maxn",
+            "0",
+            "-seed",
+            "42",
+            "-thread",
+            "1",
+            "-wordNgrams",
+            "1",
+            "-bucket",
+            "0"
+          ],
+          "predict": [
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\build\\fasttext-oracle\\fasttext.exe",
+            "predict",
+            "model.bin",
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\data\\processed\\test.fasttext.txt",
+            "1"
+          ]
+        },
+        "timings_and_memory": {
+          "supervised": {
+            "seconds": 13.897784000000684,
+            "peak_memory_bytes": 149004288
+          },
+          "predict": {
+            "seconds": 0.14997339999536052,
+            "peak_memory_bytes": 27234304
+          }
+        },
+        "peak_memory_method": "Windows peak working set queried while process is live",
+        "memory_poll_seconds": 0.05,
+        "artifact_sizes_bytes": {
+          "model.bin": 9367064,
+          "model.vec": 17959284
+        }
+      },
+      "config": {
+        "dim": 10,
+        "epoch": 5,
+        "lr": 0.1,
+        "loss": "softmax",
+        "minCount": 1,
+        "minn": 0,
+        "maxn": 0,
+        "seed": 42,
+        "thread": 1,
+        "wordNgrams": 1,
+        "bucket": 0
+      }
+    },
+    {
+      "experiment": "E03",
+      "seed": 43,
+      "run_id": "e03-final-seed43",
+      "split": "test",
+      "prediction": "outputs/predictions/test/e03-final-seed43.csv",
+      "sha256": "2e897be35125bd97f1c8ebf7ce7114394157c4ae980cad7a59fa432839310810",
+      "metadata": {
+        "experiment": "E03",
+        "fit_split": "train_full",
+        "score_split": "test",
+        "selected_on_validation": {
+          "parameter": "lr",
+          "value": 0.1,
+          "run_id": "e03-pilot",
+          "lock_path": "outputs/runs/day4/selection_lock.json"
+        },
+        "rows": {
+          "train_full": 120000,
+          "test": 7600
+        },
+        "options": {
+          "dim": 10,
+          "epoch": 5,
+          "lr": 0.1,
+          "loss": "softmax",
+          "minCount": 1,
+          "minn": 0,
+          "maxn": 0,
+          "seed": 43,
+          "thread": 1,
+          "wordNgrams": 1,
+          "bucket": 0
+        },
+        "fasttext_tag": "v0.9.2",
+        "fasttext_commit": "5b5943c118b0ec5fb9cd8d20587de2b2d3966dfe",
+        "fasttext_binary_sha256": "e1e8372c14e82a3414206b1c7362544003001dc3a94338c4c719182d1670a157",
+        "input_sha256": {
+          "jsonl": {
+            "train_full": "027cddf24cdea2c360228a883cc085df3656d449ca689d3fbf1049b543c4382a",
+            "test": "fca2b0a6a3e990f803bada5d65732508c29a896fb15a53cdf660e3e6cc91e462"
+          },
+          "fasttext": {
+            "train_full": "336933819aea7e1b921878cd23301d32936faca85b7cfd6d620ff66607190fb2",
+            "test": "ed9687dc186d791857877c31cb7b6b036f1dfdfe7ee7e6544985d30cc2b6154e"
+          }
+        },
+        "run_id": "e03-final-seed43",
+        "commands": {
+          "supervised": [
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\build\\fasttext-oracle\\fasttext.exe",
+            "supervised",
+            "-input",
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\data\\processed\\train_full.fasttext.txt",
+            "-output",
+            "model",
+            "-dim",
+            "10",
+            "-epoch",
+            "5",
+            "-lr",
+            "0.1",
+            "-loss",
+            "softmax",
+            "-minCount",
+            "1",
+            "-minn",
+            "0",
+            "-maxn",
+            "0",
+            "-seed",
+            "43",
+            "-thread",
+            "1",
+            "-wordNgrams",
+            "1",
+            "-bucket",
+            "0"
+          ],
+          "predict": [
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\build\\fasttext-oracle\\fasttext.exe",
+            "predict",
+            "model.bin",
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\data\\processed\\test.fasttext.txt",
+            "1"
+          ]
+        },
+        "timings_and_memory": {
+          "supervised": {
+            "seconds": 14.215683799993712,
+            "peak_memory_bytes": 149004288
+          },
+          "predict": {
+            "seconds": 0.15501139999832958,
+            "peak_memory_bytes": 27242496
+          }
+        },
+        "peak_memory_method": "Windows peak working set queried while process is live",
+        "memory_poll_seconds": 0.05,
+        "artifact_sizes_bytes": {
+          "model.bin": 9367064,
+          "model.vec": 18047576
+        }
+      },
+      "config": {
+        "dim": 10,
+        "epoch": 5,
+        "lr": 0.1,
+        "loss": "softmax",
+        "minCount": 1,
+        "minn": 0,
+        "maxn": 0,
+        "seed": 43,
+        "thread": 1,
+        "wordNgrams": 1,
+        "bucket": 0
+      }
+    },
+    {
+      "experiment": "E03",
+      "seed": 44,
+      "run_id": "e03-final-seed44",
+      "split": "test",
+      "prediction": "outputs/predictions/test/e03-final-seed44.csv",
+      "sha256": "2550e8f2f9bbc52c7214e7cfc079f014f9b307090248cef88df9a9e5ac8bb18b",
+      "metadata": {
+        "experiment": "E03",
+        "fit_split": "train_full",
+        "score_split": "test",
+        "selected_on_validation": {
+          "parameter": "lr",
+          "value": 0.1,
+          "run_id": "e03-pilot",
+          "lock_path": "outputs/runs/day4/selection_lock.json"
+        },
+        "rows": {
+          "train_full": 120000,
+          "test": 7600
+        },
+        "options": {
+          "dim": 10,
+          "epoch": 5,
+          "lr": 0.1,
+          "loss": "softmax",
+          "minCount": 1,
+          "minn": 0,
+          "maxn": 0,
+          "seed": 44,
+          "thread": 1,
+          "wordNgrams": 1,
+          "bucket": 0
+        },
+        "fasttext_tag": "v0.9.2",
+        "fasttext_commit": "5b5943c118b0ec5fb9cd8d20587de2b2d3966dfe",
+        "fasttext_binary_sha256": "e1e8372c14e82a3414206b1c7362544003001dc3a94338c4c719182d1670a157",
+        "input_sha256": {
+          "jsonl": {
+            "train_full": "027cddf24cdea2c360228a883cc085df3656d449ca689d3fbf1049b543c4382a",
+            "test": "fca2b0a6a3e990f803bada5d65732508c29a896fb15a53cdf660e3e6cc91e462"
+          },
+          "fasttext": {
+            "train_full": "336933819aea7e1b921878cd23301d32936faca85b7cfd6d620ff66607190fb2",
+            "test": "ed9687dc186d791857877c31cb7b6b036f1dfdfe7ee7e6544985d30cc2b6154e"
+          }
+        },
+        "run_id": "e03-final-seed44",
+        "commands": {
+          "supervised": [
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\build\\fasttext-oracle\\fasttext.exe",
+            "supervised",
+            "-input",
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\data\\processed\\train_full.fasttext.txt",
+            "-output",
+            "model",
+            "-dim",
+            "10",
+            "-epoch",
+            "5",
+            "-lr",
+            "0.1",
+            "-loss",
+            "softmax",
+            "-minCount",
+            "1",
+            "-minn",
+            "0",
+            "-maxn",
+            "0",
+            "-seed",
+            "44",
+            "-thread",
+            "1",
+            "-wordNgrams",
+            "1",
+            "-bucket",
+            "0"
+          ],
+          "predict": [
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\build\\fasttext-oracle\\fasttext.exe",
+            "predict",
+            "model.bin",
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\data\\processed\\test.fasttext.txt",
+            "1"
+          ]
+        },
+        "timings_and_memory": {
+          "supervised": {
+            "seconds": 14.684541299997363,
+            "peak_memory_bytes": 148979712
+          },
+          "predict": {
+            "seconds": 0.14215410000178963,
+            "peak_memory_bytes": 27222016
+          }
+        },
+        "peak_memory_method": "Windows peak working set queried while process is live",
+        "memory_poll_seconds": 0.05,
+        "artifact_sizes_bytes": {
+          "model.bin": 9367064,
+          "model.vec": 17949380
+        }
+      },
+      "config": {
+        "dim": 10,
+        "epoch": 5,
+        "lr": 0.1,
+        "loss": "softmax",
+        "minCount": 1,
+        "minn": 0,
+        "maxn": 0,
+        "seed": 44,
+        "thread": 1,
+        "wordNgrams": 1,
+        "bucket": 0
+      }
+    },
+    {
+      "experiment": "E04",
+      "seed": 42,
+      "run_id": "e04-final-seed42",
+      "split": "test",
+      "prediction": "outputs/predictions/test/e04-final-seed42.csv",
+      "sha256": "8a89584f34973a677e884106f0ba1f7be3d3c681129981d32c9226ebf95685e5",
+      "metadata": {
+        "experiment": "E04",
+        "fit_split": "train_full",
+        "score_split": "test",
+        "selected_on_validation": {
+          "parameter": "lr",
+          "value": 0.25,
+          "run_id": "e04-lr0p25",
+          "lock_path": "outputs/runs/day4/selection_lock.json"
+        },
+        "rows": {
+          "train_full": 120000,
+          "test": 7600
+        },
+        "options": {
+          "dim": 10,
+          "epoch": 5,
+          "lr": 0.25,
+          "loss": "softmax",
+          "minCount": 1,
+          "minn": 0,
+          "maxn": 0,
+          "seed": 42,
+          "thread": 1,
+          "wordNgrams": 2,
+          "bucket": 10000000
+        },
+        "fasttext_tag": "v0.9.2",
+        "fasttext_commit": "5b5943c118b0ec5fb9cd8d20587de2b2d3966dfe",
+        "fasttext_binary_sha256": "e1e8372c14e82a3414206b1c7362544003001dc3a94338c4c719182d1670a157",
+        "input_sha256": {
+          "jsonl": {
+            "train_full": "027cddf24cdea2c360228a883cc085df3656d449ca689d3fbf1049b543c4382a",
+            "test": "fca2b0a6a3e990f803bada5d65732508c29a896fb15a53cdf660e3e6cc91e462"
+          },
+          "fasttext": {
+            "train_full": "336933819aea7e1b921878cd23301d32936faca85b7cfd6d620ff66607190fb2",
+            "test": "ed9687dc186d791857877c31cb7b6b036f1dfdfe7ee7e6544985d30cc2b6154e"
+          }
+        },
+        "run_id": "e04-final-seed42",
+        "commands": {
+          "supervised": [
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\build\\fasttext-oracle\\fasttext.exe",
+            "supervised",
+            "-input",
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\data\\processed\\train_full.fasttext.txt",
+            "-output",
+            "model",
+            "-dim",
+            "10",
+            "-epoch",
+            "5",
+            "-lr",
+            "0.25",
+            "-loss",
+            "softmax",
+            "-minCount",
+            "1",
+            "-minn",
+            "0",
+            "-maxn",
+            "0",
+            "-seed",
+            "42",
+            "-thread",
+            "1",
+            "-wordNgrams",
+            "2",
+            "-bucket",
+            "10000000"
+          ],
+          "predict": [
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\build\\fasttext-oracle\\fasttext.exe",
+            "predict",
+            "model.bin",
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\data\\processed\\test.fasttext.txt",
+            "1"
+          ]
+        },
+        "timings_and_memory": {
+          "supervised": {
+            "seconds": 21.394046799992793,
+            "peak_memory_bytes": 546582528
+          },
+          "predict": {
+            "seconds": 0.3534483999974327,
+            "peak_memory_bytes": 427294720
+          }
+        },
+        "peak_memory_method": "Windows peak working set queried while process is live",
+        "memory_poll_seconds": 0.05,
+        "artifact_sizes_bytes": {
+          "model.bin": 409367064,
+          "model.vec": 16782579
+        }
+      },
+      "config": {
+        "dim": 10,
+        "epoch": 5,
+        "lr": 0.25,
+        "loss": "softmax",
+        "minCount": 1,
+        "minn": 0,
+        "maxn": 0,
+        "seed": 42,
+        "thread": 1,
+        "wordNgrams": 2,
+        "bucket": 10000000
+      }
+    },
+    {
+      "experiment": "E04",
+      "seed": 43,
+      "run_id": "e04-final-seed43",
+      "split": "test",
+      "prediction": "outputs/predictions/test/e04-final-seed43.csv",
+      "sha256": "886facc2b4637102154e592400ef825d7d7d5c2edf55d669ae0f264e06c0875b",
+      "metadata": {
+        "experiment": "E04",
+        "fit_split": "train_full",
+        "score_split": "test",
+        "selected_on_validation": {
+          "parameter": "lr",
+          "value": 0.25,
+          "run_id": "e04-lr0p25",
+          "lock_path": "outputs/runs/day4/selection_lock.json"
+        },
+        "rows": {
+          "train_full": 120000,
+          "test": 7600
+        },
+        "options": {
+          "dim": 10,
+          "epoch": 5,
+          "lr": 0.25,
+          "loss": "softmax",
+          "minCount": 1,
+          "minn": 0,
+          "maxn": 0,
+          "seed": 43,
+          "thread": 1,
+          "wordNgrams": 2,
+          "bucket": 10000000
+        },
+        "fasttext_tag": "v0.9.2",
+        "fasttext_commit": "5b5943c118b0ec5fb9cd8d20587de2b2d3966dfe",
+        "fasttext_binary_sha256": "e1e8372c14e82a3414206b1c7362544003001dc3a94338c4c719182d1670a157",
+        "input_sha256": {
+          "jsonl": {
+            "train_full": "027cddf24cdea2c360228a883cc085df3656d449ca689d3fbf1049b543c4382a",
+            "test": "fca2b0a6a3e990f803bada5d65732508c29a896fb15a53cdf660e3e6cc91e462"
+          },
+          "fasttext": {
+            "train_full": "336933819aea7e1b921878cd23301d32936faca85b7cfd6d620ff66607190fb2",
+            "test": "ed9687dc186d791857877c31cb7b6b036f1dfdfe7ee7e6544985d30cc2b6154e"
+          }
+        },
+        "run_id": "e04-final-seed43",
+        "commands": {
+          "supervised": [
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\build\\fasttext-oracle\\fasttext.exe",
+            "supervised",
+            "-input",
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\data\\processed\\train_full.fasttext.txt",
+            "-output",
+            "model",
+            "-dim",
+            "10",
+            "-epoch",
+            "5",
+            "-lr",
+            "0.25",
+            "-loss",
+            "softmax",
+            "-minCount",
+            "1",
+            "-minn",
+            "0",
+            "-maxn",
+            "0",
+            "-seed",
+            "43",
+            "-thread",
+            "1",
+            "-wordNgrams",
+            "2",
+            "-bucket",
+            "10000000"
+          ],
+          "predict": [
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\build\\fasttext-oracle\\fasttext.exe",
+            "predict",
+            "model.bin",
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\data\\processed\\test.fasttext.txt",
+            "1"
+          ]
+        },
+        "timings_and_memory": {
+          "supervised": {
+            "seconds": 12.953614099998958,
+            "peak_memory_bytes": 546553856
+          },
+          "predict": {
+            "seconds": 0.4091604000132065,
+            "peak_memory_bytes": 427794432
+          }
+        },
+        "peak_memory_method": "Windows peak working set queried while process is live",
+        "memory_poll_seconds": 0.05,
+        "artifact_sizes_bytes": {
+          "model.bin": 409367064,
+          "model.vec": 16779826
+        }
+      },
+      "config": {
+        "dim": 10,
+        "epoch": 5,
+        "lr": 0.25,
+        "loss": "softmax",
+        "minCount": 1,
+        "minn": 0,
+        "maxn": 0,
+        "seed": 43,
+        "thread": 1,
+        "wordNgrams": 2,
+        "bucket": 10000000
+      }
+    },
+    {
+      "experiment": "E04",
+      "seed": 44,
+      "run_id": "e04-final-seed44",
+      "split": "test",
+      "prediction": "outputs/predictions/test/e04-final-seed44.csv",
+      "sha256": "910858866343753208c2a0b22ea74bb152da7b858d665b5511278eb3c8d1cf3b",
+      "metadata": {
+        "experiment": "E04",
+        "fit_split": "train_full",
+        "score_split": "test",
+        "selected_on_validation": {
+          "parameter": "lr",
+          "value": 0.25,
+          "run_id": "e04-lr0p25",
+          "lock_path": "outputs/runs/day4/selection_lock.json"
+        },
+        "rows": {
+          "train_full": 120000,
+          "test": 7600
+        },
+        "options": {
+          "dim": 10,
+          "epoch": 5,
+          "lr": 0.25,
+          "loss": "softmax",
+          "minCount": 1,
+          "minn": 0,
+          "maxn": 0,
+          "seed": 44,
+          "thread": 1,
+          "wordNgrams": 2,
+          "bucket": 10000000
+        },
+        "fasttext_tag": "v0.9.2",
+        "fasttext_commit": "5b5943c118b0ec5fb9cd8d20587de2b2d3966dfe",
+        "fasttext_binary_sha256": "e1e8372c14e82a3414206b1c7362544003001dc3a94338c4c719182d1670a157",
+        "input_sha256": {
+          "jsonl": {
+            "train_full": "027cddf24cdea2c360228a883cc085df3656d449ca689d3fbf1049b543c4382a",
+            "test": "fca2b0a6a3e990f803bada5d65732508c29a896fb15a53cdf660e3e6cc91e462"
+          },
+          "fasttext": {
+            "train_full": "336933819aea7e1b921878cd23301d32936faca85b7cfd6d620ff66607190fb2",
+            "test": "ed9687dc186d791857877c31cb7b6b036f1dfdfe7ee7e6544985d30cc2b6154e"
+          }
+        },
+        "run_id": "e04-final-seed44",
+        "commands": {
+          "supervised": [
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\build\\fasttext-oracle\\fasttext.exe",
+            "supervised",
+            "-input",
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\data\\processed\\train_full.fasttext.txt",
+            "-output",
+            "model",
+            "-dim",
+            "10",
+            "-epoch",
+            "5",
+            "-lr",
+            "0.25",
+            "-loss",
+            "softmax",
+            "-minCount",
+            "1",
+            "-minn",
+            "0",
+            "-maxn",
+            "0",
+            "-seed",
+            "44",
+            "-thread",
+            "1",
+            "-wordNgrams",
+            "2",
+            "-bucket",
+            "10000000"
+          ],
+          "predict": [
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\build\\fasttext-oracle\\fasttext.exe",
+            "predict",
+            "model.bin",
+            "D:\\Code_lab\\ML\\Project\\ML_Project\\data\\processed\\test.fasttext.txt",
+            "1"
+          ]
+        },
+        "timings_and_memory": {
+          "supervised": {
+            "seconds": 8.077382799994666,
+            "peak_memory_bytes": 546512896
+          },
+          "predict": {
+            "seconds": 0.4147847999993246,
+            "peak_memory_bytes": 427274240
+          }
+        },
+        "peak_memory_method": "Windows peak working set queried while process is live",
+        "memory_poll_seconds": 0.05,
+        "artifact_sizes_bytes": {
+          "model.bin": 409367064,
+          "model.vec": 16772767
+        }
+      },
+      "config": {
+        "dim": 10,
+        "epoch": 5,
+        "lr": 0.25,
+        "loss": "softmax",
+        "minCount": 1,
+        "minn": 0,
+        "maxn": 0,
+        "seed": 44,
+        "thread": 1,
+        "wordNgrams": 2,
+        "bucket": 10000000
+      }
+    },
+    {
+      "experiment": "E06",
+      "seed": 42,
+      "run_id": "E06_seed42_44f336c2_a1_20261205T212459",
+      "split": "test",
+      "prediction": "outputs/predictions/test/E06_seed42_44f336c2_a1_20261205T212459.csv",
+      "sha256": "0d97bcffaccbf9f9f49c65bd0e381188dcfcf027881cc53c9eed6774c769d748",
+      "metadata": {
+        "run_id": "E06_seed42_44f336c2_a1_20261205T212459",
+        "experiment_id": "E06",
+        "stage": "final",
+        "seed": 42,
+        "threads": 1,
+        "config_hash": "c23e260a3f13d771a20ee55ad8f1dafc7202ecf5a07bd59648e672b46b47e3a1",
+        "data_manifest": "data/processed/data_manifest.json",
+        "data_manifest_sha256": "688fb853df881a9c820bf7e05af7df2c8ad49cc9ec3c2437cc1937fa64c7f12d",
+        "label_map_sha256": "21a44d5830e3c8fad963ee7ce040e75ebdd494f14345daf33aece2fa534bc8b8",
+        "feature_version": "fasttext_v0.9.2_fnv1a_int8",
+        "train_file": "data/processed/train_full.jsonl",
+        "train_file_sha256": "027cddf24cdea2c360228a883cc085df3656d449ca689d3fbf1049b543c4382a",
+        "eval_file": "data/processed/test.jsonl",
+        "eval_file_sha256": "fca2b0a6a3e990f803bada5d65732508c29a896fb15a53cdf660e3e6cc91e462",
+        "selection_lock_sha256": "417c42f69ca70fc5729261a7919e39cc9e14a981d0259d44d84b10a6e17f7653",
+        "train_source_fingerprint": "cfd49a1d75dde7fb3e71ad13d81e46f7a8ea5154a961c83f433e5309173725b9",
+        "eval_source_fingerprint": "82c3f9ea4622ff9a2fb0954baae43a0abb22dfb993bc66d9428e3f0518849035",
+        "dependency_lock_sha256": "a2a25f82b75b9b94971b0c3bbf812500792f7352807b28f1cf280af5657ba0ea",
+        "code_commit": "c20f01a447a1c31c46ff127de919d4ca40510f46",
+        "dirty_state": true,
+        "python_version": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+        "dependencies": {
+          "torch": "2.14.1+cpu",
+          "numpy": "2.2.6",
+          "scikit-learn": "1.7.2"
+        },
+        "vocab_checksum": "2cb2a073d19178de9f6dd3d2524e1c62d5097b78967997a098d79a7161dfa9c5",
+        "nwords": 158734,
+        "num_features": 158734,
+        "token_count_mode": "raw_tokens_including_eos",
+        "processed_tokens": 23308470,
+        "total_tokens_budget": 23308470,
+        "updates": 600000,
+        "initial_lr": 0.1,
+        "final_lr": 1.5874057799347698e-07,
+        "feature_extraction_sec": 3.077599599999999,
+        "train_sec": 151.739476959,
+        "completed_at": "2026-12-05T21:27:40.676097+07:00",
+        "save_sec": 0.19516798200001517,
+        "checkpoint_size_bytes": 10033405,
+        "inference_sec": 0.49540263000000095
+      },
+      "config": {
+        "schema_version": "1.0",
+        "stage": "final",
+        "experiment_id": "E06",
+        "data_manifest": "data/processed/data_manifest.json",
+        "train_split": "train_full",
+        "eval_split": "test",
+        "word_ngrams": 1,
+        "bucket": 0,
+        "dim": 10,
+        "epochs": 5,
+        "lr": 0.1,
+        "batch_size": 1,
+        "seed": 42,
+        "threads": 1,
+        "optimizer": "SGD",
+        "weight_decay": 0.0,
+        "momentum": 0.0,
+        "min_count": 1,
+        "character_subwords": false,
+        "shuffle": false,
+        "lr_schedule": "linear_tokens",
+        "max_updates": null,
+        "num_classes": 4
+      }
+    },
+    {
+      "experiment": "E06",
+      "seed": 43,
+      "run_id": "E06_seed43_7c43c160_a1_20261205T212743",
+      "split": "test",
+      "prediction": "outputs/predictions/test/E06_seed43_7c43c160_a1_20261205T212743.csv",
+      "sha256": "f4248b0f55d9ff4e2fa0a8547c79325307a7550ca9847e462ac338669148cefe",
+      "metadata": {
+        "run_id": "E06_seed43_7c43c160_a1_20261205T212743",
+        "experiment_id": "E06",
+        "stage": "final",
+        "seed": 43,
+        "threads": 1,
+        "config_hash": "d31c60da4e1be15bd0004b415037322b191b6caeba95c36d9b099da086b9f01a",
+        "data_manifest": "data/processed/data_manifest.json",
+        "data_manifest_sha256": "688fb853df881a9c820bf7e05af7df2c8ad49cc9ec3c2437cc1937fa64c7f12d",
+        "label_map_sha256": "21a44d5830e3c8fad963ee7ce040e75ebdd494f14345daf33aece2fa534bc8b8",
+        "feature_version": "fasttext_v0.9.2_fnv1a_int8",
+        "train_file": "data/processed/train_full.jsonl",
+        "train_file_sha256": "027cddf24cdea2c360228a883cc085df3656d449ca689d3fbf1049b543c4382a",
+        "eval_file": "data/processed/test.jsonl",
+        "eval_file_sha256": "fca2b0a6a3e990f803bada5d65732508c29a896fb15a53cdf660e3e6cc91e462",
+        "selection_lock_sha256": "417c42f69ca70fc5729261a7919e39cc9e14a981d0259d44d84b10a6e17f7653",
+        "train_source_fingerprint": "cfd49a1d75dde7fb3e71ad13d81e46f7a8ea5154a961c83f433e5309173725b9",
+        "eval_source_fingerprint": "82c3f9ea4622ff9a2fb0954baae43a0abb22dfb993bc66d9428e3f0518849035",
+        "dependency_lock_sha256": "a2a25f82b75b9b94971b0c3bbf812500792f7352807b28f1cf280af5657ba0ea",
+        "code_commit": "c20f01a447a1c31c46ff127de919d4ca40510f46",
+        "dirty_state": true,
+        "python_version": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+        "dependencies": {
+          "torch": "2.14.1+cpu",
+          "numpy": "2.2.6",
+          "scikit-learn": "1.7.2"
+        },
+        "vocab_checksum": "2cb2a073d19178de9f6dd3d2524e1c62d5097b78967997a098d79a7161dfa9c5",
+        "nwords": 158734,
+        "num_features": 158734,
+        "token_count_mode": "raw_tokens_including_eos",
+        "processed_tokens": 23308470,
+        "total_tokens_budget": 23308470,
+        "updates": 600000,
+        "initial_lr": 0.1,
+        "final_lr": 1.5874057799347698e-07,
+        "feature_extraction_sec": 3.3622384960000034,
+        "train_sec": 148.85343508900002,
+        "completed_at": "2026-12-05T21:30:21.319793+07:00",
+        "save_sec": 0.1867544730000077,
+        "checkpoint_size_bytes": 10033405,
+        "inference_sec": 0.4611526490000415
+      },
+      "config": {
+        "schema_version": "1.0",
+        "stage": "final",
+        "experiment_id": "E06",
+        "data_manifest": "data/processed/data_manifest.json",
+        "train_split": "train_full",
+        "eval_split": "test",
+        "word_ngrams": 1,
+        "bucket": 0,
+        "dim": 10,
+        "epochs": 5,
+        "lr": 0.1,
+        "batch_size": 1,
+        "seed": 43,
+        "threads": 1,
+        "optimizer": "SGD",
+        "weight_decay": 0.0,
+        "momentum": 0.0,
+        "min_count": 1,
+        "character_subwords": false,
+        "shuffle": false,
+        "lr_schedule": "linear_tokens",
+        "max_updates": null,
+        "num_classes": 4
+      }
+    },
+    {
+      "experiment": "E06",
+      "seed": 44,
+      "run_id": "E06_seed44_149d7be4_a1_20261205T213023",
+      "split": "test",
+      "prediction": "outputs/predictions/test/E06_seed44_149d7be4_a1_20261205T213023.csv",
+      "sha256": "c378e79965692d62fed1f18b7e84be616dad90a59385a6bc0d89e6ec32c59aa1",
+      "metadata": {
+        "run_id": "E06_seed44_149d7be4_a1_20261205T213023",
+        "experiment_id": "E06",
+        "stage": "final",
+        "seed": 44,
+        "threads": 1,
+        "config_hash": "3583ba1550cdb63aa5f1b32728c90b5e8d0ff510baa99950fa632c6e7a1f1dec",
+        "data_manifest": "data/processed/data_manifest.json",
+        "data_manifest_sha256": "688fb853df881a9c820bf7e05af7df2c8ad49cc9ec3c2437cc1937fa64c7f12d",
+        "label_map_sha256": "21a44d5830e3c8fad963ee7ce040e75ebdd494f14345daf33aece2fa534bc8b8",
+        "feature_version": "fasttext_v0.9.2_fnv1a_int8",
+        "train_file": "data/processed/train_full.jsonl",
+        "train_file_sha256": "027cddf24cdea2c360228a883cc085df3656d449ca689d3fbf1049b543c4382a",
+        "eval_file": "data/processed/test.jsonl",
+        "eval_file_sha256": "fca2b0a6a3e990f803bada5d65732508c29a896fb15a53cdf660e3e6cc91e462",
+        "selection_lock_sha256": "417c42f69ca70fc5729261a7919e39cc9e14a981d0259d44d84b10a6e17f7653",
+        "train_source_fingerprint": "cfd49a1d75dde7fb3e71ad13d81e46f7a8ea5154a961c83f433e5309173725b9",
+        "eval_source_fingerprint": "82c3f9ea4622ff9a2fb0954baae43a0abb22dfb993bc66d9428e3f0518849035",
+        "dependency_lock_sha256": "a2a25f82b75b9b94971b0c3bbf812500792f7352807b28f1cf280af5657ba0ea",
+        "code_commit": "c20f01a447a1c31c46ff127de919d4ca40510f46",
+        "dirty_state": true,
+        "python_version": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+        "dependencies": {
+          "torch": "2.14.1+cpu",
+          "numpy": "2.2.6",
+          "scikit-learn": "1.7.2"
+        },
+        "vocab_checksum": "2cb2a073d19178de9f6dd3d2524e1c62d5097b78967997a098d79a7161dfa9c5",
+        "nwords": 158734,
+        "num_features": 158734,
+        "token_count_mode": "raw_tokens_including_eos",
+        "processed_tokens": 23308470,
+        "total_tokens_budget": 23308470,
+        "updates": 600000,
+        "initial_lr": 0.1,
+        "final_lr": 1.5874057799347698e-07,
+        "feature_extraction_sec": 3.1282048619999614,
+        "train_sec": 147.12316215500005,
+        "completed_at": "2026-12-05T21:32:59.793263+07:00",
+        "save_sec": 0.20735301599995637,
+        "checkpoint_size_bytes": 10033405,
+        "inference_sec": 0.45198047700000643
+      },
+      "config": {
+        "schema_version": "1.0",
+        "stage": "final",
+        "experiment_id": "E06",
+        "data_manifest": "data/processed/data_manifest.json",
+        "train_split": "train_full",
+        "eval_split": "test",
+        "word_ngrams": 1,
+        "bucket": 0,
+        "dim": 10,
+        "epochs": 5,
+        "lr": 0.1,
+        "batch_size": 1,
+        "seed": 44,
+        "threads": 1,
+        "optimizer": "SGD",
+        "weight_decay": 0.0,
+        "momentum": 0.0,
+        "min_count": 1,
+        "character_subwords": false,
+        "shuffle": false,
+        "lr_schedule": "linear_tokens",
+        "max_updates": null,
+        "num_classes": 4
+      }
+    },
+    {
+      "experiment": "E07",
+      "seed": 42,
+      "run_id": "E07_seed42_b4d16dfe_a1_20261205T213302",
+      "split": "test",
+      "prediction": "outputs/predictions/test/E07_seed42_b4d16dfe_a1_20261205T213302.csv",
+      "sha256": "059688fb6442fedd34cc8b80b83e150652095bfaab2fc441bb20c426d589c373",
+      "metadata": {
+        "run_id": "E07_seed42_b4d16dfe_a1_20261205T213302",
+        "experiment_id": "E07",
+        "stage": "final",
+        "seed": 42,
+        "threads": 1,
+        "config_hash": "c37887a11d8918892586c5eb032ed1a6c9f7254ed51b115f3cd46c80ba61ef6c",
+        "data_manifest": "data/processed/data_manifest.json",
+        "data_manifest_sha256": "688fb853df881a9c820bf7e05af7df2c8ad49cc9ec3c2437cc1937fa64c7f12d",
+        "label_map_sha256": "21a44d5830e3c8fad963ee7ce040e75ebdd494f14345daf33aece2fa534bc8b8",
+        "feature_version": "fasttext_v0.9.2_fnv1a_int8",
+        "train_file": "data/processed/train_full.jsonl",
+        "train_file_sha256": "027cddf24cdea2c360228a883cc085df3656d449ca689d3fbf1049b543c4382a",
+        "eval_file": "data/processed/test.jsonl",
+        "eval_file_sha256": "fca2b0a6a3e990f803bada5d65732508c29a896fb15a53cdf660e3e6cc91e462",
+        "selection_lock_sha256": "417c42f69ca70fc5729261a7919e39cc9e14a981d0259d44d84b10a6e17f7653",
+        "train_source_fingerprint": "cfd49a1d75dde7fb3e71ad13d81e46f7a8ea5154a961c83f433e5309173725b9",
+        "eval_source_fingerprint": "82c3f9ea4622ff9a2fb0954baae43a0abb22dfb993bc66d9428e3f0518849035",
+        "dependency_lock_sha256": "a2a25f82b75b9b94971b0c3bbf812500792f7352807b28f1cf280af5657ba0ea",
+        "code_commit": "c20f01a447a1c31c46ff127de919d4ca40510f46",
+        "dirty_state": true,
+        "python_version": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+        "dependencies": {
+          "torch": "2.14.1+cpu",
+          "numpy": "2.2.6",
+          "scikit-learn": "1.7.2"
+        },
+        "vocab_checksum": "2cb2a073d19178de9f6dd3d2524e1c62d5097b78967997a098d79a7161dfa9c5",
+        "nwords": 158734,
+        "num_features": 10158734,
+        "token_count_mode": "raw_tokens_including_eos",
+        "processed_tokens": 23308470,
+        "total_tokens_budget": 23308470,
+        "updates": 600000,
+        "initial_lr": 0.25,
+        "final_lr": 3.968514449836924e-07,
+        "feature_extraction_sec": 9.263831523999954,
+        "train_sec": 151.60051861099998,
+        "completed_at": "2026-12-05T21:35:49.897492+07:00",
+        "save_sec": 2.579480311999987,
+        "checkpoint_size_bytes": 410033405,
+        "inference_sec": 0.8696410619999142
+      },
+      "config": {
+        "schema_version": "1.0",
+        "stage": "final",
+        "experiment_id": "E07",
+        "data_manifest": "data/processed/data_manifest.json",
+        "train_split": "train_full",
+        "eval_split": "test",
+        "word_ngrams": 2,
+        "bucket": 10000000,
+        "dim": 10,
+        "epochs": 5,
+        "lr": 0.25,
+        "batch_size": 1,
+        "seed": 42,
+        "threads": 1,
+        "optimizer": "SGD",
+        "weight_decay": 0.0,
+        "momentum": 0.0,
+        "min_count": 1,
+        "character_subwords": false,
+        "shuffle": false,
+        "lr_schedule": "linear_tokens",
+        "max_updates": null,
+        "num_classes": 4
+      }
+    },
+    {
+      "experiment": "E07",
+      "seed": 43,
+      "run_id": "E07_seed43_f746466b_a1_20261205T213558",
+      "split": "test",
+      "prediction": "outputs/predictions/test/E07_seed43_f746466b_a1_20261205T213558.csv",
+      "sha256": "91fc0370241734285266576de9cc837a60fae00a9577c5bb8c3fe4acc6899c46",
+      "metadata": {
+        "run_id": "E07_seed43_f746466b_a1_20261205T213558",
+        "experiment_id": "E07",
+        "stage": "final",
+        "seed": 43,
+        "threads": 1,
+        "config_hash": "cacd0d5509382759ab81f7d0f0291dc36c4298075d5b8a8974a2873baf6f669c",
+        "data_manifest": "data/processed/data_manifest.json",
+        "data_manifest_sha256": "688fb853df881a9c820bf7e05af7df2c8ad49cc9ec3c2437cc1937fa64c7f12d",
+        "label_map_sha256": "21a44d5830e3c8fad963ee7ce040e75ebdd494f14345daf33aece2fa534bc8b8",
+        "feature_version": "fasttext_v0.9.2_fnv1a_int8",
+        "train_file": "data/processed/train_full.jsonl",
+        "train_file_sha256": "027cddf24cdea2c360228a883cc085df3656d449ca689d3fbf1049b543c4382a",
+        "eval_file": "data/processed/test.jsonl",
+        "eval_file_sha256": "fca2b0a6a3e990f803bada5d65732508c29a896fb15a53cdf660e3e6cc91e462",
+        "selection_lock_sha256": "417c42f69ca70fc5729261a7919e39cc9e14a981d0259d44d84b10a6e17f7653",
+        "train_source_fingerprint": "cfd49a1d75dde7fb3e71ad13d81e46f7a8ea5154a961c83f433e5309173725b9",
+        "eval_source_fingerprint": "82c3f9ea4622ff9a2fb0954baae43a0abb22dfb993bc66d9428e3f0518849035",
+        "dependency_lock_sha256": "a2a25f82b75b9b94971b0c3bbf812500792f7352807b28f1cf280af5657ba0ea",
+        "code_commit": "c20f01a447a1c31c46ff127de919d4ca40510f46",
+        "dirty_state": true,
+        "python_version": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+        "dependencies": {
+          "torch": "2.14.1+cpu",
+          "numpy": "2.2.6",
+          "scikit-learn": "1.7.2"
+        },
+        "vocab_checksum": "2cb2a073d19178de9f6dd3d2524e1c62d5097b78967997a098d79a7161dfa9c5",
+        "nwords": 158734,
+        "num_features": 10158734,
+        "token_count_mode": "raw_tokens_including_eos",
+        "processed_tokens": 23308470,
+        "total_tokens_budget": 23308470,
+        "updates": 600000,
+        "initial_lr": 0.25,
+        "final_lr": 3.968514449836924e-07,
+        "feature_extraction_sec": 9.402952708000043,
+        "train_sec": 155.63983133099998,
+        "completed_at": "2026-12-05T21:38:50.578163+07:00",
+        "save_sec": 2.755680792000021,
+        "checkpoint_size_bytes": 410033405,
+        "inference_sec": 0.9845153140000775
+      },
+      "config": {
+        "schema_version": "1.0",
+        "stage": "final",
+        "experiment_id": "E07",
+        "data_manifest": "data/processed/data_manifest.json",
+        "train_split": "train_full",
+        "eval_split": "test",
+        "word_ngrams": 2,
+        "bucket": 10000000,
+        "dim": 10,
+        "epochs": 5,
+        "lr": 0.25,
+        "batch_size": 1,
+        "seed": 43,
+        "threads": 1,
+        "optimizer": "SGD",
+        "weight_decay": 0.0,
+        "momentum": 0.0,
+        "min_count": 1,
+        "character_subwords": false,
+        "shuffle": false,
+        "lr_schedule": "linear_tokens",
+        "max_updates": null,
+        "num_classes": 4
+      }
+    },
+    {
+      "experiment": "E07",
+      "seed": 44,
+      "run_id": "E07_seed44_e632a0dc_a1_20261205T213859",
+      "split": "test",
+      "prediction": "outputs/predictions/test/E07_seed44_e632a0dc_a1_20261205T213859.csv",
+      "sha256": "a7c4dd569bf8769ca66bceb8aaf66d22fb75a713f8fc4c34a9de271d94dbd176",
+      "metadata": {
+        "run_id": "E07_seed44_e632a0dc_a1_20261205T213859",
+        "experiment_id": "E07",
+        "stage": "final",
+        "seed": 44,
+        "threads": 1,
+        "config_hash": "499945e5dd12dfc62bd31c872153665d777ea7000506a0eadfa82b8612b93d57",
+        "data_manifest": "data/processed/data_manifest.json",
+        "data_manifest_sha256": "688fb853df881a9c820bf7e05af7df2c8ad49cc9ec3c2437cc1937fa64c7f12d",
+        "label_map_sha256": "21a44d5830e3c8fad963ee7ce040e75ebdd494f14345daf33aece2fa534bc8b8",
+        "feature_version": "fasttext_v0.9.2_fnv1a_int8",
+        "train_file": "data/processed/train_full.jsonl",
+        "train_file_sha256": "027cddf24cdea2c360228a883cc085df3656d449ca689d3fbf1049b543c4382a",
+        "eval_file": "data/processed/test.jsonl",
+        "eval_file_sha256": "fca2b0a6a3e990f803bada5d65732508c29a896fb15a53cdf660e3e6cc91e462",
+        "selection_lock_sha256": "417c42f69ca70fc5729261a7919e39cc9e14a981d0259d44d84b10a6e17f7653",
+        "train_source_fingerprint": "cfd49a1d75dde7fb3e71ad13d81e46f7a8ea5154a961c83f433e5309173725b9",
+        "eval_source_fingerprint": "82c3f9ea4622ff9a2fb0954baae43a0abb22dfb993bc66d9428e3f0518849035",
+        "dependency_lock_sha256": "a2a25f82b75b9b94971b0c3bbf812500792f7352807b28f1cf280af5657ba0ea",
+        "code_commit": "c20f01a447a1c31c46ff127de919d4ca40510f46",
+        "dirty_state": true,
+        "python_version": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+        "dependencies": {
+          "torch": "2.14.1+cpu",
+          "numpy": "2.2.6",
+          "scikit-learn": "1.7.2"
+        },
+        "vocab_checksum": "2cb2a073d19178de9f6dd3d2524e1c62d5097b78967997a098d79a7161dfa9c5",
+        "nwords": 158734,
+        "num_features": 10158734,
+        "token_count_mode": "raw_tokens_including_eos",
+        "processed_tokens": 23308470,
+        "total_tokens_budget": 23308470,
+        "updates": 600000,
+        "initial_lr": 0.25,
+        "final_lr": 3.968514449836924e-07,
+        "feature_extraction_sec": 9.437568953999971,
+        "train_sec": 168.64217681200012,
+        "completed_at": "2026-12-05T21:42:05.032048+07:00",
+        "save_sec": 2.641641431999915,
+        "checkpoint_size_bytes": 410033405,
+        "inference_sec": 1.0149180230000638
+      },
+      "config": {
+        "schema_version": "1.0",
+        "stage": "final",
+        "experiment_id": "E07",
+        "data_manifest": "data/processed/data_manifest.json",
+        "train_split": "train_full",
+        "eval_split": "test",
+        "word_ngrams": 2,
+        "bucket": 10000000,
+        "dim": 10,
+        "epochs": 5,
+        "lr": 0.25,
+        "batch_size": 1,
+        "seed": 44,
+        "threads": 1,
+        "optimizer": "SGD",
+        "weight_decay": 0.0,
+        "momentum": 0.0,
+        "min_count": 1,
+        "character_subwords": false,
+        "shuffle": false,
+        "lr_schedule": "linear_tokens",
+        "max_updates": null,
+        "num_classes": 4
+      }
+    },
+    {
+      "experiment": "E09",
+      "seed": 42,
+      "run_id": "e09-bucket100000",
+      "split": "validation",
+      "bucket": 100000,
+      "prediction": "outputs/predictions/validation/e09/100000.csv",
+      "sha256": "e783afbaabbb7f7d7727adb0e7332d8adc020159a638f8854a832c31fbd0efcb",
+      "metadata": {
+        "experiment": "E09",
+        "parameter": "bucket",
+        "value": 100000,
+        "source": "day6_sweep",
+        "run_id": "e09-bucket100000",
+        "n_samples": 12000,
+        "correct": 10994,
+        "accuracy": 0.9161666666666667,
+        "macro_f1": 0.9160409402172537,
+        "eligible": true,
+        "convergence_warnings": [],
+        "configuration": {
+          "options": {
+            "dim": 10,
+            "epoch": 5,
+            "lr": 0.25,
+            "loss": "softmax",
+            "minCount": 1,
+            "minn": 0,
+            "maxn": 0,
+            "seed": 42,
+            "thread": 1,
+            "wordNgrams": 2,
+            "bucket": 100000
+          }
+        },
+        "timings": {
+          "supervised": {
+            "seconds": 13.139736599987373,
+            "peak_memory_bytes": 149594112
+          },
+          "predict": {
+            "seconds": 0.3320235999999568,
+            "peak_memory_bytes": 30105600
+          }
+        },
+        "artifact_sizes_bytes": {
+          "model.bin": 12851472,
+          "model.vec": 16932879
+        },
+        "occupied_buckets": 100000,
+        "collision_fraction": 0.9248354836648714,
+        "accuracy_delta_pp": -0.48333333333333334,
+        "bucket_embedding_bytes": 4000000
+      }
+    },
+    {
+      "experiment": "E09",
+      "seed": 42,
+      "run_id": "e09-bucket1000000",
+      "split": "validation",
+      "bucket": 1000000,
+      "prediction": "outputs/predictions/validation/e09/1000000.csv",
+      "sha256": "d116efee9bd0a8c0b44dab35dc2e25e679b41533402fd4af455ac0036b89449c",
+      "metadata": {
+        "experiment": "E09",
+        "parameter": "bucket",
+        "value": 1000000,
+        "source": "day6_sweep",
+        "run_id": "e09-bucket1000000",
+        "n_samples": 12000,
+        "correct": 11037,
+        "accuracy": 0.91975,
+        "macro_f1": 0.9196151063359764,
+        "eligible": true,
+        "convergence_warnings": [],
+        "configuration": {
+          "options": {
+            "dim": 10,
+            "epoch": 5,
+            "lr": 0.25,
+            "loss": "softmax",
+            "minCount": 1,
+            "minn": 0,
+            "maxn": 0,
+            "seed": 42,
+            "thread": 1,
+            "wordNgrams": 2,
+            "bucket": 1000000
+          }
+        },
+        "timings": {
+          "supervised": {
+            "seconds": 15.281919299974106,
+            "peak_memory_bytes": 185413632
+          },
+          "predict": {
+            "seconds": 0.4074385999701917,
+            "peak_memory_bytes": 66093056
+          }
+        },
+        "artifact_sizes_bytes": {
+          "model.bin": 48851472,
+          "model.vec": 16195841
+        },
+        "occupied_buckets": 735834,
+        "collision_fraction": 0.44691393287057046,
+        "accuracy_delta_pp": -0.125,
+        "bucket_embedding_bytes": 40000000
+      }
+    },
+    {
+      "experiment": "E09",
+      "seed": 42,
+      "run_id": "e09-bucket5000000",
+      "split": "validation",
+      "bucket": 5000000,
+      "prediction": "outputs/predictions/validation/e09/5000000.csv",
+      "sha256": "04aba7350af99c6a380f91982e80f14ab93bd1ca63f3846672b3c04fc5785e62",
+      "metadata": {
+        "experiment": "E09",
+        "parameter": "bucket",
+        "value": 5000000,
+        "source": "day6_sweep",
+        "run_id": "e09-bucket5000000",
+        "n_samples": 12000,
+        "correct": 11047,
+        "accuracy": 0.9205833333333333,
+        "macro_f1": 0.9204332450601114,
+        "eligible": true,
+        "convergence_warnings": [],
+        "configuration": {
+          "options": {
+            "dim": 10,
+            "epoch": 5,
+            "lr": 0.25,
+            "loss": "softmax",
+            "minCount": 1,
+            "minn": 0,
+            "maxn": 0,
+            "seed": 42,
+            "thread": 1,
+            "wordNgrams": 2,
+            "bucket": 5000000
+          }
+        },
+        "timings": {
+          "supervised": {
+            "seconds": 13.738319399999455,
+            "peak_memory_bytes": 345403392
+          },
+          "predict": {
+            "seconds": 0.5341571999597363,
+            "peak_memory_bytes": 226136064
+          }
+        },
+        "artifact_sizes_bytes": {
+          "model.bin": 208851472,
+          "model.vec": 15862259
+        },
+        "occupied_buckets": 1168357,
+        "collision_fraction": 0.12181011188238257,
+        "accuracy_delta_pp": -0.041666666666666664,
+        "bucket_embedding_bytes": 200000000
+      }
+    },
+    {
+      "experiment": "E09",
+      "seed": 42,
+      "run_id": "e04-lr0p25",
+      "split": "validation",
+      "bucket": 10000000,
+      "prediction": "outputs/predictions/validation/e09/10000000.csv",
+      "sha256": "a9d43de2026ceb44304ed6f8465bf5b15e247d0e895985710491d4aea83ce084",
+      "metadata": {
+        "experiment": "E04",
+        "parameter": "bucket",
+        "value": 10000000,
+        "source": "day4_locked_e04",
+        "run_id": "e04-lr0p25",
+        "n_samples": 12000,
+        "correct": 11052,
+        "accuracy": 0.921,
+        "macro_f1": 0.9208620805954546,
+        "eligible": true,
+        "convergence_warnings": [],
+        "configuration": {
+          "options": {
+            "dim": 10,
+            "epoch": 5,
+            "lr": 0.25,
+            "loss": "softmax",
+            "minCount": 1,
+            "minn": 0,
+            "maxn": 0,
+            "seed": 42,
+            "thread": 1,
+            "wordNgrams": 2,
+            "bucket": 10000000
+          }
+        },
+        "timings": {
+          "supervised": {
+            "seconds": 5.611661900002218,
+            "peak_memory_bytes": 545415168
+          },
+          "predict": {
+            "seconds": 0.36170769999807817,
+            "peak_memory_bytes": 426057728
+          }
+        },
+        "artifact_sizes_bytes": {
+          "model.bin": 408851472,
+          "model.vec": 15861328
+        },
+        "occupied_buckets": 1245809,
+        "collision_fraction": 0.06359369069049883,
+        "accuracy_delta_pp": 0.0,
+        "bucket_embedding_bytes": 400000000
+      }
+    }
+  ],
+  "e09": {
+    "experiment": "E09",
+    "fit_split": "train_fit",
+    "score_split": "validation",
+    "seed": 42,
+    "reference_run_id": "e04-lr0p25",
+    "reference_bucket": 10000000,
+    "distinct_training_bigrams": 1330415,
+    "collision_definition": "(distinct training bigrams - occupied buckets) / distinct training bigrams"
+  },
+  "data_sha256": {
+    "test": "fca2b0a6a3e990f803bada5d65732508c29a896fb15a53cdf660e3e6cc91e462",
+    "train_full": "027cddf24cdea2c360228a883cc085df3656d449ca689d3fbf1049b543c4382a",
+    "train_fit": "4db045862c97ee706814bf6cbb5a8848dc990e23804f2b19642d1886322adfbd",
+    "validation": "7c5fa8735d5e2fa2cffc512ec256064515afd8960e46c997bff34830a29ee40e"
+  },
+  "official_commit": "5b5943c118b0ec5fb9cd8d20587de2b2d3966dfe"
+}

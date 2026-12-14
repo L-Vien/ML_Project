@@ -1,0 +1,5 @@
+tests/fixtures/fasttext_oracle/* text eol=lf
+manifests/a_oracle.jsonl text eol=lf
+outputs/predictions/** -text
+data/processed/*.json -text
+*.py text eol=lf
