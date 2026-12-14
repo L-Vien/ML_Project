@@ -36,3 +36,6 @@ Thumbs.db
 /outputs/error_analysis/
 /outputs/run_registry_b.csv
 /data/pilots/
+
+/outputs/
+/manifests/final_runs.json

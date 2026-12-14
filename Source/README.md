@@ -8,17 +8,22 @@ Install requirements.txt. requirements-lock.txt records the tested WSL2 Python 3
 
 Download ag_news_csv.tar.gz from the source_url in data/processed/data_manifest.json into data/raw/. Verify its raw_sha256 value, then run python prepare_ag_news.py using Python 3.12. Preserve the supplied manifest as reference when comparing generated data hashes. Do not select parameters using test.
 
-## Verify and reproduce published results
+## Run and analyze new experiments
 
-With the prepared canonical data present, run:
+This source package does not contain prediction snapshots or precomputed figures. Prepare data, then run the training commands below. After all final test and E09 runs finish, collect their outputs and reproduce the tables.
 
-    python -m evaluation.final_results --verify
+    python -m evaluation.collect_runs --runs-root outputs/runs
     python -m evaluation.final_results
-    python -m qa.run --profile quick
-    python -m qa.run --profile smoke
-    python -m qa.run --profile b11
 
-The final manifest contains fourteen test predictions and four E09 validation predictions. Verification checks those bytes, while reproduction checks IDs, labels and run IDs and recomputes metrics and paired errors. outputs/final contains the compact tables and figures. QA reports are generated locally and excluded from submission. No stored QA result is needed to pass these checks.
+Collect from a directory containing one completed run per experiment/seed and one completed E09 sweep. Duplicate attempts are rejected rather than silently selected. The collector accepts fourteen test runs and four E09 validation runs with exact experiment/seed sets, validates prediction IDs and configuration, and writes manifests/final_runs.json. Analysis recomputes metrics and paired errors from these newly collected predictions. Generated outputs and the manifest remain local.
+
+For an optional historical reference manifest supplied separately, pass --manifest PATH to evaluation.final_results. Never rewrite a historical hash to make a different run appear identical.
+
+To check the implementation, install requirements-dev.txt and run:
+
+    python -m pytest
+
+Tests use small fixtures, train/predict smoke cases, a new-output collector pipeline and data/oracle checks. Data/oracle integration tests require their documented canonical inputs. No saved QA report is needed.
 
 ## Train the final configurations
 

@@ -2,12 +2,10 @@
 
 from experiments.export_fasttext_oracle import BUILD, VENDOR, build_fasttext, run
 from experiments.run_baseline import DATA, ROOT, RUNS, load_pilot_data, log, read_json, sha256, write_json
-from experiments.run_day5 import load_locked_selection
 from experiments.run_fasttext import check_fasttext_inputs, run_pilot
 from experiments.tune_day4 import candidate_result
 
 
-CONFIG = ROOT / "configs/day6_bucket_sweep.json"
 OUT = RUNS / "day6"
 
 
@@ -32,7 +30,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", action="store_true", help="Validate inputs and list the four configurations without training")
     args = parser.parse_args()
-    config = read_json(CONFIG)
     spec = read_json(ROOT / "configs/e09.json")
     options = spec["options"]
     buckets = spec["buckets"]

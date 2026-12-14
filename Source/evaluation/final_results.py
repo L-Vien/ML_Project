@@ -30,8 +30,8 @@ def load_manifest(path=Path("manifests/final_runs.json")):
             raise ValueError(f"Prediction checksum mismatch {p}")
     return data
 
-def reproduce(out=Path("outputs/final")):
-    data = load_manifest()
+def reproduce(out=Path("outputs/final"), manifest=Path("manifests/final_runs.json")):
+    data = load_manifest(manifest)
     rows = []
     predictions = {}
     gold = _load_jsonl_by_id(Path("data/processed/test.jsonl"))
@@ -86,11 +86,11 @@ def reproduce(out=Path("outputs/final")):
     out.mkdir(parents=True,exist_ok=True)
     def write(name,obj):
         (out/name).write_text(json.dumps(obj,indent=2,ensure_ascii=False)+"\n",encoding="utf8")
-    write("comparison.json",dict(aggregates=aggregates,paired=paired,e09=e09,limits=["Three seeds describe run variation.","Unigram and bigram learning rates were tuned separately.","E09 uses validation with seed 42.","Windows C++ and WSL PyTorch timings are not a matched benchmark."]))
+    write("comparison.json",dict(aggregates=aggregates,paired=paired,e09=e09,limits=["Three seeds describe run variation.","Unigram and bigram learning rates were tuned separately.","E09 uses validation with seed 42.","Compare runtime measurements only with matched hardware, OS and timing boundaries."]))
     write("error_analysis.json",errors)
     for name,rr in (("metrics.csv",rows),("error_examples.csv",examples)):
         with (out/name).open("w",encoding="utf8",newline="") as f:
-            w=csv.DictWriter(f,fieldnames=list(rr[0]));w.writeheader();w.writerows(rr)
+            w=csv.DictWriter(f,fieldnames=list(rr[0]) if rr else ["seed","group","sample_id","true_label","true_class","unigram_pred","bigram_pred","n_tokens","n_oov_tokens","oov_rate","oov_sample","text_truncated","text_snippet","full_text"]);w.writeheader();w.writerows(rr)
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -114,14 +114,15 @@ def reproduce(out=Path("outputs/final")):
 
 def main():
     parser=argparse.ArgumentParser()
+    parser.add_argument("--manifest",type=Path,default=Path("manifests/final_runs.json"))
     parser.add_argument("--verify",action="store_true")
     parser.add_argument("--out",type=Path,default=Path("outputs/final"))
     args=parser.parse_args()
     if args.verify:
-        load_manifest()
+        load_manifest(args.manifest)
         print("Final prediction checksums and manifest verified")
     else:
-        result=reproduce(args.out)
+        result=reproduce(args.out,args.manifest)
         print(json.dumps(result["aggregates"],indent=2))
 
 if __name__=="__main__":
