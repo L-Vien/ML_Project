@@ -6,20 +6,36 @@ This directory keeps 13 scientific result files in one stable location. The grou
 
 ## Reading coded labels
 
-The result files and charts retain the original experiment IDs. Use the [central experiment-ID table](../../README.md#experiment-identifiers) to translate every model label. In particular, E01/E02 are the Count/TF-IDF Logistic Regression baselines, E03/E04 are official unigram/bigram, E06/E07 are PyTorch unigram/bigram, and E09 is the bucket study. The `(A)` and `(B)` in the accuracy-chart title denote official and PyTorch implementation tracks, respectively.
+The IDs below mean **which model or experiment was run**. They are retained from the experiment plan so results can be matched to configurations and run records.
 
-| Label or JSON key | Meaning |
-| --- | --- |
-| `E04_minus_E03` | Official bigram minus official unigram, paired by seed. |
-| `E07_minus_E06`, `paired_e07_minus_e06` | PyTorch bigram minus PyTorch unigram, paired by seed. |
-| `unigram_E06_vs_E03` | PyTorch unigram compared with official unigram; signed difference is PyTorch minus official. |
-| `bigram_E07_vs_E04` | PyTorch bigram compared with official bigram; signed difference is PyTorch minus official. |
-| `e09_bucket_sweep` | The exploratory bucket/collision study on validation. |
-| `experiment_id` | Model/study ID from the central table. |
-| `job_id` | A model configuration or seed requested by an experiment grid, such as `E06_lr0p1` or `E07_seed42`. |
-| `run_id`, `run_ids` | Identifiers of actual executions, retained to match predictions, registry records and provenance. |
+| ID | What runs? | Implementation | Retained evaluation |
+| --- | --- | --- | --- |
+| `E01` | CountVectorizer unigram + Logistic Regression baseline | scikit-learn | Select C on validation; one final test run. |
+| `E02` | TF-IDF word unigram/bigram + Logistic Regression baseline | scikit-learn | Select C on validation; one final test run. |
+| `E03` | fastText unigram, dimension 10, 5 epochs | Official C++ | Select learning rate on validation; final test seeds 42/43/44. |
+| `E04` | fastText bigram, dimension 10, bucket 10M, 5 epochs | Official C++ | Select learning rate on validation; final test seeds 42/43/44. |
+| `E06` | fastText unigram, dimension 10, 5 epochs | Custom PyTorch | Select learning rate on validation; final test seeds 42/43/44; compare with E03. |
+| `E07` | fastText bigram, dimension 10, bucket 10M, 5 epochs | Custom PyTorch | Select learning rate on validation; final test seeds 42/43/44; compare with E04 and E06. |
+| `E09` | Vary the bucket size of the official bigram model and analyze collisions | Official C++ | Exploratory validation study, seed 42, buckets 100K/1M/5M/10M; reuse the 10M validation reference. |
 
-The accompanying documentation explains these labels without modifying the scientific result files or their generating code.
+This table describes the experiments actually retained in the submission. In particular, E09 follows the documented final exploratory scope, which differs from the earlier plan's candidate bucket list. Optional study IDs in the original plan do not imply additional results exist here. Uppercase/lowercase forms identify the same experiment. The `(A)` and `(B)` in the accuracy-chart title mean official and PyTorch implementation tracks, respectively. See the [central ID guide](../../README.md#experiment-identifiers) for historical run-ID syntax.
+
+### Where the comparison keys appear
+
+The following are keys **inside result files**, not additional experiment IDs. Here, `minus` means subtraction (first model's score minus second model's score).
+
+| Key | File / location | Meaning |
+| --- | --- | --- |
+| `E04_minus_E03` | `paired_deltas.json`; `comparison.json` -> `paired_contrasts` | Official bigram minus official unigram, paired by seed. |
+| `E07_minus_E06` | `paired_deltas.json`; `comparison.json` -> `paired_contrasts` | PyTorch bigram minus PyTorch unigram, paired by seed. |
+| `paired_e07_minus_e06` | `comparison.json`, top level | Detailed PyTorch bigram-minus-unigram accuracy differences. |
+| `unigram_E06_vs_E03` | `comparison.json` -> `pytorch_vs_official` | PyTorch unigram minus official unigram. |
+| `bigram_E07_vs_E04` | `comparison.json` -> `pytorch_vs_official` | PyTorch bigram minus official bigram. |
+| `e09_bucket_sweep` | `comparison.json`, top level | Numerical results of the exploratory bucket study. |
+
+For an accuracy difference, positive means the first model has higher accuracy; negative means lower accuracy. The report uses percentage points for this absolute difference. `experiment_id` names a model/study, `job_id` names a requested configuration/seed, and `run_id`/`run_ids` identify actual executions.
+
+These annotations do not modify the scientific result files or their generating code.
 
 ## PyTorch selection and final-run summaries
 
