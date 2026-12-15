@@ -1,0 +1,50 @@
+{
+  "run_id": "e04-lr0p05",
+  "gold_path": "data/processed/validation.jsonl",
+  "pred_path": "outputs/runs/official_validation/bigram_lr_0p05/predictions.csv",
+  "n_samples": 12000,
+  "labels": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "accuracy": 0.9139166666666667,
+  "accuracy_pct": 91.3917,
+  "macro_f1": 0.9137330422075811,
+  "per_class_f1": {
+    "0": 0.915111783493024,
+    "1": 0.9622083470259613,
+    "2": 0.8846280991735537,
+    "3": 0.8929839391377853
+  },
+  "confusion_matrix": [
+    [
+      2722,
+      89,
+      116,
+      73
+    ],
+    [
+      35,
+      2928,
+      20,
+      17
+    ],
+    [
+      103,
+      37,
+      2676,
+      184
+    ],
+    [
+      89,
+      32,
+      238,
+      2641
+    ]
+  ],
+  "confusion_matrix_convention": "rows=gold, cols=predicted",
+  "zero_division": 0,
+  "evaluated_at": "2026-12-05T01:52:24.236193+07:00"
+}

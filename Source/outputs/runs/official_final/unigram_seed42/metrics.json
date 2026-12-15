@@ -1,0 +1,50 @@
+{
+  "run_id": "e03-final-seed42",
+  "gold_path": "data/processed/test.jsonl",
+  "pred_path": "outputs/runs/official_final/unigram_seed42/predictions.csv",
+  "n_samples": 7600,
+  "labels": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "accuracy": 0.9123684210526316,
+  "accuracy_pct": 91.2368,
+  "macro_f1": 0.9121970384138246,
+  "per_class_f1": {
+    "0": 0.9182323365969833,
+    "1": 0.9659297789336801,
+    "2": 0.8788351534061363,
+    "3": 0.8857908847184987
+  },
+  "confusion_matrix": [
+    [
+      1735,
+      48,
+      73,
+      44
+    ],
+    [
+      26,
+      1857,
+      15,
+      2
+    ],
+    [
+      60,
+      18,
+      1690,
+      132
+    ],
+    [
+      58,
+      22,
+      168,
+      1652
+    ]
+  ],
+  "confusion_matrix_convention": "rows=gold, cols=predicted",
+  "zero_division": 0,
+  "evaluated_at": "2026-12-06T21:00:52.204308+07:00"
+}

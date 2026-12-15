@@ -1,0 +1,1626 @@
+{
+  "generated_at": "2026-12-14T16:23:05.754559+00:00",
+  "test_path": "data/processed/test.jsonl",
+  "total_test_samples": 7600,
+  "train_full_vocab_size": 158733,
+  "manifest": {
+    "code_commit": "cfac923aee58a59d8bbc909d1f917fb9599a454b",
+    "dirty_state": true,
+    "seed_set": [
+      42,
+      43,
+      44
+    ],
+    "run_ids": [
+      "E06_seed42_44f336c2_a1_20261205T212459",
+      "E07_seed42_b4d16dfe_a1_20261205T213302",
+      "E06_seed43_7c43c160_a1_20261205T212743",
+      "E07_seed43_f746466b_a1_20261205T213558",
+      "E06_seed44_149d7be4_a1_20261205T213023",
+      "E07_seed44_e632a0dc_a1_20261205T213859"
+    ],
+    "length_bins_config": {
+      "EMPTY": "0",
+      "1-20": "1..20",
+      "21-40": "21..40",
+      "41-80": "41..80",
+      ">80": ">80"
+    },
+    "oov_rate_bins_config": {
+      "EMPTY": "null",
+      "ZERO": "0",
+      "LOW": "(0, .05]",
+      "MID": "(.05, .20]",
+      "HIGH": "(.20, 1]"
+    },
+    "inputs": {
+      "registry_path": "outputs/pytorch_runs.csv",
+      "registry_sha256": "4edd84191d86f58c3a69a35489b4cd1a251842bb8e1f1a19ce11ec07700fae4b",
+      "test_path": "data/processed/test.jsonl",
+      "test_sha256": "fca2b0a6a3e990f803bada5d65732508c29a896fb15a53cdf660e3e6cc91e462",
+      "train_full_path": "data/processed/train_full.jsonl",
+      "train_full_sha256": "027cddf24cdea2c360228a883cc085df3656d449ca689d3fbf1049b543c4382a"
+    },
+    "scope": {
+      "pytorch_models": "COMPLETE",
+      "official_seed42": "COMPLETE",
+      "e09_bucket_collision": "COMPLETE_EXPLORATORY_1SEED"
+    },
+    "reproduce_command": "python -m evaluation.error_analysis"
+  },
+  "pytorch_unigram_vs_bigram": {
+    "seed_42": {
+      "pair": "E06_unigram_vs_E07_bigram",
+      "total_samples": 7600,
+      "counts": {
+        "a_wrong_b_right": 142,
+        "a_right_b_wrong": 113,
+        "both_wrong": 525,
+        "both_right": 6820
+      },
+      "net_gain_b_minus_a": 29,
+      "by_class": {
+        "0": {
+          "both_right": 1704,
+          "both_wrong": 134,
+          "a_wrong_b_right": 37,
+          "a_right_b_wrong": 25,
+          "total": 1900,
+          "a_error_rate": 0.09,
+          "b_error_rate": 0.08368421052631579
+        },
+        "1": {
+          "both_right": 1843,
+          "both_wrong": 30,
+          "a_right_b_wrong": 16,
+          "a_wrong_b_right": 11,
+          "total": 1900,
+          "a_error_rate": 0.02157894736842105,
+          "b_error_rate": 0.024210526315789474
+        },
+        "2": {
+          "both_right": 1664,
+          "both_wrong": 170,
+          "a_wrong_b_right": 41,
+          "a_right_b_wrong": 25,
+          "total": 1900,
+          "a_error_rate": 0.11105263157894738,
+          "b_error_rate": 0.10263157894736842
+        },
+        "3": {
+          "both_right": 1609,
+          "both_wrong": 191,
+          "a_right_b_wrong": 47,
+          "a_wrong_b_right": 53,
+          "total": 1900,
+          "a_error_rate": 0.12842105263157894,
+          "b_error_rate": 0.12526315789473685
+        }
+      },
+      "by_length_bucket": {
+        "21-40": {
+          "both_right": 4269,
+          "both_wrong": 345,
+          "a_right_b_wrong": 70,
+          "a_wrong_b_right": 88,
+          "total": 4772,
+          "a_error_rate": 0.09073763621123218,
+          "b_error_rate": 0.08696563285834032
+        },
+        "41-80": {
+          "both_right": 2361,
+          "both_wrong": 147,
+          "a_wrong_b_right": 45,
+          "a_right_b_wrong": 33,
+          "total": 2586,
+          "a_error_rate": 0.07424593967517401,
+          "b_error_rate": 0.06960556844547564
+        },
+        ">80": {
+          "both_right": 30,
+          "a_right_b_wrong": 1,
+          "both_wrong": 4,
+          "total": 35,
+          "a_error_rate": 0.11428571428571428,
+          "b_error_rate": 0.14285714285714285
+        },
+        "1-20": {
+          "both_wrong": 29,
+          "both_right": 160,
+          "a_right_b_wrong": 9,
+          "a_wrong_b_right": 9,
+          "total": 207,
+          "a_error_rate": 0.18357487922705315,
+          "b_error_rate": 0.18357487922705315
+        }
+      },
+      "by_oov": {
+        "has_oov": {
+          "both_right": 2627,
+          "both_wrong": 263,
+          "a_wrong_b_right": 61,
+          "a_right_b_wrong": 60,
+          "total": 3011,
+          "a_error_rate": 0.10760544669545001,
+          "b_error_rate": 0.10727333111922949
+        },
+        "no_oov": {
+          "both_right": 4193,
+          "a_right_b_wrong": 53,
+          "both_wrong": 262,
+          "a_wrong_b_right": 81,
+          "total": 4589,
+          "a_error_rate": 0.07474395293092177,
+          "b_error_rate": 0.06864240575288734
+        }
+      },
+      "by_oov_rate_bucket": {
+        "LOW": {
+          "both_right": 1765,
+          "both_wrong": 155,
+          "a_wrong_b_right": 35,
+          "a_right_b_wrong": 30,
+          "total": 1985,
+          "a_error_rate": 0.09571788413098237,
+          "b_error_rate": 0.09319899244332494
+        },
+        "MID": {
+          "both_right": 849,
+          "both_wrong": 106,
+          "a_wrong_b_right": 26,
+          "a_right_b_wrong": 29,
+          "total": 1010,
+          "a_error_rate": 0.1306930693069307,
+          "b_error_rate": 0.13366336633663367
+        },
+        "ZERO": {
+          "both_right": 4193,
+          "a_right_b_wrong": 53,
+          "both_wrong": 262,
+          "a_wrong_b_right": 81,
+          "total": 4589,
+          "a_error_rate": 0.07474395293092177,
+          "b_error_rate": 0.06864240575288734
+        },
+        "HIGH": {
+          "both_right": 13,
+          "both_wrong": 2,
+          "a_right_b_wrong": 1,
+          "total": 16,
+          "a_error_rate": 0.125,
+          "b_error_rate": 0.1875
+        }
+      },
+      "examples_first_5_sorted": {
+        "a_wrong_b_right": [
+          {
+            "group": "a_wrong_b_right",
+            "sample_id": "ag_test_000088",
+            "true_label": 0,
+            "true_class": "World",
+            "E06_unigram_pred": 1,
+            "E07_bigram_pred": 0,
+            "n_tokens": 72,
+            "n_oov_tokens": 0,
+            "oov_rate": 0.0,
+            "oov_sample": [],
+            "text_truncated": true,
+            "text_snippet": "u.s. misses cut in olympic 100 free athens, greece - top american sprinters jason lezak and ian crocker missed the cut in the olympic 100-meter freestyle prelim",
+            "full_text": "u.s. misses cut in olympic 100 free athens, greece - top american sprinters jason lezak and ian crocker missed the cut in the olympic 100-meter freestyle preliminaries tuesday, a stunning blow for a country that had always done well in the event. pieter van den hoogenband of the netherlands and australian ian thorpe advanced to the evening semifinal a day after dueling teenager michael phelps in the 200 freestyle, won by thorpe..."
+          },
+          {
+            "group": "a_wrong_b_right",
+            "sample_id": "ag_test_000106",
+            "true_label": 0,
+            "true_class": "World",
+            "E06_unigram_pred": 2,
+            "E07_bigram_pred": 0,
+            "n_tokens": 63,
+            "n_oov_tokens": 0,
+            "oov_rate": 0.0,
+            "oov_sample": [],
+            "text_truncated": true,
+            "text_snippet": "stocks climb on drop in consumer prices new york - stocks rose for a second straight session tuesday as a drop in consumer prices allowed investors to put aside",
+            "full_text": "stocks climb on drop in consumer prices new york - stocks rose for a second straight session tuesday as a drop in consumer prices allowed investors to put aside worries about inflation, at least for the short term. with gasoline prices falling to eight-month lows, the consumer price index registered a small drop in july, giving consumers a respite from soaring energy prices..."
+          },
+          {
+            "group": "a_wrong_b_right",
+            "sample_id": "ag_test_000111",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 2,
+            "E07_bigram_pred": 3,
+            "n_tokens": 52,
+            "n_oov_tokens": 0,
+            "oov_rate": 0.0,
+            "oov_sample": [],
+            "text_truncated": true,
+            "text_snippet": "ibm buys two danish services firms ibm said tuesday it has acquired a pair of danish it services firms as part of its effort to broaden its presence in scandina",
+            "full_text": "ibm buys two danish services firms ibm said tuesday it has acquired a pair of danish it services firms as part of its effort to broaden its presence in scandinavia. as a result of the moves, ibm will add about 3,700 it staffers to its global head count. financial terms of ..."
+          },
+          {
+            "group": "a_wrong_b_right",
+            "sample_id": "ag_test_000139",
+            "true_label": 0,
+            "true_class": "World",
+            "E06_unigram_pred": 2,
+            "E07_bigram_pred": 0,
+            "n_tokens": 24,
+            "n_oov_tokens": 0,
+            "oov_rate": 0.0,
+            "oov_sample": [],
+            "text_truncated": false,
+            "text_snippet": "sharon orders 1,000 homes in west bank israel announced plans for 1,000 houses in the west bank yesterday, accelerating the expansion of the settlements.",
+            "full_text": "sharon orders 1,000 homes in west bank israel announced plans for 1,000 houses in the west bank yesterday, accelerating the expansion of the settlements."
+          },
+          {
+            "group": "a_wrong_b_right",
+            "sample_id": "ag_test_000154",
+            "true_label": 0,
+            "true_class": "World",
+            "E06_unigram_pred": 3,
+            "E07_bigram_pred": 0,
+            "n_tokens": 49,
+            "n_oov_tokens": 1,
+            "oov_rate": 0.020408,
+            "oov_sample": [
+              "share..."
+            ],
+            "text_truncated": true,
+            "text_snippet": "google lowers its ipo price range san jose, calif. - in a sign that google inc.'s initial public offering isn't as popular as expected, the company lowered its ",
+            "full_text": "google lowers its ipo price range san jose, calif. - in a sign that google inc.'s initial public offering isn't as popular as expected, the company lowered its estimated price range to between \\$85 and \\$95 per share, down from the earlier prediction of \\$108 and \\$135 per share..."
+          }
+        ],
+        "a_right_b_wrong": [
+          {
+            "group": "a_right_b_wrong",
+            "sample_id": "ag_test_000019",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 3,
+            "E07_bigram_pred": 2,
+            "n_tokens": 24,
+            "n_oov_tokens": 0,
+            "oov_rate": 0.0,
+            "oov_sample": [],
+            "text_truncated": false,
+            "text_snippet": "storage, servers bruise hp earnings update earnings per share rise compared with a year ago, but company misses analysts' expectations by a long shot.",
+            "full_text": "storage, servers bruise hp earnings update earnings per share rise compared with a year ago, but company misses analysts' expectations by a long shot."
+          },
+          {
+            "group": "a_right_b_wrong",
+            "sample_id": "ag_test_000155",
+            "true_label": 0,
+            "true_class": "World",
+            "E06_unigram_pred": 0,
+            "E07_bigram_pred": 2,
+            "n_tokens": 22,
+            "n_oov_tokens": 1,
+            "oov_rate": 0.045455,
+            "oov_sample": [
+              "harlem."
+            ],
+            "text_truncated": false,
+            "text_snippet": "future doctors, crossing borders students at the mount sinai school of medicine learn that diet and culture shape health in east harlem.",
+            "full_text": "future doctors, crossing borders students at the mount sinai school of medicine learn that diet and culture shape health in east harlem."
+          },
+          {
+            "group": "a_right_b_wrong",
+            "sample_id": "ag_test_000173",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 3,
+            "E07_bigram_pred": 2,
+            "n_tokens": 55,
+            "n_oov_tokens": 0,
+            "oov_rate": 0.0,
+            "oov_sample": [],
+            "text_truncated": true,
+            "text_snippet": "small computers can have multiple personalities, too boston the jury is still out on whether a computer can ever truly be intelligent, but there is no question ",
+            "full_text": "small computers can have multiple personalities, too boston the jury is still out on whether a computer can ever truly be intelligent, but there is no question that it can have multiple personalities. it #39;s just a matter of software. we usually think of the processor chip as the brains of a computer. the ..."
+          },
+          {
+            "group": "a_right_b_wrong",
+            "sample_id": "ag_test_000241",
+            "true_label": 1,
+            "true_class": "Sports",
+            "E06_unigram_pred": 1,
+            "E07_bigram_pred": 0,
+            "n_tokens": 40,
+            "n_oov_tokens": 2,
+            "oov_rate": 0.05,
+            "oov_sample": [
+              "moonwalk",
+              "batterymate"
+            ],
+            "text_truncated": true,
+            "text_snippet": "harris #39; three-run double in ninth sinks gagne los angeles - paul lo duca never got to moonwalk to home plate, though he did skip gleefully to the dugout mom",
+            "full_text": "harris #39; three-run double in ninth sinks gagne los angeles - paul lo duca never got to moonwalk to home plate, though he did skip gleefully to the dugout moments after facing former batterymate eric gagne for the first time."
+          },
+          {
+            "group": "a_right_b_wrong",
+            "sample_id": "ag_test_000262",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 3,
+            "E07_bigram_pred": 2,
+            "n_tokens": 37,
+            "n_oov_tokens": 3,
+            "oov_rate": 0.081081,
+            "oov_sample": [
+              "decade\\of",
+              "by\\ecuadorean",
+              "corp..\\of"
+            ],
+            "text_truncated": true,
+            "text_snippet": "ecuadorean lawsuit vs texaco boils down to science (reuters) reuters - after a decade\\of court battles, lawyers on wednesday took a lawsuit by\\ecuadorean indian",
+            "full_text": "ecuadorean lawsuit vs texaco boils down to science (reuters) reuters - after a decade\\of court battles, lawyers on wednesday took a lawsuit by\\ecuadorean indians accusing u.s. oil firm chevrontexaco corp..\\of polluting the amazon jungle into the field."
+          }
+        ],
+        "both_wrong": [
+          {
+            "group": "both_wrong",
+            "sample_id": "ag_test_000003",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 1,
+            "E07_bigram_pred": 1,
+            "n_tokens": 55,
+            "n_oov_tokens": 1,
+            "oov_rate": 0.018182,
+            "oov_sample": [
+              "bring."
+            ],
+            "text_truncated": true,
+            "text_snippet": "prediction unit helps forecast wildfires (ap) ap - it's barely dawn when mike fitzpatrick starts his shift with a blur of colorful maps, figures and endless cha",
+            "full_text": "prediction unit helps forecast wildfires (ap) ap - it's barely dawn when mike fitzpatrick starts his shift with a blur of colorful maps, figures and endless charts, but already he knows what the day will bring. lightning will strike in places he expects. winds will pick up, moist places will dry and flames will roar."
+          },
+          {
+            "group": "both_wrong",
+            "sample_id": "ag_test_000008",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 2,
+            "E07_bigram_pred": 0,
+            "n_tokens": 17,
+            "n_oov_tokens": 1,
+            "oov_rate": 0.058824,
+            "oov_sample": [
+              "wiltshire"
+            ],
+            "text_truncated": false,
+            "text_snippet": "e-mail scam targets police chief wiltshire police warns about \"phishing\" after its fraud squad chief was targeted.",
+            "full_text": "e-mail scam targets police chief wiltshire police warns about \"phishing\" after its fraud squad chief was targeted."
+          },
+          {
+            "group": "both_wrong",
+            "sample_id": "ag_test_000009",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 2,
+            "E07_bigram_pred": 2,
+            "n_tokens": 31,
+            "n_oov_tokens": 1,
+            "oov_rate": 0.032258,
+            "oov_sample": [
+              "65m."
+            ],
+            "text_truncated": true,
+            "text_snippet": "card fraud unit nets 36,000 cards in its first two years, the uk's dedicated card fraud unit, has recovered 36,000 stolen cards and 171 arrests - and estimates ",
+            "full_text": "card fraud unit nets 36,000 cards in its first two years, the uk's dedicated card fraud unit, has recovered 36,000 stolen cards and 171 arrests - and estimates it saved 65m."
+          },
+          {
+            "group": "both_wrong",
+            "sample_id": "ag_test_000020",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 2,
+            "E07_bigram_pred": 2,
+            "n_tokens": 24,
+            "n_oov_tokens": 0,
+            "oov_rate": 0.0,
+            "oov_sample": [],
+            "text_truncated": false,
+            "text_snippet": "ibm to hire even more new workers by the end of the year, the computing giant plans to have its biggest headcount since 1991.",
+            "full_text": "ibm to hire even more new workers by the end of the year, the computing giant plans to have its biggest headcount since 1991."
+          },
+          {
+            "group": "both_wrong",
+            "sample_id": "ag_test_000047",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 2,
+            "E07_bigram_pred": 2,
+            "n_tokens": 50,
+            "n_oov_tokens": 1,
+            "oov_rate": 0.02,
+            "oov_sample": [
+              "&lt;dell.o&gt;,"
+            ],
+            "text_truncated": true,
+            "text_snippet": "dell exits low-end china consumer pc market hong kong (reuters) - dell inc. &lt;dell.o&gt;, the world's largest pc maker, said on monday it has left the low-end",
+            "full_text": "dell exits low-end china consumer pc market hong kong (reuters) - dell inc. &lt;dell.o&gt;, the world's largest pc maker, said on monday it has left the low-end consumer pc market in china and cut its overall growth target for the country this year due to stiff competition in the segment."
+          }
+        ]
+      }
+    },
+    "seed_43": {
+      "pair": "E06_unigram_vs_E07_bigram",
+      "total_samples": 7600,
+      "counts": {
+        "a_wrong_b_right": 147,
+        "a_right_b_wrong": 108,
+        "both_wrong": 522,
+        "both_right": 6823
+      },
+      "net_gain_b_minus_a": 39,
+      "by_class": {
+        "0": {
+          "both_right": 1706,
+          "both_wrong": 133,
+          "a_wrong_b_right": 36,
+          "a_right_b_wrong": 25,
+          "total": 1900,
+          "a_error_rate": 0.08894736842105264,
+          "b_error_rate": 0.08315789473684211
+        },
+        "1": {
+          "both_right": 1843,
+          "both_wrong": 30,
+          "a_right_b_wrong": 15,
+          "a_wrong_b_right": 12,
+          "total": 1900,
+          "a_error_rate": 0.022105263157894735,
+          "b_error_rate": 0.02368421052631579
+        },
+        "2": {
+          "both_right": 1660,
+          "both_wrong": 172,
+          "a_right_b_wrong": 25,
+          "a_wrong_b_right": 43,
+          "total": 1900,
+          "a_error_rate": 0.11315789473684211,
+          "b_error_rate": 0.1036842105263158
+        },
+        "3": {
+          "both_right": 1614,
+          "both_wrong": 187,
+          "a_right_b_wrong": 43,
+          "a_wrong_b_right": 56,
+          "total": 1900,
+          "a_error_rate": 0.12789473684210526,
+          "b_error_rate": 0.12105263157894737
+        }
+      },
+      "by_length_bucket": {
+        "21-40": {
+          "both_right": 4271,
+          "both_wrong": 345,
+          "a_right_b_wrong": 64,
+          "a_wrong_b_right": 92,
+          "total": 4772,
+          "a_error_rate": 0.0915758591785415,
+          "b_error_rate": 0.08570829840737636
+        },
+        "41-80": {
+          "both_right": 2362,
+          "both_wrong": 144,
+          "a_wrong_b_right": 47,
+          "a_right_b_wrong": 33,
+          "total": 2586,
+          "a_error_rate": 0.07385924207269914,
+          "b_error_rate": 0.06844547563805105
+        },
+        ">80": {
+          "both_right": 30,
+          "a_right_b_wrong": 1,
+          "both_wrong": 4,
+          "total": 35,
+          "a_error_rate": 0.11428571428571428,
+          "b_error_rate": 0.14285714285714285
+        },
+        "1-20": {
+          "both_wrong": 29,
+          "both_right": 160,
+          "a_right_b_wrong": 10,
+          "a_wrong_b_right": 8,
+          "total": 207,
+          "a_error_rate": 0.178743961352657,
+          "b_error_rate": 0.18840579710144928
+        }
+      },
+      "by_oov": {
+        "has_oov": {
+          "both_right": 2634,
+          "both_wrong": 261,
+          "a_wrong_b_right": 60,
+          "a_right_b_wrong": 56,
+          "total": 3011,
+          "a_error_rate": 0.10660909996678844,
+          "b_error_rate": 0.10528063766190635
+        },
+        "no_oov": {
+          "both_right": 4189,
+          "a_right_b_wrong": 52,
+          "both_wrong": 261,
+          "a_wrong_b_right": 87,
+          "total": 4589,
+          "a_error_rate": 0.07583351492699934,
+          "b_error_rate": 0.06820658095445631
+        }
+      },
+      "by_oov_rate_bucket": {
+        "LOW": {
+          "both_right": 1771,
+          "both_wrong": 155,
+          "a_wrong_b_right": 32,
+          "a_right_b_wrong": 27,
+          "total": 1985,
+          "a_error_rate": 0.09420654911838791,
+          "b_error_rate": 0.09168765743073048
+        },
+        "MID": {
+          "both_right": 850,
+          "both_wrong": 103,
+          "a_wrong_b_right": 28,
+          "a_right_b_wrong": 29,
+          "total": 1010,
+          "a_error_rate": 0.1297029702970297,
+          "b_error_rate": 0.1306930693069307
+        },
+        "ZERO": {
+          "both_right": 4189,
+          "a_right_b_wrong": 52,
+          "both_wrong": 261,
+          "a_wrong_b_right": 87,
+          "total": 4589,
+          "a_error_rate": 0.07583351492699934,
+          "b_error_rate": 0.06820658095445631
+        },
+        "HIGH": {
+          "both_right": 13,
+          "both_wrong": 3,
+          "total": 16,
+          "a_error_rate": 0.1875,
+          "b_error_rate": 0.1875
+        }
+      },
+      "examples_first_5_sorted": {
+        "a_wrong_b_right": [
+          {
+            "group": "a_wrong_b_right",
+            "sample_id": "ag_test_000088",
+            "true_label": 0,
+            "true_class": "World",
+            "E06_unigram_pred": 1,
+            "E07_bigram_pred": 0,
+            "n_tokens": 72,
+            "n_oov_tokens": 0,
+            "oov_rate": 0.0,
+            "oov_sample": [],
+            "text_truncated": true,
+            "text_snippet": "u.s. misses cut in olympic 100 free athens, greece - top american sprinters jason lezak and ian crocker missed the cut in the olympic 100-meter freestyle prelim",
+            "full_text": "u.s. misses cut in olympic 100 free athens, greece - top american sprinters jason lezak and ian crocker missed the cut in the olympic 100-meter freestyle preliminaries tuesday, a stunning blow for a country that had always done well in the event. pieter van den hoogenband of the netherlands and australian ian thorpe advanced to the evening semifinal a day after dueling teenager michael phelps in the 200 freestyle, won by thorpe..."
+          },
+          {
+            "group": "a_wrong_b_right",
+            "sample_id": "ag_test_000106",
+            "true_label": 0,
+            "true_class": "World",
+            "E06_unigram_pred": 2,
+            "E07_bigram_pred": 0,
+            "n_tokens": 63,
+            "n_oov_tokens": 0,
+            "oov_rate": 0.0,
+            "oov_sample": [],
+            "text_truncated": true,
+            "text_snippet": "stocks climb on drop in consumer prices new york - stocks rose for a second straight session tuesday as a drop in consumer prices allowed investors to put aside",
+            "full_text": "stocks climb on drop in consumer prices new york - stocks rose for a second straight session tuesday as a drop in consumer prices allowed investors to put aside worries about inflation, at least for the short term. with gasoline prices falling to eight-month lows, the consumer price index registered a small drop in july, giving consumers a respite from soaring energy prices..."
+          },
+          {
+            "group": "a_wrong_b_right",
+            "sample_id": "ag_test_000111",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 2,
+            "E07_bigram_pred": 3,
+            "n_tokens": 52,
+            "n_oov_tokens": 0,
+            "oov_rate": 0.0,
+            "oov_sample": [],
+            "text_truncated": true,
+            "text_snippet": "ibm buys two danish services firms ibm said tuesday it has acquired a pair of danish it services firms as part of its effort to broaden its presence in scandina",
+            "full_text": "ibm buys two danish services firms ibm said tuesday it has acquired a pair of danish it services firms as part of its effort to broaden its presence in scandinavia. as a result of the moves, ibm will add about 3,700 it staffers to its global head count. financial terms of ..."
+          },
+          {
+            "group": "a_wrong_b_right",
+            "sample_id": "ag_test_000139",
+            "true_label": 0,
+            "true_class": "World",
+            "E06_unigram_pred": 2,
+            "E07_bigram_pred": 0,
+            "n_tokens": 24,
+            "n_oov_tokens": 0,
+            "oov_rate": 0.0,
+            "oov_sample": [],
+            "text_truncated": false,
+            "text_snippet": "sharon orders 1,000 homes in west bank israel announced plans for 1,000 houses in the west bank yesterday, accelerating the expansion of the settlements.",
+            "full_text": "sharon orders 1,000 homes in west bank israel announced plans for 1,000 houses in the west bank yesterday, accelerating the expansion of the settlements."
+          },
+          {
+            "group": "a_wrong_b_right",
+            "sample_id": "ag_test_000154",
+            "true_label": 0,
+            "true_class": "World",
+            "E06_unigram_pred": 3,
+            "E07_bigram_pred": 0,
+            "n_tokens": 49,
+            "n_oov_tokens": 1,
+            "oov_rate": 0.020408,
+            "oov_sample": [
+              "share..."
+            ],
+            "text_truncated": true,
+            "text_snippet": "google lowers its ipo price range san jose, calif. - in a sign that google inc.'s initial public offering isn't as popular as expected, the company lowered its ",
+            "full_text": "google lowers its ipo price range san jose, calif. - in a sign that google inc.'s initial public offering isn't as popular as expected, the company lowered its estimated price range to between \\$85 and \\$95 per share, down from the earlier prediction of \\$108 and \\$135 per share..."
+          }
+        ],
+        "a_right_b_wrong": [
+          {
+            "group": "a_right_b_wrong",
+            "sample_id": "ag_test_000019",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 3,
+            "E07_bigram_pred": 2,
+            "n_tokens": 24,
+            "n_oov_tokens": 0,
+            "oov_rate": 0.0,
+            "oov_sample": [],
+            "text_truncated": false,
+            "text_snippet": "storage, servers bruise hp earnings update earnings per share rise compared with a year ago, but company misses analysts' expectations by a long shot.",
+            "full_text": "storage, servers bruise hp earnings update earnings per share rise compared with a year ago, but company misses analysts' expectations by a long shot."
+          },
+          {
+            "group": "a_right_b_wrong",
+            "sample_id": "ag_test_000155",
+            "true_label": 0,
+            "true_class": "World",
+            "E06_unigram_pred": 0,
+            "E07_bigram_pred": 2,
+            "n_tokens": 22,
+            "n_oov_tokens": 1,
+            "oov_rate": 0.045455,
+            "oov_sample": [
+              "harlem."
+            ],
+            "text_truncated": false,
+            "text_snippet": "future doctors, crossing borders students at the mount sinai school of medicine learn that diet and culture shape health in east harlem.",
+            "full_text": "future doctors, crossing borders students at the mount sinai school of medicine learn that diet and culture shape health in east harlem."
+          },
+          {
+            "group": "a_right_b_wrong",
+            "sample_id": "ag_test_000173",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 3,
+            "E07_bigram_pred": 2,
+            "n_tokens": 55,
+            "n_oov_tokens": 0,
+            "oov_rate": 0.0,
+            "oov_sample": [],
+            "text_truncated": true,
+            "text_snippet": "small computers can have multiple personalities, too boston the jury is still out on whether a computer can ever truly be intelligent, but there is no question ",
+            "full_text": "small computers can have multiple personalities, too boston the jury is still out on whether a computer can ever truly be intelligent, but there is no question that it can have multiple personalities. it #39;s just a matter of software. we usually think of the processor chip as the brains of a computer. the ..."
+          },
+          {
+            "group": "a_right_b_wrong",
+            "sample_id": "ag_test_000241",
+            "true_label": 1,
+            "true_class": "Sports",
+            "E06_unigram_pred": 1,
+            "E07_bigram_pred": 0,
+            "n_tokens": 40,
+            "n_oov_tokens": 2,
+            "oov_rate": 0.05,
+            "oov_sample": [
+              "moonwalk",
+              "batterymate"
+            ],
+            "text_truncated": true,
+            "text_snippet": "harris #39; three-run double in ninth sinks gagne los angeles - paul lo duca never got to moonwalk to home plate, though he did skip gleefully to the dugout mom",
+            "full_text": "harris #39; three-run double in ninth sinks gagne los angeles - paul lo duca never got to moonwalk to home plate, though he did skip gleefully to the dugout moments after facing former batterymate eric gagne for the first time."
+          },
+          {
+            "group": "a_right_b_wrong",
+            "sample_id": "ag_test_000262",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 3,
+            "E07_bigram_pred": 2,
+            "n_tokens": 37,
+            "n_oov_tokens": 3,
+            "oov_rate": 0.081081,
+            "oov_sample": [
+              "decade\\of",
+              "by\\ecuadorean",
+              "corp..\\of"
+            ],
+            "text_truncated": true,
+            "text_snippet": "ecuadorean lawsuit vs texaco boils down to science (reuters) reuters - after a decade\\of court battles, lawyers on wednesday took a lawsuit by\\ecuadorean indian",
+            "full_text": "ecuadorean lawsuit vs texaco boils down to science (reuters) reuters - after a decade\\of court battles, lawyers on wednesday took a lawsuit by\\ecuadorean indians accusing u.s. oil firm chevrontexaco corp..\\of polluting the amazon jungle into the field."
+          }
+        ],
+        "both_wrong": [
+          {
+            "group": "both_wrong",
+            "sample_id": "ag_test_000003",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 1,
+            "E07_bigram_pred": 1,
+            "n_tokens": 55,
+            "n_oov_tokens": 1,
+            "oov_rate": 0.018182,
+            "oov_sample": [
+              "bring."
+            ],
+            "text_truncated": true,
+            "text_snippet": "prediction unit helps forecast wildfires (ap) ap - it's barely dawn when mike fitzpatrick starts his shift with a blur of colorful maps, figures and endless cha",
+            "full_text": "prediction unit helps forecast wildfires (ap) ap - it's barely dawn when mike fitzpatrick starts his shift with a blur of colorful maps, figures and endless charts, but already he knows what the day will bring. lightning will strike in places he expects. winds will pick up, moist places will dry and flames will roar."
+          },
+          {
+            "group": "both_wrong",
+            "sample_id": "ag_test_000008",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 2,
+            "E07_bigram_pred": 0,
+            "n_tokens": 17,
+            "n_oov_tokens": 1,
+            "oov_rate": 0.058824,
+            "oov_sample": [
+              "wiltshire"
+            ],
+            "text_truncated": false,
+            "text_snippet": "e-mail scam targets police chief wiltshire police warns about \"phishing\" after its fraud squad chief was targeted.",
+            "full_text": "e-mail scam targets police chief wiltshire police warns about \"phishing\" after its fraud squad chief was targeted."
+          },
+          {
+            "group": "both_wrong",
+            "sample_id": "ag_test_000009",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 2,
+            "E07_bigram_pred": 2,
+            "n_tokens": 31,
+            "n_oov_tokens": 1,
+            "oov_rate": 0.032258,
+            "oov_sample": [
+              "65m."
+            ],
+            "text_truncated": true,
+            "text_snippet": "card fraud unit nets 36,000 cards in its first two years, the uk's dedicated card fraud unit, has recovered 36,000 stolen cards and 171 arrests - and estimates ",
+            "full_text": "card fraud unit nets 36,000 cards in its first two years, the uk's dedicated card fraud unit, has recovered 36,000 stolen cards and 171 arrests - and estimates it saved 65m."
+          },
+          {
+            "group": "both_wrong",
+            "sample_id": "ag_test_000020",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 2,
+            "E07_bigram_pred": 2,
+            "n_tokens": 24,
+            "n_oov_tokens": 0,
+            "oov_rate": 0.0,
+            "oov_sample": [],
+            "text_truncated": false,
+            "text_snippet": "ibm to hire even more new workers by the end of the year, the computing giant plans to have its biggest headcount since 1991.",
+            "full_text": "ibm to hire even more new workers by the end of the year, the computing giant plans to have its biggest headcount since 1991."
+          },
+          {
+            "group": "both_wrong",
+            "sample_id": "ag_test_000047",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 2,
+            "E07_bigram_pred": 2,
+            "n_tokens": 50,
+            "n_oov_tokens": 1,
+            "oov_rate": 0.02,
+            "oov_sample": [
+              "&lt;dell.o&gt;,"
+            ],
+            "text_truncated": true,
+            "text_snippet": "dell exits low-end china consumer pc market hong kong (reuters) - dell inc. &lt;dell.o&gt;, the world's largest pc maker, said on monday it has left the low-end",
+            "full_text": "dell exits low-end china consumer pc market hong kong (reuters) - dell inc. &lt;dell.o&gt;, the world's largest pc maker, said on monday it has left the low-end consumer pc market in china and cut its overall growth target for the country this year due to stiff competition in the segment."
+          }
+        ]
+      }
+    },
+    "seed_44": {
+      "pair": "E06_unigram_vs_E07_bigram",
+      "total_samples": 7600,
+      "counts": {
+        "a_wrong_b_right": 133,
+        "a_right_b_wrong": 113,
+        "both_wrong": 523,
+        "both_right": 6831
+      },
+      "net_gain_b_minus_a": 20,
+      "by_class": {
+        "0": {
+          "both_right": 1711,
+          "both_wrong": 129,
+          "a_wrong_b_right": 36,
+          "a_right_b_wrong": 24,
+          "total": 1900,
+          "a_error_rate": 0.0868421052631579,
+          "b_error_rate": 0.08052631578947368
+        },
+        "1": {
+          "both_right": 1850,
+          "both_wrong": 29,
+          "a_right_b_wrong": 12,
+          "a_wrong_b_right": 9,
+          "total": 1900,
+          "a_error_rate": 0.02,
+          "b_error_rate": 0.02157894736842105
+        },
+        "2": {
+          "both_right": 1656,
+          "both_wrong": 171,
+          "a_right_b_wrong": 34,
+          "a_wrong_b_right": 39,
+          "total": 1900,
+          "a_error_rate": 0.11052631578947368,
+          "b_error_rate": 0.10789473684210527
+        },
+        "3": {
+          "both_right": 1614,
+          "both_wrong": 194,
+          "a_right_b_wrong": 43,
+          "a_wrong_b_right": 49,
+          "total": 1900,
+          "a_error_rate": 0.12789473684210526,
+          "b_error_rate": 0.12473684210526316
+        }
+      },
+      "by_length_bucket": {
+        "21-40": {
+          "both_right": 4273,
+          "both_wrong": 339,
+          "a_right_b_wrong": 75,
+          "a_wrong_b_right": 85,
+          "total": 4772,
+          "a_error_rate": 0.08885163453478626,
+          "b_error_rate": 0.086756077116513
+        },
+        "41-80": {
+          "both_right": 2367,
+          "both_wrong": 152,
+          "a_wrong_b_right": 39,
+          "a_right_b_wrong": 28,
+          "total": 2586,
+          "a_error_rate": 0.07385924207269914,
+          "b_error_rate": 0.06960556844547564
+        },
+        ">80": {
+          "both_right": 30,
+          "a_right_b_wrong": 1,
+          "both_wrong": 4,
+          "total": 35,
+          "a_error_rate": 0.11428571428571428,
+          "b_error_rate": 0.14285714285714285
+        },
+        "1-20": {
+          "both_wrong": 28,
+          "both_right": 161,
+          "a_right_b_wrong": 9,
+          "a_wrong_b_right": 9,
+          "total": 207,
+          "a_error_rate": 0.178743961352657,
+          "b_error_rate": 0.178743961352657
+        }
+      },
+      "by_oov": {
+        "has_oov": {
+          "both_right": 2635,
+          "both_wrong": 267,
+          "a_wrong_b_right": 51,
+          "a_right_b_wrong": 58,
+          "total": 3011,
+          "a_error_rate": 0.10561275323812687,
+          "b_error_rate": 0.10793756227167055
+        },
+        "no_oov": {
+          "both_right": 4196,
+          "a_right_b_wrong": 55,
+          "both_wrong": 256,
+          "a_wrong_b_right": 82,
+          "total": 4589,
+          "a_error_rate": 0.07365439093484419,
+          "b_error_rate": 0.06777075615602528
+        }
+      },
+      "by_oov_rate_bucket": {
+        "LOW": {
+          "both_right": 1768,
+          "both_wrong": 161,
+          "a_wrong_b_right": 27,
+          "a_right_b_wrong": 29,
+          "total": 1985,
+          "a_error_rate": 0.0947103274559194,
+          "b_error_rate": 0.09571788413098237
+        },
+        "MID": {
+          "both_right": 854,
+          "both_wrong": 103,
+          "a_wrong_b_right": 24,
+          "a_right_b_wrong": 29,
+          "total": 1010,
+          "a_error_rate": 0.12574257425742574,
+          "b_error_rate": 0.1306930693069307
+        },
+        "ZERO": {
+          "both_right": 4196,
+          "a_right_b_wrong": 55,
+          "both_wrong": 256,
+          "a_wrong_b_right": 82,
+          "total": 4589,
+          "a_error_rate": 0.07365439093484419,
+          "b_error_rate": 0.06777075615602528
+        },
+        "HIGH": {
+          "both_right": 13,
+          "both_wrong": 3,
+          "total": 16,
+          "a_error_rate": 0.1875,
+          "b_error_rate": 0.1875
+        }
+      },
+      "examples_first_5_sorted": {
+        "a_wrong_b_right": [
+          {
+            "group": "a_wrong_b_right",
+            "sample_id": "ag_test_000088",
+            "true_label": 0,
+            "true_class": "World",
+            "E06_unigram_pred": 1,
+            "E07_bigram_pred": 0,
+            "n_tokens": 72,
+            "n_oov_tokens": 0,
+            "oov_rate": 0.0,
+            "oov_sample": [],
+            "text_truncated": true,
+            "text_snippet": "u.s. misses cut in olympic 100 free athens, greece - top american sprinters jason lezak and ian crocker missed the cut in the olympic 100-meter freestyle prelim",
+            "full_text": "u.s. misses cut in olympic 100 free athens, greece - top american sprinters jason lezak and ian crocker missed the cut in the olympic 100-meter freestyle preliminaries tuesday, a stunning blow for a country that had always done well in the event. pieter van den hoogenband of the netherlands and australian ian thorpe advanced to the evening semifinal a day after dueling teenager michael phelps in the 200 freestyle, won by thorpe..."
+          },
+          {
+            "group": "a_wrong_b_right",
+            "sample_id": "ag_test_000106",
+            "true_label": 0,
+            "true_class": "World",
+            "E06_unigram_pred": 2,
+            "E07_bigram_pred": 0,
+            "n_tokens": 63,
+            "n_oov_tokens": 0,
+            "oov_rate": 0.0,
+            "oov_sample": [],
+            "text_truncated": true,
+            "text_snippet": "stocks climb on drop in consumer prices new york - stocks rose for a second straight session tuesday as a drop in consumer prices allowed investors to put aside",
+            "full_text": "stocks climb on drop in consumer prices new york - stocks rose for a second straight session tuesday as a drop in consumer prices allowed investors to put aside worries about inflation, at least for the short term. with gasoline prices falling to eight-month lows, the consumer price index registered a small drop in july, giving consumers a respite from soaring energy prices..."
+          },
+          {
+            "group": "a_wrong_b_right",
+            "sample_id": "ag_test_000111",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 2,
+            "E07_bigram_pred": 3,
+            "n_tokens": 52,
+            "n_oov_tokens": 0,
+            "oov_rate": 0.0,
+            "oov_sample": [],
+            "text_truncated": true,
+            "text_snippet": "ibm buys two danish services firms ibm said tuesday it has acquired a pair of danish it services firms as part of its effort to broaden its presence in scandina",
+            "full_text": "ibm buys two danish services firms ibm said tuesday it has acquired a pair of danish it services firms as part of its effort to broaden its presence in scandinavia. as a result of the moves, ibm will add about 3,700 it staffers to its global head count. financial terms of ..."
+          },
+          {
+            "group": "a_wrong_b_right",
+            "sample_id": "ag_test_000139",
+            "true_label": 0,
+            "true_class": "World",
+            "E06_unigram_pred": 2,
+            "E07_bigram_pred": 0,
+            "n_tokens": 24,
+            "n_oov_tokens": 0,
+            "oov_rate": 0.0,
+            "oov_sample": [],
+            "text_truncated": false,
+            "text_snippet": "sharon orders 1,000 homes in west bank israel announced plans for 1,000 houses in the west bank yesterday, accelerating the expansion of the settlements.",
+            "full_text": "sharon orders 1,000 homes in west bank israel announced plans for 1,000 houses in the west bank yesterday, accelerating the expansion of the settlements."
+          },
+          {
+            "group": "a_wrong_b_right",
+            "sample_id": "ag_test_000154",
+            "true_label": 0,
+            "true_class": "World",
+            "E06_unigram_pred": 3,
+            "E07_bigram_pred": 0,
+            "n_tokens": 49,
+            "n_oov_tokens": 1,
+            "oov_rate": 0.020408,
+            "oov_sample": [
+              "share..."
+            ],
+            "text_truncated": true,
+            "text_snippet": "google lowers its ipo price range san jose, calif. - in a sign that google inc.'s initial public offering isn't as popular as expected, the company lowered its ",
+            "full_text": "google lowers its ipo price range san jose, calif. - in a sign that google inc.'s initial public offering isn't as popular as expected, the company lowered its estimated price range to between \\$85 and \\$95 per share, down from the earlier prediction of \\$108 and \\$135 per share..."
+          }
+        ],
+        "a_right_b_wrong": [
+          {
+            "group": "a_right_b_wrong",
+            "sample_id": "ag_test_000019",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 3,
+            "E07_bigram_pred": 2,
+            "n_tokens": 24,
+            "n_oov_tokens": 0,
+            "oov_rate": 0.0,
+            "oov_sample": [],
+            "text_truncated": false,
+            "text_snippet": "storage, servers bruise hp earnings update earnings per share rise compared with a year ago, but company misses analysts' expectations by a long shot.",
+            "full_text": "storage, servers bruise hp earnings update earnings per share rise compared with a year ago, but company misses analysts' expectations by a long shot."
+          },
+          {
+            "group": "a_right_b_wrong",
+            "sample_id": "ag_test_000155",
+            "true_label": 0,
+            "true_class": "World",
+            "E06_unigram_pred": 0,
+            "E07_bigram_pred": 2,
+            "n_tokens": 22,
+            "n_oov_tokens": 1,
+            "oov_rate": 0.045455,
+            "oov_sample": [
+              "harlem."
+            ],
+            "text_truncated": false,
+            "text_snippet": "future doctors, crossing borders students at the mount sinai school of medicine learn that diet and culture shape health in east harlem.",
+            "full_text": "future doctors, crossing borders students at the mount sinai school of medicine learn that diet and culture shape health in east harlem."
+          },
+          {
+            "group": "a_right_b_wrong",
+            "sample_id": "ag_test_000173",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 3,
+            "E07_bigram_pred": 2,
+            "n_tokens": 55,
+            "n_oov_tokens": 0,
+            "oov_rate": 0.0,
+            "oov_sample": [],
+            "text_truncated": true,
+            "text_snippet": "small computers can have multiple personalities, too boston the jury is still out on whether a computer can ever truly be intelligent, but there is no question ",
+            "full_text": "small computers can have multiple personalities, too boston the jury is still out on whether a computer can ever truly be intelligent, but there is no question that it can have multiple personalities. it #39;s just a matter of software. we usually think of the processor chip as the brains of a computer. the ..."
+          },
+          {
+            "group": "a_right_b_wrong",
+            "sample_id": "ag_test_000222",
+            "true_label": 2,
+            "true_class": "Business",
+            "E06_unigram_pred": 2,
+            "E07_bigram_pred": 3,
+            "n_tokens": 31,
+            "n_oov_tokens": 2,
+            "oov_rate": 0.064516,
+            "oov_sample": [
+              "warts",
+              "warts"
+            ],
+            "text_truncated": true,
+            "text_snippet": "selling houston warts and all, especially warts descriptions of urban afflictions and images of giant mosquitoes and cockroaches to convey a sense of how housto",
+            "full_text": "selling houston warts and all, especially warts descriptions of urban afflictions and images of giant mosquitoes and cockroaches to convey a sense of how houston is nevertheless beloved by many residents."
+          },
+          {
+            "group": "a_right_b_wrong",
+            "sample_id": "ag_test_000288",
+            "true_label": 2,
+            "true_class": "Business",
+            "E06_unigram_pred": 2,
+            "E07_bigram_pred": 0,
+            "n_tokens": 37,
+            "n_oov_tokens": 0,
+            "oov_rate": 0.0,
+            "oov_sample": [],
+            "text_truncated": true,
+            "text_snippet": "vt. sues over importing drugs vermont's republican governor challenged the bush administration's prescription drug policy in federal court yesterday, marking th",
+            "full_text": "vt. sues over importing drugs vermont's republican governor challenged the bush administration's prescription drug policy in federal court yesterday, marking the first time a state has chosen a legal avenue in the expanding battle over canadian imports."
+          }
+        ],
+        "both_wrong": [
+          {
+            "group": "both_wrong",
+            "sample_id": "ag_test_000003",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 1,
+            "E07_bigram_pred": 1,
+            "n_tokens": 55,
+            "n_oov_tokens": 1,
+            "oov_rate": 0.018182,
+            "oov_sample": [
+              "bring."
+            ],
+            "text_truncated": true,
+            "text_snippet": "prediction unit helps forecast wildfires (ap) ap - it's barely dawn when mike fitzpatrick starts his shift with a blur of colorful maps, figures and endless cha",
+            "full_text": "prediction unit helps forecast wildfires (ap) ap - it's barely dawn when mike fitzpatrick starts his shift with a blur of colorful maps, figures and endless charts, but already he knows what the day will bring. lightning will strike in places he expects. winds will pick up, moist places will dry and flames will roar."
+          },
+          {
+            "group": "both_wrong",
+            "sample_id": "ag_test_000008",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 2,
+            "E07_bigram_pred": 0,
+            "n_tokens": 17,
+            "n_oov_tokens": 1,
+            "oov_rate": 0.058824,
+            "oov_sample": [
+              "wiltshire"
+            ],
+            "text_truncated": false,
+            "text_snippet": "e-mail scam targets police chief wiltshire police warns about \"phishing\" after its fraud squad chief was targeted.",
+            "full_text": "e-mail scam targets police chief wiltshire police warns about \"phishing\" after its fraud squad chief was targeted."
+          },
+          {
+            "group": "both_wrong",
+            "sample_id": "ag_test_000009",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 2,
+            "E07_bigram_pred": 2,
+            "n_tokens": 31,
+            "n_oov_tokens": 1,
+            "oov_rate": 0.032258,
+            "oov_sample": [
+              "65m."
+            ],
+            "text_truncated": true,
+            "text_snippet": "card fraud unit nets 36,000 cards in its first two years, the uk's dedicated card fraud unit, has recovered 36,000 stolen cards and 171 arrests - and estimates ",
+            "full_text": "card fraud unit nets 36,000 cards in its first two years, the uk's dedicated card fraud unit, has recovered 36,000 stolen cards and 171 arrests - and estimates it saved 65m."
+          },
+          {
+            "group": "both_wrong",
+            "sample_id": "ag_test_000020",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 2,
+            "E07_bigram_pred": 2,
+            "n_tokens": 24,
+            "n_oov_tokens": 0,
+            "oov_rate": 0.0,
+            "oov_sample": [],
+            "text_truncated": false,
+            "text_snippet": "ibm to hire even more new workers by the end of the year, the computing giant plans to have its biggest headcount since 1991.",
+            "full_text": "ibm to hire even more new workers by the end of the year, the computing giant plans to have its biggest headcount since 1991."
+          },
+          {
+            "group": "both_wrong",
+            "sample_id": "ag_test_000047",
+            "true_label": 3,
+            "true_class": "Sci/Tech",
+            "E06_unigram_pred": 2,
+            "E07_bigram_pred": 2,
+            "n_tokens": 50,
+            "n_oov_tokens": 1,
+            "oov_rate": 0.02,
+            "oov_sample": [
+              "&lt;dell.o&gt;,"
+            ],
+            "text_truncated": true,
+            "text_snippet": "dell exits low-end china consumer pc market hong kong (reuters) - dell inc. &lt;dell.o&gt;, the world's largest pc maker, said on monday it has left the low-end",
+            "full_text": "dell exits low-end china consumer pc market hong kong (reuters) - dell inc. &lt;dell.o&gt;, the world's largest pc maker, said on monday it has left the low-end consumer pc market in china and cut its overall growth target for the country this year due to stiff competition in the segment."
+          }
+        ]
+      }
+    }
+  },
+  "official_unigram_vs_bigram_seed42": {
+    "pair": "E03_unigram_vs_E04_bigram",
+    "total_samples": 7600,
+    "counts": {
+      "a_wrong_b_right": 144,
+      "a_right_b_wrong": 104,
+      "both_wrong": 522,
+      "both_right": 6830
+    },
+    "net_gain_b_minus_a": 40,
+    "by_class": {
+      "0": {
+        "both_right": 1713,
+        "both_wrong": 129,
+        "a_wrong_b_right": 36,
+        "a_right_b_wrong": 22,
+        "total": 1900,
+        "a_error_rate": 0.0868421052631579,
+        "b_error_rate": 0.07947368421052632
+      },
+      "1": {
+        "both_right": 1847,
+        "both_wrong": 32,
+        "a_right_b_wrong": 10,
+        "a_wrong_b_right": 11,
+        "total": 1900,
+        "a_error_rate": 0.022631578947368423,
+        "b_error_rate": 0.022105263157894735
+      },
+      "2": {
+        "both_right": 1659,
+        "both_wrong": 171,
+        "a_right_b_wrong": 31,
+        "a_wrong_b_right": 39,
+        "total": 1900,
+        "a_error_rate": 0.11052631578947368,
+        "b_error_rate": 0.10631578947368421
+      },
+      "3": {
+        "both_right": 1611,
+        "both_wrong": 190,
+        "a_right_b_wrong": 41,
+        "a_wrong_b_right": 58,
+        "total": 1900,
+        "a_error_rate": 0.13052631578947368,
+        "b_error_rate": 0.12157894736842105
+      }
+    },
+    "by_length_bucket": {
+      "21-40": {
+        "both_right": 4274,
+        "both_wrong": 344,
+        "a_right_b_wrong": 62,
+        "a_wrong_b_right": 92,
+        "total": 4772,
+        "a_error_rate": 0.09136630343671416,
+        "b_error_rate": 0.08507963118189438
+      },
+      "41-80": {
+        "both_right": 2365,
+        "both_wrong": 145,
+        "a_wrong_b_right": 45,
+        "a_right_b_wrong": 31,
+        "total": 2586,
+        "a_error_rate": 0.07347254447022429,
+        "b_error_rate": 0.06805877803557618
+      },
+      ">80": {
+        "both_right": 30,
+        "a_right_b_wrong": 1,
+        "both_wrong": 4,
+        "total": 35,
+        "a_error_rate": 0.11428571428571428,
+        "b_error_rate": 0.14285714285714285
+      },
+      "1-20": {
+        "both_wrong": 29,
+        "both_right": 161,
+        "a_right_b_wrong": 10,
+        "a_wrong_b_right": 7,
+        "total": 207,
+        "a_error_rate": 0.17391304347826086,
+        "b_error_rate": 0.18840579710144928
+      }
+    },
+    "by_oov": {
+      "has_oov": {
+        "both_right": 2635,
+        "both_wrong": 267,
+        "a_wrong_b_right": 58,
+        "a_right_b_wrong": 51,
+        "total": 3011,
+        "a_error_rate": 0.10793756227167055,
+        "b_error_rate": 0.10561275323812687
+      },
+      "no_oov": {
+        "both_right": 4195,
+        "a_right_b_wrong": 53,
+        "both_wrong": 255,
+        "a_wrong_b_right": 86,
+        "total": 4589,
+        "a_error_rate": 0.07430812813249074,
+        "b_error_rate": 0.06711701895837874
+      }
+    },
+    "by_oov_rate_bucket": {
+      "LOW": {
+        "both_right": 1767,
+        "both_wrong": 162,
+        "a_wrong_b_right": 32,
+        "a_right_b_wrong": 24,
+        "total": 1985,
+        "a_error_rate": 0.09773299748110831,
+        "b_error_rate": 0.09370277078085643
+      },
+      "MID": {
+        "both_right": 855,
+        "both_wrong": 102,
+        "a_wrong_b_right": 26,
+        "a_right_b_wrong": 27,
+        "total": 1010,
+        "a_error_rate": 0.12673267326732673,
+        "b_error_rate": 0.12772277227722773
+      },
+      "ZERO": {
+        "both_right": 4195,
+        "a_right_b_wrong": 53,
+        "both_wrong": 255,
+        "a_wrong_b_right": 86,
+        "total": 4589,
+        "a_error_rate": 0.07430812813249074,
+        "b_error_rate": 0.06711701895837874
+      },
+      "HIGH": {
+        "both_right": 13,
+        "both_wrong": 3,
+        "total": 16,
+        "a_error_rate": 0.1875,
+        "b_error_rate": 0.1875
+      }
+    },
+    "examples_first_5_sorted": {
+      "a_wrong_b_right": [
+        {
+          "group": "a_wrong_b_right",
+          "sample_id": "ag_test_000088",
+          "true_label": 0,
+          "true_class": "World",
+          "E03_unigram_pred": 1,
+          "E04_bigram_pred": 0,
+          "n_tokens": 72,
+          "n_oov_tokens": 0,
+          "oov_rate": 0.0,
+          "oov_sample": [],
+          "text_truncated": true,
+          "text_snippet": "u.s. misses cut in olympic 100 free athens, greece - top american sprinters jason lezak and ian crocker missed the cut in the olympic 100-meter freestyle prelim",
+          "full_text": "u.s. misses cut in olympic 100 free athens, greece - top american sprinters jason lezak and ian crocker missed the cut in the olympic 100-meter freestyle preliminaries tuesday, a stunning blow for a country that had always done well in the event. pieter van den hoogenband of the netherlands and australian ian thorpe advanced to the evening semifinal a day after dueling teenager michael phelps in the 200 freestyle, won by thorpe..."
+        },
+        {
+          "group": "a_wrong_b_right",
+          "sample_id": "ag_test_000106",
+          "true_label": 0,
+          "true_class": "World",
+          "E03_unigram_pred": 2,
+          "E04_bigram_pred": 0,
+          "n_tokens": 63,
+          "n_oov_tokens": 0,
+          "oov_rate": 0.0,
+          "oov_sample": [],
+          "text_truncated": true,
+          "text_snippet": "stocks climb on drop in consumer prices new york - stocks rose for a second straight session tuesday as a drop in consumer prices allowed investors to put aside",
+          "full_text": "stocks climb on drop in consumer prices new york - stocks rose for a second straight session tuesday as a drop in consumer prices allowed investors to put aside worries about inflation, at least for the short term. with gasoline prices falling to eight-month lows, the consumer price index registered a small drop in july, giving consumers a respite from soaring energy prices..."
+        },
+        {
+          "group": "a_wrong_b_right",
+          "sample_id": "ag_test_000111",
+          "true_label": 3,
+          "true_class": "Sci/Tech",
+          "E03_unigram_pred": 2,
+          "E04_bigram_pred": 3,
+          "n_tokens": 52,
+          "n_oov_tokens": 0,
+          "oov_rate": 0.0,
+          "oov_sample": [],
+          "text_truncated": true,
+          "text_snippet": "ibm buys two danish services firms ibm said tuesday it has acquired a pair of danish it services firms as part of its effort to broaden its presence in scandina",
+          "full_text": "ibm buys two danish services firms ibm said tuesday it has acquired a pair of danish it services firms as part of its effort to broaden its presence in scandinavia. as a result of the moves, ibm will add about 3,700 it staffers to its global head count. financial terms of ..."
+        },
+        {
+          "group": "a_wrong_b_right",
+          "sample_id": "ag_test_000139",
+          "true_label": 0,
+          "true_class": "World",
+          "E03_unigram_pred": 2,
+          "E04_bigram_pred": 0,
+          "n_tokens": 24,
+          "n_oov_tokens": 0,
+          "oov_rate": 0.0,
+          "oov_sample": [],
+          "text_truncated": false,
+          "text_snippet": "sharon orders 1,000 homes in west bank israel announced plans for 1,000 houses in the west bank yesterday, accelerating the expansion of the settlements.",
+          "full_text": "sharon orders 1,000 homes in west bank israel announced plans for 1,000 houses in the west bank yesterday, accelerating the expansion of the settlements."
+        },
+        {
+          "group": "a_wrong_b_right",
+          "sample_id": "ag_test_000154",
+          "true_label": 0,
+          "true_class": "World",
+          "E03_unigram_pred": 3,
+          "E04_bigram_pred": 0,
+          "n_tokens": 49,
+          "n_oov_tokens": 1,
+          "oov_rate": 0.020408,
+          "oov_sample": [
+            "share..."
+          ],
+          "text_truncated": true,
+          "text_snippet": "google lowers its ipo price range san jose, calif. - in a sign that google inc.'s initial public offering isn't as popular as expected, the company lowered its ",
+          "full_text": "google lowers its ipo price range san jose, calif. - in a sign that google inc.'s initial public offering isn't as popular as expected, the company lowered its estimated price range to between \\$85 and \\$95 per share, down from the earlier prediction of \\$108 and \\$135 per share..."
+        }
+      ],
+      "a_right_b_wrong": [
+        {
+          "group": "a_right_b_wrong",
+          "sample_id": "ag_test_000015",
+          "true_label": 3,
+          "true_class": "Sci/Tech",
+          "E03_unigram_pred": 3,
+          "E04_bigram_pred": 2,
+          "n_tokens": 21,
+          "n_oov_tokens": 0,
+          "oov_rate": 0.0,
+          "oov_sample": [],
+          "text_truncated": false,
+          "text_snippet": "teenage t. rex's monster growth tyrannosaurus rex achieved its massive size due to an enormous growth spurt during its adolescent years.",
+          "full_text": "teenage t. rex's monster growth tyrannosaurus rex achieved its massive size due to an enormous growth spurt during its adolescent years."
+        },
+        {
+          "group": "a_right_b_wrong",
+          "sample_id": "ag_test_000019",
+          "true_label": 3,
+          "true_class": "Sci/Tech",
+          "E03_unigram_pred": 3,
+          "E04_bigram_pred": 2,
+          "n_tokens": 24,
+          "n_oov_tokens": 0,
+          "oov_rate": 0.0,
+          "oov_sample": [],
+          "text_truncated": false,
+          "text_snippet": "storage, servers bruise hp earnings update earnings per share rise compared with a year ago, but company misses analysts' expectations by a long shot.",
+          "full_text": "storage, servers bruise hp earnings update earnings per share rise compared with a year ago, but company misses analysts' expectations by a long shot."
+        },
+        {
+          "group": "a_right_b_wrong",
+          "sample_id": "ag_test_000155",
+          "true_label": 0,
+          "true_class": "World",
+          "E03_unigram_pred": 0,
+          "E04_bigram_pred": 2,
+          "n_tokens": 22,
+          "n_oov_tokens": 1,
+          "oov_rate": 0.045455,
+          "oov_sample": [
+            "harlem."
+          ],
+          "text_truncated": false,
+          "text_snippet": "future doctors, crossing borders students at the mount sinai school of medicine learn that diet and culture shape health in east harlem.",
+          "full_text": "future doctors, crossing borders students at the mount sinai school of medicine learn that diet and culture shape health in east harlem."
+        },
+        {
+          "group": "a_right_b_wrong",
+          "sample_id": "ag_test_000173",
+          "true_label": 3,
+          "true_class": "Sci/Tech",
+          "E03_unigram_pred": 3,
+          "E04_bigram_pred": 2,
+          "n_tokens": 55,
+          "n_oov_tokens": 0,
+          "oov_rate": 0.0,
+          "oov_sample": [],
+          "text_truncated": true,
+          "text_snippet": "small computers can have multiple personalities, too boston the jury is still out on whether a computer can ever truly be intelligent, but there is no question ",
+          "full_text": "small computers can have multiple personalities, too boston the jury is still out on whether a computer can ever truly be intelligent, but there is no question that it can have multiple personalities. it #39;s just a matter of software. we usually think of the processor chip as the brains of a computer. the ..."
+        },
+        {
+          "group": "a_right_b_wrong",
+          "sample_id": "ag_test_000310",
+          "true_label": 2,
+          "true_class": "Business",
+          "E03_unigram_pred": 2,
+          "E04_bigram_pred": 3,
+          "n_tokens": 39,
+          "n_oov_tokens": 0,
+          "oov_rate": 0.0,
+          "oov_sample": [],
+          "text_truncated": true,
+          "text_snippet": "clicking on profits the latest data from the us department of commerce further bolsters what we have all suspected: e-commerce sales are increasing. not only mi",
+          "full_text": "clicking on profits the latest data from the us department of commerce further bolsters what we have all suspected: e-commerce sales are increasing. not only might one suspect that consumer confidence has been bolstered since last year, there ..."
+        }
+      ],
+      "both_wrong": [
+        {
+          "group": "both_wrong",
+          "sample_id": "ag_test_000003",
+          "true_label": 3,
+          "true_class": "Sci/Tech",
+          "E03_unigram_pred": 1,
+          "E04_bigram_pred": 1,
+          "n_tokens": 55,
+          "n_oov_tokens": 1,
+          "oov_rate": 0.018182,
+          "oov_sample": [
+            "bring."
+          ],
+          "text_truncated": true,
+          "text_snippet": "prediction unit helps forecast wildfires (ap) ap - it's barely dawn when mike fitzpatrick starts his shift with a blur of colorful maps, figures and endless cha",
+          "full_text": "prediction unit helps forecast wildfires (ap) ap - it's barely dawn when mike fitzpatrick starts his shift with a blur of colorful maps, figures and endless charts, but already he knows what the day will bring. lightning will strike in places he expects. winds will pick up, moist places will dry and flames will roar."
+        },
+        {
+          "group": "both_wrong",
+          "sample_id": "ag_test_000008",
+          "true_label": 3,
+          "true_class": "Sci/Tech",
+          "E03_unigram_pred": 2,
+          "E04_bigram_pred": 0,
+          "n_tokens": 17,
+          "n_oov_tokens": 1,
+          "oov_rate": 0.058824,
+          "oov_sample": [
+            "wiltshire"
+          ],
+          "text_truncated": false,
+          "text_snippet": "e-mail scam targets police chief wiltshire police warns about \"phishing\" after its fraud squad chief was targeted.",
+          "full_text": "e-mail scam targets police chief wiltshire police warns about \"phishing\" after its fraud squad chief was targeted."
+        },
+        {
+          "group": "both_wrong",
+          "sample_id": "ag_test_000009",
+          "true_label": 3,
+          "true_class": "Sci/Tech",
+          "E03_unigram_pred": 2,
+          "E04_bigram_pred": 2,
+          "n_tokens": 31,
+          "n_oov_tokens": 1,
+          "oov_rate": 0.032258,
+          "oov_sample": [
+            "65m."
+          ],
+          "text_truncated": true,
+          "text_snippet": "card fraud unit nets 36,000 cards in its first two years, the uk's dedicated card fraud unit, has recovered 36,000 stolen cards and 171 arrests - and estimates ",
+          "full_text": "card fraud unit nets 36,000 cards in its first two years, the uk's dedicated card fraud unit, has recovered 36,000 stolen cards and 171 arrests - and estimates it saved 65m."
+        },
+        {
+          "group": "both_wrong",
+          "sample_id": "ag_test_000020",
+          "true_label": 3,
+          "true_class": "Sci/Tech",
+          "E03_unigram_pred": 2,
+          "E04_bigram_pred": 2,
+          "n_tokens": 24,
+          "n_oov_tokens": 0,
+          "oov_rate": 0.0,
+          "oov_sample": [],
+          "text_truncated": false,
+          "text_snippet": "ibm to hire even more new workers by the end of the year, the computing giant plans to have its biggest headcount since 1991.",
+          "full_text": "ibm to hire even more new workers by the end of the year, the computing giant plans to have its biggest headcount since 1991."
+        },
+        {
+          "group": "both_wrong",
+          "sample_id": "ag_test_000047",
+          "true_label": 3,
+          "true_class": "Sci/Tech",
+          "E03_unigram_pred": 2,
+          "E04_bigram_pred": 2,
+          "n_tokens": 50,
+          "n_oov_tokens": 1,
+          "oov_rate": 0.02,
+          "oov_sample": [
+            "&lt;dell.o&gt;,"
+          ],
+          "text_truncated": true,
+          "text_snippet": "dell exits low-end china consumer pc market hong kong (reuters) - dell inc. &lt;dell.o&gt;, the world's largest pc maker, said on monday it has left the low-end",
+          "full_text": "dell exits low-end china consumer pc market hong kong (reuters) - dell inc. &lt;dell.o&gt;, the world's largest pc maker, said on monday it has left the low-end consumer pc market in china and cut its overall growth target for the country this year due to stiff competition in the segment."
+        }
+      ]
+    }
+  },
+  "cross_implementation_seed42": {
+    "unigram_E06_vs_E03_agreement_count": 7549,
+    "unigram_E06_vs_E03_agreement_pct": 99.32894736842105,
+    "bigram_E07_vs_E04_agreement_count": 7531,
+    "bigram_E07_vs_E04_agreement_pct": 99.09210526315789
+  },
+  "chart": "outputs/error_analysis/error_breakdown.png"
+}

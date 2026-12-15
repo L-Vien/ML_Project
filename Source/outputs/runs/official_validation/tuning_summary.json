@@ -1,0 +1,589 @@
+{
+  "split": "validation",
+  "results": [
+    {
+      "experiment": "E01",
+      "parameter": "C",
+      "value": 0.1,
+      "source": "tuning_run",
+      "run_id": "e01-c0p1",
+      "run_dir": "outputs/runs/official_validation/count_logreg_c_0p1",
+      "n_samples": 12000,
+      "correct": 11039,
+      "accuracy": 0.9199166666666667,
+      "macro_f1": 0.9197528374028486,
+      "eligible": true,
+      "convergence_warnings": [],
+      "configuration": {
+        "classifier": {
+          "C": 0.1,
+          "solver": "lbfgs",
+          "max_iter": 500
+        },
+        "vectorizer": "CountVectorizer",
+        "vectorizer_options": {
+          "ngram_range": [
+            1,
+            1
+          ],
+          "tokenizer": "str.split",
+          "token_pattern": null,
+          "lowercase": false
+        }
+      },
+      "timings": {
+        "vectorize_train": 1.7846226999972714,
+        "fit_classifier": 13.141597400001046,
+        "vectorize_validation": 0.14415219999864348,
+        "predict": 0.0032768999990366865
+      },
+      "artifact_sizes_bytes": {}
+    },
+    {
+      "experiment": "E01",
+      "parameter": "C",
+      "value": 1.0,
+      "source": "pilot",
+      "run_id": "e01-pilot",
+      "run_dir": "outputs/runs/count_logreg_validation",
+      "n_samples": 12000,
+      "correct": 10992,
+      "accuracy": 0.916,
+      "macro_f1": 0.9159264966415392,
+      "eligible": true,
+      "convergence_warnings": [],
+      "configuration": {
+        "classifier": {
+          "C": 1.0,
+          "solver": "lbfgs",
+          "max_iter": 500
+        },
+        "vectorizer": "CountVectorizer",
+        "vectorizer_options": {
+          "ngram_range": [
+            1,
+            1
+          ],
+          "tokenizer": "str.split",
+          "token_pattern": null,
+          "lowercase": false
+        }
+      },
+      "timings": {
+        "vectorize_train": 1.871357200001512,
+        "fit_classifier": 23.73888089999673,
+        "vectorize_validation": 0.1466878999999608,
+        "predict": 0.004389800000353716
+      },
+      "artifact_sizes_bytes": {}
+    },
+    {
+      "experiment": "E01",
+      "parameter": "C",
+      "value": 10.0,
+      "source": "tuning_run",
+      "run_id": "e01-c10",
+      "run_dir": "outputs/runs/official_validation/count_logreg_c_10",
+      "n_samples": 12000,
+      "correct": 10868,
+      "accuracy": 0.9056666666666666,
+      "macro_f1": 0.9055975965087022,
+      "eligible": true,
+      "convergence_warnings": [],
+      "configuration": {
+        "classifier": {
+          "C": 10.0,
+          "solver": "lbfgs",
+          "max_iter": 500
+        },
+        "vectorizer": "CountVectorizer",
+        "vectorizer_options": {
+          "ngram_range": [
+            1,
+            1
+          ],
+          "tokenizer": "str.split",
+          "token_pattern": null,
+          "lowercase": false
+        }
+      },
+      "timings": {
+        "vectorize_train": 1.7473561000006157,
+        "fit_classifier": 25.21025020000161,
+        "vectorize_validation": 0.14705590000085067,
+        "predict": 0.003638199999841163
+      },
+      "artifact_sizes_bytes": {}
+    },
+    {
+      "experiment": "E02",
+      "parameter": "C",
+      "value": 0.1,
+      "source": "tuning_run",
+      "run_id": "e02-c0p1",
+      "run_dir": "outputs/runs/official_validation/tfidf_logreg_c_0p1",
+      "n_samples": 12000,
+      "correct": 10656,
+      "accuracy": 0.888,
+      "macro_f1": 0.8874708275050937,
+      "eligible": true,
+      "convergence_warnings": [],
+      "configuration": {
+        "classifier": {
+          "C": 0.1,
+          "solver": "lbfgs",
+          "max_iter": 500
+        },
+        "vectorizer": "TfidfVectorizer",
+        "vectorizer_options": {
+          "ngram_range": [
+            1,
+            2
+          ],
+          "use_idf": true,
+          "smooth_idf": true,
+          "sublinear_tf": false,
+          "norm": "l2",
+          "tokenizer": "str.split",
+          "token_pattern": null,
+          "lowercase": false
+        }
+      },
+      "timings": {
+        "vectorize_train": 7.564460199999303,
+        "fit_classifier": 32.317627299999,
+        "vectorize_validation": 0.49208870000074967,
+        "predict": 0.013153100000636186
+      },
+      "artifact_sizes_bytes": {}
+    },
+    {
+      "experiment": "E02",
+      "parameter": "C",
+      "value": 1.0,
+      "source": "pilot",
+      "run_id": "e02-pilot",
+      "run_dir": "outputs/runs/tfidf_logreg_validation",
+      "n_samples": 12000,
+      "correct": 10993,
+      "accuracy": 0.9160833333333334,
+      "macro_f1": 0.9158195899099622,
+      "eligible": true,
+      "convergence_warnings": [],
+      "configuration": {
+        "classifier": {
+          "C": 1.0,
+          "solver": "lbfgs",
+          "max_iter": 500
+        },
+        "vectorizer": "TfidfVectorizer",
+        "vectorizer_options": {
+          "ngram_range": [
+            1,
+            2
+          ],
+          "use_idf": true,
+          "smooth_idf": true,
+          "sublinear_tf": false,
+          "norm": "l2",
+          "tokenizer": "str.split",
+          "token_pattern": null,
+          "lowercase": false
+        }
+      },
+      "timings": {
+        "vectorize_train": 7.281454599997232,
+        "fit_classifier": 50.309077400001115,
+        "vectorize_validation": 0.5374243999976898,
+        "predict": 0.008678100002725841
+      },
+      "artifact_sizes_bytes": {}
+    },
+    {
+      "experiment": "E02",
+      "parameter": "C",
+      "value": 10.0,
+      "source": "tuning_run",
+      "run_id": "e02-c10",
+      "run_dir": "outputs/runs/official_validation/tfidf_logreg_c_10",
+      "n_samples": 12000,
+      "correct": 11094,
+      "accuracy": 0.9245,
+      "macro_f1": 0.9243217519217722,
+      "eligible": true,
+      "convergence_warnings": [],
+      "configuration": {
+        "classifier": {
+          "C": 10.0,
+          "solver": "lbfgs",
+          "max_iter": 500
+        },
+        "vectorizer": "TfidfVectorizer",
+        "vectorizer_options": {
+          "ngram_range": [
+            1,
+            2
+          ],
+          "use_idf": true,
+          "smooth_idf": true,
+          "sublinear_tf": false,
+          "norm": "l2",
+          "tokenizer": "str.split",
+          "token_pattern": null,
+          "lowercase": false
+        }
+      },
+      "timings": {
+        "vectorize_train": 7.000984899998002,
+        "fit_classifier": 83.40814659999887,
+        "vectorize_validation": 0.5938360999971337,
+        "predict": 0.0077292000023589935
+      },
+      "artifact_sizes_bytes": {}
+    },
+    {
+      "experiment": "E03",
+      "parameter": "lr",
+      "value": 0.05,
+      "source": "tuning_run",
+      "run_id": "e03-lr0p05",
+      "run_dir": "outputs/runs/official_validation/unigram_lr_0p05",
+      "n_samples": 12000,
+      "correct": 10987,
+      "accuracy": 0.9155833333333333,
+      "macro_f1": 0.9154489802234596,
+      "eligible": true,
+      "convergence_warnings": [],
+      "configuration": {
+        "options": {
+          "dim": 10,
+          "epoch": 5,
+          "lr": 0.05,
+          "loss": "softmax",
+          "minCount": 1,
+          "minn": 0,
+          "maxn": 0,
+          "seed": 42,
+          "thread": 1,
+          "wordNgrams": 1,
+          "bucket": 0
+        }
+      },
+      "timings": {
+        "supervised": {
+          "seconds": 3.4991684000015084,
+          "peak_memory_bytes": 147763200
+        },
+        "predict": {
+          "seconds": 0.12500550000186195,
+          "peak_memory_bytes": 26079232
+        }
+      },
+      "artifact_sizes_bytes": {
+        "model.bin": 8851472,
+        "model.vec": 17267047
+      }
+    },
+    {
+      "experiment": "E03",
+      "parameter": "lr",
+      "value": 0.1,
+      "source": "pilot",
+      "run_id": "e03-pilot",
+      "run_dir": "outputs/runs/official_unigram_validation",
+      "n_samples": 12000,
+      "correct": 10996,
+      "accuracy": 0.9163333333333333,
+      "macro_f1": 0.9162051446001751,
+      "eligible": true,
+      "convergence_warnings": [],
+      "configuration": {
+        "options": {
+          "dim": 10,
+          "epoch": 5,
+          "lr": 0.1,
+          "loss": "softmax",
+          "minCount": 1,
+          "minn": 0,
+          "maxn": 0,
+          "seed": 42,
+          "thread": 1,
+          "wordNgrams": 1,
+          "bucket": 0
+        }
+      },
+      "timings": {
+        "supervised": {
+          "seconds": 3.557055599998421,
+          "peak_memory_bytes": 147693568
+        },
+        "predict": {
+          "seconds": 0.1444660000015574,
+          "peak_memory_bytes": 25997312
+        }
+      },
+      "artifact_sizes_bytes": {
+        "model.bin": 8851472,
+        "model.vec": 17013804
+      }
+    },
+    {
+      "experiment": "E03",
+      "parameter": "lr",
+      "value": 0.25,
+      "source": "tuning_run",
+      "run_id": "e03-lr0p25",
+      "run_dir": "outputs/runs/official_validation/unigram_lr_0p25",
+      "n_samples": 12000,
+      "correct": 10971,
+      "accuracy": 0.91425,
+      "macro_f1": 0.9141374041578995,
+      "eligible": true,
+      "convergence_warnings": [],
+      "configuration": {
+        "options": {
+          "dim": 10,
+          "epoch": 5,
+          "lr": 0.25,
+          "loss": "softmax",
+          "minCount": 1,
+          "minn": 0,
+          "maxn": 0,
+          "seed": 42,
+          "thread": 1,
+          "wordNgrams": 1,
+          "bucket": 0
+        }
+      },
+      "timings": {
+        "supervised": {
+          "seconds": 3.74026159999994,
+          "peak_memory_bytes": 147759104
+        },
+        "predict": {
+          "seconds": 0.14531740000165883,
+          "peak_memory_bytes": 26062848
+        }
+      },
+      "artifact_sizes_bytes": {
+        "model.bin": 8851472,
+        "model.vec": 16819938
+      }
+    },
+    {
+      "experiment": "E03",
+      "parameter": "lr",
+      "value": 0.5,
+      "source": "tuning_run",
+      "run_id": "e03-lr0p5",
+      "run_dir": "outputs/runs/official_validation/unigram_lr_0p5",
+      "n_samples": 12000,
+      "correct": 10949,
+      "accuracy": 0.9124166666666667,
+      "macro_f1": 0.9123112721892124,
+      "eligible": true,
+      "convergence_warnings": [],
+      "configuration": {
+        "options": {
+          "dim": 10,
+          "epoch": 5,
+          "lr": 0.5,
+          "loss": "softmax",
+          "minCount": 1,
+          "minn": 0,
+          "maxn": 0,
+          "seed": 42,
+          "thread": 1,
+          "wordNgrams": 1,
+          "bucket": 0
+        }
+      },
+      "timings": {
+        "supervised": {
+          "seconds": 3.774648700000398,
+          "peak_memory_bytes": 147767296
+        },
+        "predict": {
+          "seconds": 0.13049930000124732,
+          "peak_memory_bytes": 26537984
+        }
+      },
+      "artifact_sizes_bytes": {
+        "model.bin": 8851472,
+        "model.vec": 16648168
+      }
+    },
+    {
+      "experiment": "E04",
+      "parameter": "lr",
+      "value": 0.05,
+      "source": "tuning_run",
+      "run_id": "e04-lr0p05",
+      "run_dir": "outputs/runs/official_validation/bigram_lr_0p05",
+      "n_samples": 12000,
+      "correct": 10967,
+      "accuracy": 0.9139166666666667,
+      "macro_f1": 0.9137330422075811,
+      "eligible": true,
+      "convergence_warnings": [],
+      "configuration": {
+        "options": {
+          "dim": 10,
+          "epoch": 5,
+          "lr": 0.05,
+          "loss": "softmax",
+          "minCount": 1,
+          "minn": 0,
+          "maxn": 0,
+          "seed": 42,
+          "thread": 1,
+          "wordNgrams": 2,
+          "bucket": 10000000
+        }
+      },
+      "timings": {
+        "supervised": {
+          "seconds": 5.630841300000611,
+          "peak_memory_bytes": 545415168
+        },
+        "predict": {
+          "seconds": 0.34449920000042766,
+          "peak_memory_bytes": 426074112
+        }
+      },
+      "artifact_sizes_bytes": {
+        "model.bin": 408851472,
+        "model.vec": 15971912
+      }
+    },
+    {
+      "experiment": "E04",
+      "parameter": "lr",
+      "value": 0.1,
+      "source": "pilot",
+      "run_id": "e04-pilot",
+      "run_dir": "outputs/runs/official_bigram_validation",
+      "n_samples": 12000,
+      "correct": 11040,
+      "accuracy": 0.92,
+      "macro_f1": 0.9198518091173238,
+      "eligible": true,
+      "convergence_warnings": [],
+      "configuration": {
+        "options": {
+          "dim": 10,
+          "epoch": 5,
+          "lr": 0.1,
+          "loss": "softmax",
+          "minCount": 1,
+          "minn": 0,
+          "maxn": 0,
+          "seed": 42,
+          "thread": 1,
+          "wordNgrams": 2,
+          "bucket": 10000000
+        }
+      },
+      "timings": {
+        "supervised": {
+          "seconds": 5.78943530000106,
+          "peak_memory_bytes": 545337344
+        },
+        "predict": {
+          "seconds": 0.34987570000157575,
+          "peak_memory_bytes": 426094592
+        }
+      },
+      "artifact_sizes_bytes": {
+        "model.bin": 408851472,
+        "model.vec": 15926943
+      }
+    },
+    {
+      "experiment": "E04",
+      "parameter": "lr",
+      "value": 0.25,
+      "source": "tuning_run",
+      "run_id": "e04-lr0p25",
+      "run_dir": "outputs/runs/official_validation/bigram_lr_0p25",
+      "n_samples": 12000,
+      "correct": 11052,
+      "accuracy": 0.921,
+      "macro_f1": 0.9208620805954546,
+      "eligible": true,
+      "convergence_warnings": [],
+      "configuration": {
+        "options": {
+          "dim": 10,
+          "epoch": 5,
+          "lr": 0.25,
+          "loss": "softmax",
+          "minCount": 1,
+          "minn": 0,
+          "maxn": 0,
+          "seed": 42,
+          "thread": 1,
+          "wordNgrams": 2,
+          "bucket": 10000000
+        }
+      },
+      "timings": {
+        "supervised": {
+          "seconds": 5.611661900002218,
+          "peak_memory_bytes": 545415168
+        },
+        "predict": {
+          "seconds": 0.36170769999807817,
+          "peak_memory_bytes": 426057728
+        }
+      },
+      "artifact_sizes_bytes": {
+        "model.bin": 408851472,
+        "model.vec": 15861328
+      }
+    },
+    {
+      "experiment": "E04",
+      "parameter": "lr",
+      "value": 0.5,
+      "source": "tuning_run",
+      "run_id": "e04-lr0p5",
+      "run_dir": "outputs/runs/official_validation/bigram_lr_0p5",
+      "n_samples": 12000,
+      "correct": 11041,
+      "accuracy": 0.9200833333333334,
+      "macro_f1": 0.9199473950697419,
+      "eligible": true,
+      "convergence_warnings": [],
+      "configuration": {
+        "options": {
+          "dim": 10,
+          "epoch": 5,
+          "lr": 0.5,
+          "loss": "softmax",
+          "minCount": 1,
+          "minn": 0,
+          "maxn": 0,
+          "seed": 42,
+          "thread": 1,
+          "wordNgrams": 2,
+          "bucket": 10000000
+        }
+      },
+      "timings": {
+        "supervised": {
+          "seconds": 5.943888900001184,
+          "peak_memory_bytes": 545427456
+        },
+        "predict": {
+          "seconds": 0.31597259999762173,
+          "peak_memory_bytes": 426065920
+        }
+      },
+      "artifact_sizes_bytes": {
+        "model.bin": 408851472,
+        "model.vec": 15796065
+      }
+    }
+  ]
+}

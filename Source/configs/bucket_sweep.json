@@ -1,0 +1,4 @@
+{
+  "selection_lock": "outputs/runs/official_validation/selection_lock.json",
+  "buckets": [100000, 1000000, 5000000, 10000000]
+}

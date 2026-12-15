@@ -1,0 +1,50 @@
+{
+  "run_id": "e02-pilot",
+  "gold_path": "data/processed/validation.jsonl",
+  "pred_path": "outputs/runs/tfidf_logreg_validation/predictions.csv",
+  "n_samples": 12000,
+  "labels": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "accuracy": 0.9160833333333334,
+  "accuracy_pct": 91.6083,
+  "macro_f1": 0.9158195899099622,
+  "per_class_f1": {
+    "0": 0.9166806934859452,
+    "1": 0.9608773940088394,
+    "2": 0.8873192061890346,
+    "3": 0.8984010659560293
+  },
+  "confusion_matrix": [
+    [
+      2723,
+      97,
+      105,
+      75
+    ],
+    [
+      27,
+      2935,
+      19,
+      19
+    ],
+    [
+      108,
+      41,
+      2638,
+      213
+    ],
+    [
+      83,
+      36,
+      184,
+      2697
+    ]
+  ],
+  "confusion_matrix_convention": "rows=gold, cols=predicted",
+  "zero_division": 0,
+  "evaluated_at": "2026-12-05T00:57:17.687380+07:00"
+}

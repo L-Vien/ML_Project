@@ -1,0 +1,50 @@
+{
+  "run_id": "E06_seed44_149d7be4_a1_20261205T213023",
+  "gold_path": "data/processed/test.jsonl",
+  "pred_path": "outputs/runs/pytorch_final/unigram_seed44/predictions.csv",
+  "n_samples": 7600,
+  "labels": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "accuracy": 0.9136842105263158,
+  "accuracy_pct": 91.3684,
+  "macro_f1": 0.9134964812536122,
+  "per_class_f1": {
+    "0": 0.9199363732767762,
+    "1": 0.9667705088265836,
+    "2": 0.8795212073900599,
+    "3": 0.8877578355210287
+  },
+  "confusion_matrix": [
+    [
+      1735,
+      49,
+      72,
+      44
+    ],
+    [
+      22,
+      1862,
+      14,
+      2
+    ],
+    [
+      59,
+      21,
+      1690,
+      130
+    ],
+    [
+      56,
+      20,
+      167,
+      1657
+    ]
+  ],
+  "confusion_matrix_convention": "rows=gold, cols=predicted",
+  "zero_division": 0,
+  "evaluated_at": "2026-12-05T21:33:00.672952+07:00"
+}

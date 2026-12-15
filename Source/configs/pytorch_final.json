@@ -1,0 +1,31 @@
+{
+  "suite_id": "pytorch_final",
+  "schema_version": "1.0",
+  "stage": "final",
+  "data_manifest": "data/processed/data_manifest.json",
+  "selection_lock": "configs/pytorch_selection.json",
+  "train_split": "train_full",
+  "eval_split": "test",
+  "train_path": "data/processed/train_full.jsonl",
+  "eval_path": "data/processed/test.jsonl",
+  "out_root": "outputs/runs/pytorch_final",
+  "registry_path": "outputs/pytorch_runs.csv",
+  "budget_seconds": 28800,
+  "job_timeout_sec": 7200,
+  "seeds": [42, 43, 44],
+  "fixed_config": {
+    "dim": 10,
+    "epochs": 5,
+    "batch_size": 1,
+    "threads": 1,
+    "optimizer": "SGD",
+    "weight_decay": 0.0,
+    "momentum": 0.0,
+    "min_count": 1,
+    "character_subwords": false,
+    "shuffle": false,
+    "lr_schedule": "linear_tokens",
+    "max_updates": null,
+    "num_classes": 4
+  }
+}

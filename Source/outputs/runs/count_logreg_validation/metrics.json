@@ -1,0 +1,50 @@
+{
+  "run_id": "e01-pilot",
+  "gold_path": "data/processed/validation.jsonl",
+  "pred_path": "outputs/runs/count_logreg_validation/predictions.csv",
+  "n_samples": 12000,
+  "labels": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "accuracy": 0.916,
+  "accuracy_pct": 91.6,
+  "macro_f1": 0.9159264966415392,
+  "per_class_f1": {
+    "0": 0.9170731707317074,
+    "1": 0.9693657890379201,
+    "2": 0.8822155488822155,
+    "3": 0.8950514779143142
+  },
+  "confusion_matrix": [
+    [
+      2726,
+      66,
+      121,
+      87
+    ],
+    [
+      37,
+      2927,
+      12,
+      24
+    ],
+    [
+      109,
+      31,
+      2644,
+      216
+    ],
+    [
+      73,
+      15,
+      217,
+      2695
+    ]
+  ],
+  "confusion_matrix_convention": "rows=gold, cols=predicted",
+  "zero_division": 0,
+  "evaluated_at": "2026-12-05T00:55:26.070681+07:00"
+}

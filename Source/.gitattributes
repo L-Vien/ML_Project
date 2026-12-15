@@ -1,0 +1,66 @@
+data/fixtures/official_features/* text eol=lf
+manifests/official_features.jsonl text eol=lf
+outputs/runs/pytorch_final/** -text
+outputs/summary/* -text
+outputs/error_analysis/* -text
+manifests/result_checksums.json -text
+configs/pytorch_selection.json -text
+data/processed/data_manifest.json -text
+data/processed/label_map.json -text
+requirements-lock.txt -text
+outputs/pytorch_runs.csv -text
+outputs/runs/pytorch_final/unigram_seed42/metrics.json -text
+outputs/runs/pytorch_final/unigram_seed42/predictions.csv -text
+outputs/runs/pytorch_final/unigram_seed42/provenance.json -text
+outputs/runs/pytorch_final/unigram_seed42/resolved_config.json -text
+outputs/runs/pytorch_final/unigram_seed43/metrics.json -text
+outputs/runs/pytorch_final/unigram_seed43/predictions.csv -text
+outputs/runs/pytorch_final/unigram_seed43/provenance.json -text
+outputs/runs/pytorch_final/unigram_seed43/resolved_config.json -text
+outputs/runs/pytorch_final/unigram_seed44/metrics.json -text
+outputs/runs/pytorch_final/unigram_seed44/predictions.csv -text
+outputs/runs/pytorch_final/unigram_seed44/provenance.json -text
+outputs/runs/pytorch_final/unigram_seed44/resolved_config.json -text
+outputs/runs/pytorch_final/bigram_seed42/metrics.json -text
+outputs/runs/pytorch_final/bigram_seed42/predictions.csv -text
+outputs/runs/pytorch_final/bigram_seed42/provenance.json -text
+outputs/runs/pytorch_final/bigram_seed42/resolved_config.json -text
+outputs/runs/pytorch_final/bigram_seed43/metrics.json -text
+outputs/runs/pytorch_final/bigram_seed43/predictions.csv -text
+outputs/runs/pytorch_final/bigram_seed43/provenance.json -text
+outputs/runs/pytorch_final/bigram_seed43/resolved_config.json -text
+outputs/runs/pytorch_final/bigram_seed44/metrics.json -text
+outputs/runs/pytorch_final/bigram_seed44/predictions.csv -text
+outputs/runs/pytorch_final/bigram_seed44/provenance.json -text
+outputs/runs/pytorch_final/bigram_seed44/resolved_config.json -text
+outputs/runs/official_validation/bigram_lr_0p25/predictions.csv -text
+outputs/runs/official_final/count_logreg/metrics.json -text
+outputs/runs/official_final/count_logreg/predictions.csv -text
+outputs/runs/official_final/tfidf_logreg/metrics.json -text
+outputs/runs/official_final/tfidf_logreg/predictions.csv -text
+outputs/runs/official_final/unigram_seed42/metrics.json -text
+outputs/runs/official_final/unigram_seed42/predictions.csv -text
+outputs/runs/official_final/unigram_seed43/metrics.json -text
+outputs/runs/official_final/unigram_seed43/predictions.csv -text
+outputs/runs/official_final/unigram_seed44/metrics.json -text
+outputs/runs/official_final/unigram_seed44/predictions.csv -text
+outputs/runs/official_final/bigram_seed42/metrics.json -text
+outputs/runs/official_final/bigram_seed42/predictions.csv -text
+outputs/runs/official_final/bigram_seed43/metrics.json -text
+outputs/runs/official_final/bigram_seed43/predictions.csv -text
+outputs/runs/official_final/bigram_seed44/metrics.json -text
+outputs/runs/official_final/bigram_seed44/predictions.csv -text
+outputs/runs/official_final/final_summary.json -text
+outputs/runs/bucket_sweep/bucket_sweep_summary.json -text
+outputs/runs/bucket_sweep/bucket_100000/predictions.csv -text
+outputs/runs/bucket_sweep/bucket_1000000/predictions.csv -text
+outputs/runs/bucket_sweep/bucket_5000000/predictions.csv -text
+
+data/processed/*.json -text
+*.py text eol=lf
+
+requirements-lock.txt -text
+
+outputs/runs/**/predictions.csv -text
+
+manifests/path_migration.json -text
