@@ -1,0 +1,536 @@
+{
+  "Scene0_Hook": {
+    "duration": 42,
+    "speech_end": 40.982,
+    "pause": [
+      5.645,
+      6.795
+    ],
+    "sentences": [
+      {
+        "text": "Có hai nhận xét về cùng một bộ phim.",
+        "start": 0.35,
+        "end": 2.32
+      },
+      {
+        "text": "Theo mọi người, câu nào là khen, câu nào là chê?",
+        "start": 2.8,
+        "end": 5.645
+      },
+      {
+        "text": "Một câu khen, một câu chê.",
+        "start": 6.795,
+        "end": 8.48
+      },
+      {
+        "text": "Nhưng nếu máy chỉ đếm từng từ thì sao?",
+        "start": 9.16,
+        "end": 11.24
+      },
+      {
+        "text": "Cùng năm từ, mỗi từ xuất hiện đúng một lần.",
+        "start": 11.96,
+        "end": 14.82
+      },
+      {
+        "text": "Hai vector đếm đều là một, một, một, một, một.",
+        "start": 15.4,
+        "end": 20.42
+      },
+      {
+        "text": "Với máy, hai túi này là một.",
+        "start": 20.42,
+        "end": 22.36
+      },
+      {
+        "text": "Vậy làm sao máy phân biệt được hai câu này?",
+        "start": 23.02,
+        "end": 25.2
+      },
+      {
+        "text": "Câu trả lời nằm ở phần sau, từ một bài báo rất giản dị.",
+        "start": 25.92,
+        "end": 29.38
+      },
+      {
+        "text": "Đó là Bag of Tricks for Efficient Text Classification, của Joulin và cộng sự tại EACL 2017.",
+        "start": 29.7,
+        "end": 37.08
+      },
+      {
+        "text": "Liệu mô hình đơn giản có thể phân loại văn bản hiệu quả?",
+        "start": 38.02,
+        "end": 40.84
+      }
+    ]
+  },
+  "Scene1_Problem": {
+    "duration": 40,
+    "speech_end": 38.954,
+    "pause": [
+      8.028,
+      9.178
+    ],
+    "sentences": [
+      {
+        "text": "Giờ phóng to bài toán.",
+        "start": 0.35,
+        "end": 1.5
+      },
+      {
+        "text": "Thay vì hai nhãn, ta có hơn ba trăm nghìn nhãn.",
+        "start": 1.92,
+        "end": 4.46
+      },
+      {
+        "text": "Bạn đoán mô hình cần bao lâu để dự đoán hơn nửa triệu mẫu?",
+        "start": 4.96,
+        "end": 8.028
+      },
+      {
+        "text": "Tagspace với hai trăm chiều mất mười lăm giờ.",
+        "start": 10.34,
+        "end": 12.8
+      },
+      {
+        "text": "fastText cũng dùng hai trăm chiều, có thêm bigram, chỉ mất chín mươi bảy giây.",
+        "start": 13.94,
+        "end": 18.04
+      },
+      {
+        "text": "Nhanh hơn khoảng năm trăm năm mươi bảy lần, nếu so thời gian kiểm thử.",
+        "start": 18.64,
+        "end": 22.24
+      },
+      {
+        "text": "Độ chính xác Prec at one lần lượt là ba mươi lăm phẩy sáu và bốn mươi sáu phẩy một phần trăm.",
+        "start": 22.24,
+        "end": 27.86
+      },
+      {
+        "text": "Hai cấu hình dùng đặc trưng khác nhau, nên đây là so sánh kết quả hệ thống, không phải phép thử riêng cho bigram.",
+        "start": 28.48,
+        "end": 33.92
+      },
+      {
+        "text": "Một đồng hồ tính bằng giờ, đồng hồ kia bằng giây.",
+        "start": 34.74,
+        "end": 37.4
+      },
+      {
+        "text": "Ta sẽ xem vì sao.",
+        "start": 37.96,
+        "end": 38.86
+      }
+    ]
+  },
+  "Scene2_Baselines": {
+    "duration": 26,
+    "speech_end": 24.554,
+    "pause": null,
+    "sentences": [
+      {
+        "text": "Cách cổ điển là đếm từ, rồi mỗi nhãn có một hàng trọng số riêng.",
+        "start": 0.35,
+        "end": 3.94
+      },
+      {
+        "text": "Nhanh, nhưng với nhãn hiếm thì rất khó học, vì nhãn này không chia sẻ gì với nhãn khác.",
+        "start": 4.96,
+        "end": 9.18
+      },
+      {
+        "text": "Cách còn lại là mạng sâu: chính xác, nhưng mỗi epoch có thể mất hàng giờ đến hàng ngày.",
+        "start": 9.96,
+        "end": 15.06
+      },
+      {
+        "text": "Cùng một câu đi qua nhiều tầng tính toán.",
+        "start": 15.66,
+        "end": 17.66
+      },
+      {
+        "text": "Vậy ma trận bên trái lớn cỡ nào?",
+        "start": 18.42,
+        "end": 20.26
+      },
+      {
+        "text": "Bài báo chọn phép tính gọn, với một biểu diễn từ dùng chung cho các nhãn.",
+        "start": 21.04,
+        "end": 24.5
+      }
+    ]
+  },
+  "Scene3_RankConstraint": {
+    "duration": 106,
+    "speech_end": 105.335,
+    "pause": null,
+    "sentences": [
+      {
+        "text": "Trong bài báo, các tác giả dùng tiêu đề và chú thích ảnh để dự đoán thẻ trên bộ dữ liệu Y F C C một trăm M.",
+        "start": 0.35,
+        "end": 5.88
+      },
+      {
+        "text": "Sau khi lọc, còn gần ba trăm nghìn từ và hơn ba trăm mười hai nghìn nhãn khác nhau.",
+        "start": 6.66,
+        "end": 11.16
+      },
+      {
+        "text": "Nếu mỗi nhãn có một trọng số cho từng từ, ta phải lưu hơn chín mươi hai tỉ trọng số.",
+        "start": 11.62,
+        "end": 16.08
+      },
+      {
+        "text": "Mỗi số thực ba mươi hai bit chiếm bốn byte, vậy riêng ma trận này đã cần khoảng ba trăm bảy mươi mốt gigabyte.",
+        "start": 16.56,
+        "end": 22.34
+      },
+      {
+        "text": "Làm sao thu nhỏ ma trận ấy?",
+        "start": 23.5,
+        "end": 25.04
+      },
+      {
+        "text": "Lần này, ta chỉ dùng từ đơn và chọn vector năm mươi chiều, thay vì hai trăm chiều như lúc so tốc độ.",
+        "start": 25.66,
+        "end": 30.94
+      },
+      {
+        "text": "fastText học hai ma trận nhỏ, A và B.",
+        "start": 31.98,
+        "end": 34.12
+      },
+      {
+        "text": "Tích của chúng có thể xấp xỉ ma trận lớn ban đầu.",
+        "start": 34.6,
+        "end": 36.88
+      },
+      {
+        "text": "Hai ma trận chỉ còn hơn ba mươi triệu trọng số, chiếm khoảng một trăm hai mươi hai mê ga byte, giảm hơn ba nghìn lần.",
+        "start": 37.72,
+        "end": 43.66
+      },
+      {
+        "text": "Các nhãn cùng dùng bảng từ A, nên ngay cả nhãn hiếm cũng có thể tận dụng những gì mô hình học được từ các nhãn khác.",
+        "start": 44.38,
+        "end": 50.4
+      },
+      {
+        "text": "Hãy hình dung A là một cuốn từ điển, mỗi từ ứng với một cột số gọi là vector.",
+        "start": 50.94,
+        "end": 55.72
+      },
+      {
+        "text": "Để dễ nhìn, ta chỉ dùng ba số cho mỗi từ trong ví dụ này.",
+        "start": 56.52,
+        "end": 59.7
+      },
+      {
+        "text": "Cộng các số cùng hàng rồi chia cho năm, ta được vector trung bình của câu là hai, hai, hai.",
+        "start": 60.36,
+        "end": 64.68
+      },
+      {
+        "text": "B dùng vector này để chấm điểm cho từng nhãn, rồi softmax đổi điểm khen và chê thành xác suất.",
+        "start": 66.14,
+        "end": 71.36
+      },
+      {
+        "text": "Cấu trúc này gần với CBOW của word2vec, nhưng từ ở giữa được thay bằng nhãn.",
+        "start": 72.04,
+        "end": 77.02
+      },
+      {
+        "text": "Nhìn lại một lượt: túi từ đi qua bảng tra A, các dải số được lấy trung bình, B chấm điểm nhãn, rồi softmax đổi điểm thành xác suất.",
+        "start": 77.84,
+        "end": 85.98
+      },
+      {
+        "text": "Trong công thức này, x đã được chuẩn hóa nên phép nhân với A cho ta ngay vector trung bình.",
+        "start": 86.68,
+        "end": 91.42
+      },
+      {
+        "text": "Mỗi mũi tên ứng với một phép biến đổi ta vừa thấy.",
+        "start": 92.14,
+        "end": 94.36
+      },
+      {
+        "text": "Nhưng hãy để ý: hai câu ban đầu có cùng túi từ, nên cùng đầu vào, và sẽ có cùng dự đoán nếu chỉ dùng unigram.",
+        "start": 94.82,
+        "end": 101.78
+      },
+      {
+        "text": "Vì vậy, ít nhất một trong hai câu sẽ bị phân loại sai.",
+        "start": 102.38,
+        "end": 105.24
+      }
+    ]
+  },
+  "Scene4_HierarchicalSoftmax": {
+    "duration": 60,
+    "speech_end": 58.883,
+    "pause": [
+      3.811,
+      4.961
+    ],
+    "sentences": [
+      {
+        "text": "Chọn một trong ba trăm mười hai nghìn nhãn cần bao nhiêu phép tính?",
+        "start": 0.36,
+        "end": 3.811
+      },
+      {
+        "text": "Với softmax phẳng, mô hình phải chấm điểm mọi nhãn, tức hơn mười lăm triệu phép nhân cho một văn bản.",
+        "start": 5.3,
+        "end": 10.02
+      },
+      {
+        "text": "fastText sắp các nhãn thành một cây nhị phân gọi là cây Huffman.",
+        "start": 11.1,
+        "end": 13.84
+      },
+      {
+        "text": "Ta ghép hai nút có tần suất thấp nhất, cộng tần suất của chúng rồi lặp lại.",
+        "start": 14.52,
+        "end": 18.46
+      },
+      {
+        "text": "Nhờ vậy, các nhãn thường gặp nằm gần gốc hơn.",
+        "start": 19.08,
+        "end": 21.0
+      },
+      {
+        "text": "Ở đây, ta chỉ rẽ một lần để tới nhãn phổ biến nhất, nhưng phải rẽ năm lần để tới nhãn hiếm nhất.",
+        "start": 21.68,
+        "end": 27.18
+      },
+      {
+        "text": "Tần suất dùng để xây cây, còn xác suất của một nhãn là tích các xác suất mô hình dự đoán dọc đường đi.",
+        "start": 27.88,
+        "end": 32.96
+      },
+      {
+        "text": "Khi huấn luyện, ta chỉ cần đi theo đường dẫn đến nhãn đúng.",
+        "start": 33.5,
+        "end": 36.52
+      },
+      {
+        "text": "Với hơn ba trăm nghìn nhãn, một cây cân bằng chỉ cần khoảng mười tám lần rẽ.",
+        "start": 37.2,
+        "end": 41.58
+      },
+      {
+        "text": "Khi dự đoán cho một văn bản, giả sử lá bên trái có xác suất bảy mươi phần trăm, còn cả nhánh phải chỉ có ba mươi phần trăm.",
+        "start": 42.42,
+        "end": 49.24
+      },
+      {
+        "text": "Dù đi sâu đến đâu, không lá nào bên phải có thể vượt quá ba mươi phần trăm.",
+        "start": 49.98,
+        "end": 53.82
+      },
+      {
+        "text": "Vậy để tìm nhãn có xác suất cao nhất, ta có thể bỏ qua cả nhánh phải.",
+        "start": 54.32,
+        "end": 58.8
+      }
+    ]
+  },
+  "Scene5_NgramHashing": {
+    "duration": 52,
+    "speech_end": 49.851,
+    "pause": [
+      2.623,
+      3.773
+    ],
+    "sentences": [
+      {
+        "text": "Làm sao máy phân biệt được hai câu ban đầu?",
+        "start": 0.35,
+        "end": 2.623
+      },
+      {
+        "text": "Quay lại câu đố.",
+        "start": 3.773,
+        "end": 4.46
+      },
+      {
+        "text": "Một cửa sổ hai từ trượt qua từng câu.",
+        "start": 4.94,
+        "end": 7.08
+      },
+      {
+        "text": "Các cặp cuối cùng là không dở và không hay: hai đặc trưng khác nhau.",
+        "start": 7.32,
+        "end": 11.52
+      },
+      {
+        "text": "Cửa sổ vàng trượt từng bước.",
+        "start": 12.0,
+        "end": 13.54
+      },
+      {
+        "text": "Ở câu đầu nó dừng tại không dở;",
+        "start": 13.94,
+        "end": 15.48
+      },
+      {
+        "text": "ở câu sau tại không hay.",
+        "start": 16.08,
+        "end": 17.22
+      },
+      {
+        "text": "Chỉ đổi chỗ hai từ, tín hiệu cảm xúc đã thay đổi.",
+        "start": 17.82,
+        "end": 20.48
+      },
+      {
+        "text": "Hai câu giờ có hai đầu vào khác nhau, nên mô hình có cơ hội phân biệt.",
+        "start": 21.14,
+        "end": 24.84
+      },
+      {
+        "text": "Nhưng số cặp từ có thể rất lớn, nên fastText dùng hàm băm: mỗi cặp rơi vào một trong mười triệu ngăn.",
+        "start": 25.42,
+        "end": 31.44
+      },
+      {
+        "text": "Hai cặp khác nhau đôi khi rơi trùng một ngăn.",
+        "start": 32.14,
+        "end": 34.18
+      },
+      {
+        "text": "Ở ví dụ minh họa, không dở và không hay vẫn ở hai ngăn khác nhau.",
+        "start": 34.72,
+        "end": 38.7
+      },
+      {
+        "text": "Một cặp thứ ba mới va vào ngăn đã có cặp đầu.",
+        "start": 39.42,
+        "end": 41.6
+      },
+      {
+        "text": "Đây là va chạm băm, không phải hai câu đố bị nhập làm một.",
+        "start": 42.28,
+        "end": 45.3
+      },
+      {
+        "text": "Va chạm làm mất một phần thông tin, đổi lại bộ nhớ có giới hạn cố định.",
+        "start": 46.0,
+        "end": 49.78
+      }
+    ]
+  },
+  "Scene6_Experiments": {
+    "duration": 44,
+    "speech_end": 43.156,
+    "pause": [
+      3.929,
+      5.079
+    ],
+    "sentences": [
+      {
+        "text": "Thêm bigram, độ chính xác trên Yelp Full tăng bao nhiêu?",
+        "start": 0.35,
+        "end": 3.929
+      },
+      {
+        "text": "Từ sáu mươi phẩy bốn lên sáu mươi ba phẩy chín phần trăm: tăng ba phẩy năm điểm phần trăm.",
+        "start": 5.079,
+        "end": 9.6
+      },
+      {
+        "text": "Trên AG News, mức tăng chỉ một điểm phần trăm.",
+        "start": 10.1,
+        "end": 12.72
+      },
+      {
+        "text": "Bigram hữu ích, nhưng mức cải thiện tùy bộ dữ liệu.",
+        "start": 13.9,
+        "end": 16.2
+      },
+      {
+        "text": "Một cách giải thích có thể là các cặp phủ định mang thông tin cảm xúc mà từ đơn khó thể hiện.",
+        "start": 16.98,
+        "end": 21.5
+      },
+      {
+        "text": "Đây là giả thuyết, bảng kết quả không chứng minh riêng nguyên nhân ấy.",
+        "start": 22.14,
+        "end": 25.2
+      },
+      {
+        "text": "Về độ chính xác, fastText gần mạng sâu: trên Yelp Full, VDCNN đạt sáu mươi bốn phẩy bảy, nhỉnh hơn không phẩy tám điểm.",
+        "start": 25.92,
+        "end": 33.36
+      },
+      {
+        "text": "Nhưng thời gian mỗi epoch trên Amazon Full là năm ngày, bảy giờ và chín giây cho ba mô hình trong bảng.",
+        "start": 33.96,
+        "end": 39.3
+      },
+      {
+        "text": "Phần cứng khác nhau, nên hãy đọc các con số cùng chú thích thí nghiệm.",
+        "start": 39.94,
+        "end": 43.04
+      }
+    ]
+  },
+  "Scene7_Conclusion": {
+    "duration": 44,
+    "speech_end": 36.678,
+    "pause": [
+      2.679,
+      3.829
+    ],
+    "sentences": [
+      {
+        "text": "Khi nào cách này vẫn có thể bị lừa?",
+        "start": 0.35,
+        "end": 2.679
+      },
+      {
+        "text": "Bigram chỉ giữ thứ tự cục bộ.",
+        "start": 4.1,
+        "end": 5.48
+      },
+      {
+        "text": "Một phủ định đứng xa từ nó phủ định vẫn có thể bị bỏ lỡ.",
+        "start": 5.92,
+        "end": 9.16
+      },
+      {
+        "text": "Và tác giả cũng hỏi liệu các bài toán này đã đủ khó để bộc lộ hết lợi thế của mạng sâu chưa.",
+        "start": 9.7,
+        "end": 14.7
+      },
+      {
+        "text": "Nhưng bài học thì rõ: cùng năm từ, hai ý nghĩa ngược nhau.",
+        "start": 15.34,
+        "end": 18.8
+      },
+      {
+        "text": "Thêm bigram cho mô hình cơ hội phân biệt hai câu;",
+        "start": 19.3,
+        "end": 21.98
+      },
+      {
+        "text": "các nhãn khen và chê trên hình là minh họa cho một mô hình huấn luyện phù hợp.",
+        "start": 22.54,
+        "end": 26.6
+      },
+      {
+        "text": "Cùng với bảng A dùng chung và cây tìm nhãn hiệu quả, đó là ba lựa chọn đơn giản.",
+        "start": 27.04,
+        "end": 31.88
+      },
+      {
+        "text": "Trước khi tăng độ phức tạp, hãy đo xem một baseline tốt đã đi được bao xa.",
+        "start": 32.52,
+        "end": 36.56
+      }
+    ]
+  }
+}

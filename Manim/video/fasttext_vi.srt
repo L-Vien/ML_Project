@@ -1,0 +1,367 @@
+1
+00:00:00,350 --> 00:00:02,320
+Có hai nhận xét về cùng một bộ phim.
+
+2
+00:00:02,800 --> 00:00:05,645
+Theo mọi người, câu nào là khen, câu nào là chê?
+
+3
+00:00:06,795 --> 00:00:08,480
+Một câu khen, một câu chê.
+
+4
+00:00:09,160 --> 00:00:11,240
+Nhưng nếu máy chỉ đếm từng từ thì sao?
+
+5
+00:00:11,960 --> 00:00:14,820
+Cùng năm từ, mỗi từ xuất hiện đúng một lần.
+
+6
+00:00:15,400 --> 00:00:20,420
+Hai vector đếm đều là một, một, một, một, một.
+
+7
+00:00:20,420 --> 00:00:22,360
+Với máy, hai túi này là một.
+
+8
+00:00:23,020 --> 00:00:25,200
+Vậy làm sao máy phân biệt được hai câu này?
+
+9
+00:00:25,920 --> 00:00:29,380
+Câu trả lời nằm ở phần sau, từ một bài báo rất giản dị.
+
+10
+00:00:29,700 --> 00:00:37,080
+Đó là Bag of Tricks for Efficient Text Classification, của Joulin và cộng sự tại EACL 2017.
+
+11
+00:00:38,020 --> 00:00:40,840
+Liệu mô hình đơn giản có thể phân loại văn bản hiệu quả?
+
+12
+00:00:42,350 --> 00:00:43,500
+Giờ phóng to bài toán.
+
+13
+00:00:43,920 --> 00:00:46,460
+Thay vì hai nhãn, ta có hơn ba trăm nghìn nhãn.
+
+14
+00:00:46,960 --> 00:00:50,028
+Bạn đoán mô hình cần bao lâu để dự đoán hơn nửa triệu mẫu?
+
+15
+00:00:52,340 --> 00:00:54,800
+Tagspace với hai trăm chiều mất mười lăm giờ.
+
+16
+00:00:55,940 --> 00:01:00,040
+fastText cũng dùng hai trăm chiều, có thêm bigram, chỉ mất chín mươi bảy giây.
+
+17
+00:01:00,640 --> 00:01:04,240
+Nhanh hơn khoảng năm trăm năm mươi bảy lần, nếu so thời gian kiểm thử.
+
+18
+00:01:04,240 --> 00:01:09,860
+Độ chính xác Prec at one lần lượt là ba mươi lăm phẩy sáu và bốn mươi sáu phẩy một phần trăm.
+
+19
+00:01:10,480 --> 00:01:15,920
+Hai cấu hình dùng đặc trưng khác nhau, nên đây là so sánh kết quả hệ thống, không phải phép thử riêng cho bigram.
+
+20
+00:01:16,740 --> 00:01:19,400
+Một đồng hồ tính bằng giờ, đồng hồ kia bằng giây.
+
+21
+00:01:19,960 --> 00:01:20,860
+Ta sẽ xem vì sao.
+
+22
+00:01:22,350 --> 00:01:25,940
+Cách cổ điển là đếm từ, rồi mỗi nhãn có một hàng trọng số riêng.
+
+23
+00:01:26,960 --> 00:01:31,180
+Nhanh, nhưng với nhãn hiếm thì rất khó học, vì nhãn này không chia sẻ gì với nhãn khác.
+
+24
+00:01:31,960 --> 00:01:37,060
+Cách còn lại là mạng sâu: chính xác, nhưng mỗi epoch có thể mất hàng giờ đến hàng ngày.
+
+25
+00:01:37,660 --> 00:01:39,660
+Cùng một câu đi qua nhiều tầng tính toán.
+
+26
+00:01:40,420 --> 00:01:42,260
+Vậy ma trận bên trái lớn cỡ nào?
+
+27
+00:01:43,040 --> 00:01:46,500
+Bài báo chọn phép tính gọn, với một biểu diễn từ dùng chung cho các nhãn.
+
+28
+00:01:48,350 --> 00:01:53,880
+Trong bài báo, các tác giả dùng tiêu đề và chú thích ảnh để dự đoán thẻ trên bộ dữ liệu Y F C C một trăm M.
+
+29
+00:01:54,660 --> 00:01:59,160
+Sau khi lọc, còn gần ba trăm nghìn từ và hơn ba trăm mười hai nghìn nhãn khác nhau.
+
+30
+00:01:59,620 --> 00:02:04,080
+Nếu mỗi nhãn có một trọng số cho từng từ, ta phải lưu hơn chín mươi hai tỉ trọng số.
+
+31
+00:02:04,560 --> 00:02:10,340
+Mỗi số thực ba mươi hai bit chiếm bốn byte, vậy riêng ma trận này đã cần khoảng ba trăm bảy mươi mốt gigabyte.
+
+32
+00:02:11,500 --> 00:02:13,040
+Làm sao thu nhỏ ma trận ấy?
+
+33
+00:02:13,660 --> 00:02:18,940
+Lần này, ta chỉ dùng từ đơn và chọn vector năm mươi chiều, thay vì hai trăm chiều như lúc so tốc độ.
+
+34
+00:02:19,980 --> 00:02:22,120
+fastText học hai ma trận nhỏ, A và B.
+
+35
+00:02:22,600 --> 00:02:24,880
+Tích của chúng có thể xấp xỉ ma trận lớn ban đầu.
+
+36
+00:02:25,720 --> 00:02:31,660
+Hai ma trận chỉ còn hơn ba mươi triệu trọng số, chiếm khoảng một trăm hai mươi hai mê ga byte, giảm hơn ba nghìn lần.
+
+37
+00:02:32,380 --> 00:02:38,400
+Các nhãn cùng dùng bảng từ A, nên ngay cả nhãn hiếm cũng có thể tận dụng những gì mô hình học được từ các nhãn khác.
+
+38
+00:02:38,940 --> 00:02:43,720
+Hãy hình dung A là một cuốn từ điển, mỗi từ ứng với một cột số gọi là vector.
+
+39
+00:02:44,520 --> 00:02:47,700
+Để dễ nhìn, ta chỉ dùng ba số cho mỗi từ trong ví dụ này.
+
+40
+00:02:48,360 --> 00:02:52,680
+Cộng các số cùng hàng rồi chia cho năm, ta được vector trung bình của câu là hai, hai, hai.
+
+41
+00:02:54,140 --> 00:02:59,360
+B dùng vector này để chấm điểm cho từng nhãn, rồi softmax đổi điểm khen và chê thành xác suất.
+
+42
+00:03:00,040 --> 00:03:05,020
+Cấu trúc này gần với CBOW của word2vec, nhưng từ ở giữa được thay bằng nhãn.
+
+43
+00:03:05,840 --> 00:03:13,980
+Nhìn lại một lượt: túi từ đi qua bảng tra A, các dải số được lấy trung bình, B chấm điểm nhãn, rồi softmax đổi điểm thành xác suất.
+
+44
+00:03:14,680 --> 00:03:19,420
+Trong công thức này, x đã được chuẩn hóa nên phép nhân với A cho ta ngay vector trung bình.
+
+45
+00:03:20,140 --> 00:03:22,360
+Mỗi mũi tên ứng với một phép biến đổi ta vừa thấy.
+
+46
+00:03:22,820 --> 00:03:29,780
+Nhưng hãy để ý: hai câu ban đầu có cùng túi từ, nên cùng đầu vào, và sẽ có cùng dự đoán nếu chỉ dùng unigram.
+
+47
+00:03:30,380 --> 00:03:33,240
+Vì vậy, ít nhất một trong hai câu sẽ bị phân loại sai.
+
+48
+00:03:34,360 --> 00:03:37,811
+Chọn một trong ba trăm mười hai nghìn nhãn cần bao nhiêu phép tính?
+
+49
+00:03:39,300 --> 00:03:44,020
+Với softmax phẳng, mô hình phải chấm điểm mọi nhãn, tức hơn mười lăm triệu phép nhân cho một văn bản.
+
+50
+00:03:45,100 --> 00:03:47,840
+fastText sắp các nhãn thành một cây nhị phân gọi là cây Huffman.
+
+51
+00:03:48,520 --> 00:03:52,460
+Ta ghép hai nút có tần suất thấp nhất, cộng tần suất của chúng rồi lặp lại.
+
+52
+00:03:53,080 --> 00:03:55,000
+Nhờ vậy, các nhãn thường gặp nằm gần gốc hơn.
+
+53
+00:03:55,680 --> 00:04:01,180
+Ở đây, ta chỉ rẽ một lần để tới nhãn phổ biến nhất, nhưng phải rẽ năm lần để tới nhãn hiếm nhất.
+
+54
+00:04:01,880 --> 00:04:06,960
+Tần suất dùng để xây cây, còn xác suất của một nhãn là tích các xác suất mô hình dự đoán dọc đường đi.
+
+55
+00:04:07,500 --> 00:04:10,520
+Khi huấn luyện, ta chỉ cần đi theo đường dẫn đến nhãn đúng.
+
+56
+00:04:11,200 --> 00:04:15,580
+Với hơn ba trăm nghìn nhãn, một cây cân bằng chỉ cần khoảng mười tám lần rẽ.
+
+57
+00:04:16,420 --> 00:04:23,240
+Khi dự đoán cho một văn bản, giả sử lá bên trái có xác suất bảy mươi phần trăm, còn cả nhánh phải chỉ có ba mươi phần trăm.
+
+58
+00:04:23,980 --> 00:04:27,820
+Dù đi sâu đến đâu, không lá nào bên phải có thể vượt quá ba mươi phần trăm.
+
+59
+00:04:28,320 --> 00:04:32,800
+Vậy để tìm nhãn có xác suất cao nhất, ta có thể bỏ qua cả nhánh phải.
+
+60
+00:04:34,350 --> 00:04:36,623
+Làm sao máy phân biệt được hai câu ban đầu?
+
+61
+00:04:37,773 --> 00:04:38,460
+Quay lại câu đố.
+
+62
+00:04:38,940 --> 00:04:41,080
+Một cửa sổ hai từ trượt qua từng câu.
+
+63
+00:04:41,320 --> 00:04:45,520
+Các cặp cuối cùng là không dở và không hay: hai đặc trưng khác nhau.
+
+64
+00:04:46,000 --> 00:04:47,540
+Cửa sổ vàng trượt từng bước.
+
+65
+00:04:47,940 --> 00:04:49,480
+Ở câu đầu nó dừng tại không dở;
+
+66
+00:04:50,080 --> 00:04:51,220
+ở câu sau tại không hay.
+
+67
+00:04:51,820 --> 00:04:54,480
+Chỉ đổi chỗ hai từ, tín hiệu cảm xúc đã thay đổi.
+
+68
+00:04:55,140 --> 00:04:58,840
+Hai câu giờ có hai đầu vào khác nhau, nên mô hình có cơ hội phân biệt.
+
+69
+00:04:59,420 --> 00:05:05,440
+Nhưng số cặp từ có thể rất lớn, nên fastText dùng hàm băm: mỗi cặp rơi vào một trong mười triệu ngăn.
+
+70
+00:05:06,140 --> 00:05:08,180
+Hai cặp khác nhau đôi khi rơi trùng một ngăn.
+
+71
+00:05:08,720 --> 00:05:12,700
+Ở ví dụ minh họa, không dở và không hay vẫn ở hai ngăn khác nhau.
+
+72
+00:05:13,420 --> 00:05:15,600
+Một cặp thứ ba mới va vào ngăn đã có cặp đầu.
+
+73
+00:05:16,280 --> 00:05:19,300
+Đây là va chạm băm, không phải hai câu đố bị nhập làm một.
+
+74
+00:05:20,000 --> 00:05:23,780
+Va chạm làm mất một phần thông tin, đổi lại bộ nhớ có giới hạn cố định.
+
+75
+00:05:26,350 --> 00:05:29,929
+Thêm bigram, độ chính xác trên Yelp Full tăng bao nhiêu?
+
+76
+00:05:31,079 --> 00:05:35,600
+Từ sáu mươi phẩy bốn lên sáu mươi ba phẩy chín phần trăm: tăng ba phẩy năm điểm phần trăm.
+
+77
+00:05:36,100 --> 00:05:38,720
+Trên AG News, mức tăng chỉ một điểm phần trăm.
+
+78
+00:05:39,900 --> 00:05:42,200
+Bigram hữu ích, nhưng mức cải thiện tùy bộ dữ liệu.
+
+79
+00:05:42,980 --> 00:05:47,500
+Một cách giải thích có thể là các cặp phủ định mang thông tin cảm xúc mà từ đơn khó thể hiện.
+
+80
+00:05:48,140 --> 00:05:51,200
+Đây là giả thuyết, bảng kết quả không chứng minh riêng nguyên nhân ấy.
+
+81
+00:05:51,920 --> 00:05:59,360
+Về độ chính xác, fastText gần mạng sâu: trên Yelp Full, VDCNN đạt sáu mươi bốn phẩy bảy, nhỉnh hơn không phẩy tám điểm.
+
+82
+00:05:59,960 --> 00:06:05,300
+Nhưng thời gian mỗi epoch trên Amazon Full là năm ngày, bảy giờ và chín giây cho ba mô hình trong bảng.
+
+83
+00:06:05,940 --> 00:06:09,040
+Phần cứng khác nhau, nên hãy đọc các con số cùng chú thích thí nghiệm.
+
+84
+00:06:10,350 --> 00:06:12,679
+Khi nào cách này vẫn có thể bị lừa?
+
+85
+00:06:14,100 --> 00:06:15,480
+Bigram chỉ giữ thứ tự cục bộ.
+
+86
+00:06:15,920 --> 00:06:19,160
+Một phủ định đứng xa từ nó phủ định vẫn có thể bị bỏ lỡ.
+
+87
+00:06:19,700 --> 00:06:24,700
+Và tác giả cũng hỏi liệu các bài toán này đã đủ khó để bộc lộ hết lợi thế của mạng sâu chưa.
+
+88
+00:06:25,340 --> 00:06:28,800
+Nhưng bài học thì rõ: cùng năm từ, hai ý nghĩa ngược nhau.
+
+89
+00:06:29,300 --> 00:06:31,980
+Thêm bigram cho mô hình cơ hội phân biệt hai câu;
+
+90
+00:06:32,540 --> 00:06:36,600
+các nhãn khen và chê trên hình là minh họa cho một mô hình huấn luyện phù hợp.
+
+91
+00:06:37,040 --> 00:06:41,880
+Cùng với bảng A dùng chung và cây tìm nhãn hiệu quả, đó là ba lựa chọn đơn giản.
+
+92
+00:06:42,520 --> 00:06:46,560
+Trước khi tăng độ phức tạp, hãy đo xem một baseline tốt đã đi được bao xa.
